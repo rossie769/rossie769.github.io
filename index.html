@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コンポジット作品集</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+<style>
+/* VOICE a component library's landing page: quiet, monochrome, a lot of air
+   IDEA the work itself is the furniture: stills and footage, plenty of air
+   PICTURE a full-screen showcase that turns over every five seconds
+   COLOUR near-white ground, near-black ink, one sky #abe7ff accent
+   TYPE Galmuri14 bitmap for headings, Inter + Noto Sans JP/KR for text
+   LAYOUT full-bleed showcase, then four monitors stacked one per row */
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f8,#0b0b0c);--ink:light-dark(#0a0a0a,#fafafa);--mut:light-dark(#71717a,#a1a1aa);--line:light-dark(#e4e4e7,#232327);--card:light-dark(#ffffff,#151517);--sky:#abe7ff;--pix:Galmuri14,Galmuri11,"Noto Sans JP","Noto Sans KR",monospace;--case:light-dark(#ececef,#1e1e21);--case2:light-dark(#d6d6db,#141416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body,a,button,.card{cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAmCAYAAADeB1slAAAAm0lEQVR42tXWSw7AIAgEUGy8gN7/jHoEuiJpSCx+QHG2deFziDYgIgIA5Jzhm1prAIU8YJxAAoq2ZL9AW3JOoCU5L1iV+BHMSvwJRiV+Bb0S/wJJco+gJblPwCX3CrZ1ELWmxf+bXEr5/X7sNo2rZ0xJKaGP21Ta+WgX+zqQXiY649Eu7DvgO2vNM1/X24V9B73/mLSOS6SpMxe8lQx+THGeZesAAAAASUVORK5CYII=") 0 0,auto}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter","Noto Sans JP","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--pix);font-weight:400;line-height:1.35;letter-spacing:0;margin:0;text-wrap:balance;-webkit-font-smoothing:none}
+a{color:inherit}
+html[lang=ko]{word-break:keep-all;overflow-wrap:break-word}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.wrap{max-width:1060px;margin:0 auto}
+.cur{width:.7em;height:.7em;flex:none;fill:currentColor;vertical-align:-.02em;margin-left:.4em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="knobshape" viewBox="0 0 13 13"><path fill="#0d1620" d="M4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM1 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM12 5h1v1h-1zM0 6h1v1h-1zM12 6h1v1h-1zM0 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM11 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1z"/><path fill="#fff" d="M5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1z"/></symbol><symbol id="arw" viewBox="0 0 10 16"><path shape-rendering="crispEdges" d="M8 0H6v2H4v2H2v2H0v4h2v2h2v2h2v2h2z"/></symbol><symbol id="cur" viewBox="0 0 12 19"><path shape-rendering="crispEdges" d="M0 0V16L4 12L7 18L9 17L6 11H11H10V10H9V9H8V8H7V7H6V6H5V5H4V4H3V3H2V2H1V1H0Z"/></symbol></svg>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:none;display:flex;align-items:center;gap:6px 22px;padding:14px max(3vw,16px);font-size:14px;flex-wrap:wrap}
+.me{display:flex;align-items:center;margin-right:auto;font-family:Galmuri11,var(--pix);font-weight:700;font-size:16px;text-decoration:none;-webkit-font-smoothing:none;}
+nav a.lk{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center}
+nav a.lk:hover{color:var(--ink)}
+.langs{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px}
+.langs button{appearance:none;border:0;background:none;font:inherit;font-size:13px;color:var(--mut);padding:5px 11px;border-radius:999px;line-height:1.2}
+.langs button:hover{color:var(--ink)}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.langs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:620px){nav .wrap{gap:4px 14px}}
+</style>
+<nav><div class="wrap">
+  <a class="me" href="#top" data-i="name">キム・ジョンウン</a>
+  <a class="lk" href="#work"><span data-i="nav.work">作品</span><svg class="cur"><use href="#cur"/></svg></a>
+  <a class="lk" href="#tools" data-i="nav.tools">ツール開発</a>
+  <a class="lk" href="#archive" data-i="nav.arch">アーカイブ</a>
+  <a class="lk" href="#about" data-i="nav.prof">プロフィール</a>
+  <div class="langs" id="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="ja" aria-pressed="true">日本語</button>
+    <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div></nav>
+
+<style>
+.show{padding:0}
+.stage{position:relative;width:100%;height:calc(100svh - 54px);min-height:340px;overflow:hidden;background:#0b1a24}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(#00000070,#0000);z-index:1;pointer-events:none}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;z-index:3;pointer-events:none;background:var(--bg);-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2222%22%20viewBox=%220%200%2016%2022%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20fill=%22%23fff%22%20d=%22M0%200h2v2h-2zM8%200h2v2h-2zM0%204h2v2h-2zM4%204h2v2h-2zM12%204h2v2h-2zM0%208h2v2h-2zM4%208h2v2h-2zM8%208h2v2h-2zM12%208h2v2h-2zM2%2010h2v2h-2zM6%2010h2v2h-2zM10%2010h2v2h-2zM14%2010h2v2h-2zM0%2012h2v2h-2zM4%2012h2v2h-2zM8%2012h2v2h-2zM12%2012h2v2h-2zM2%2014h2v2h-2zM6%2014h2v2h-2zM10%2014h2v2h-2zM14%2014h2v2h-2zM0%2016h2v2h-2zM2%2016h2v2h-2zM4%2016h2v2h-2zM6%2016h2v2h-2zM8%2016h2v2h-2zM10%2016h2v2h-2zM12%2016h2v2h-2zM14%2016h2v2h-2zM0%2018h2v2h-2zM2%2018h2v2h-2zM4%2018h2v2h-2zM6%2018h2v2h-2zM8%2018h2v2h-2zM10%2018h2v2h-2zM14%2018h2v2h-2zM0%2020h2v2h-2zM2%2020h2v2h-2zM4%2020h2v2h-2zM6%2020h2v2h-2zM8%2020h2v2h-2zM10%2020h2v2h-2zM12%2020h2v2h-2zM14%2020h2v2h-2z%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2222%22%20viewBox=%220%200%2016%2022%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20fill=%22%23fff%22%20d=%22M0%200h2v2h-2zM8%200h2v2h-2zM0%204h2v2h-2zM4%204h2v2h-2zM12%204h2v2h-2zM0%208h2v2h-2zM4%208h2v2h-2zM8%208h2v2h-2zM12%208h2v2h-2zM2%2010h2v2h-2zM6%2010h2v2h-2zM10%2010h2v2h-2zM14%2010h2v2h-2zM0%2012h2v2h-2zM4%2012h2v2h-2zM8%2012h2v2h-2zM12%2012h2v2h-2zM2%2014h2v2h-2zM6%2014h2v2h-2zM10%2014h2v2h-2zM14%2014h2v2h-2zM0%2016h2v2h-2zM2%2016h2v2h-2zM4%2016h2v2h-2zM6%2016h2v2h-2zM8%2016h2v2h-2zM10%2016h2v2h-2zM12%2016h2v2h-2zM14%2016h2v2h-2zM0%2018h2v2h-2zM2%2018h2v2h-2zM4%2018h2v2h-2zM6%2018h2v2h-2zM8%2018h2v2h-2zM10%2018h2v2h-2zM14%2018h2v2h-2zM0%2020h2v2h-2zM2%2020h2v2h-2zM4%2020h2v2h-2zM6%2020h2v2h-2zM8%2020h2v2h-2zM10%2020h2v2h-2zM12%2020h2v2h-2zM14%2020h2v2h-2z%22/%3E%3C/svg%3E");-webkit-mask-size:16px 22px;mask-size:16px 22px;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-position:bottom left;mask-position:bottom left}
+.slide{position:absolute;inset:0;appearance:none;border:0;margin:0;padding:0;font:inherit;color:#fff;width:100%;text-align:left;text-decoration:none;opacity:0;transition:opacity .7s;pointer-events:none;display:block}
+.slide[data-on]{opacity:1;pointer-events:auto}
+.slide svg,.slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slide .veil{position:absolute;inset:0;background:linear-gradient(transparent 52%,#000000b8)}
+.slide figcaption{position:absolute;left:max(3vw,16px);bottom:clamp(22px,4vw,44px);right:max(3vw,16px)}
+.slide b{display:block;font-family:var(--pix);font-weight:400;-webkit-font-smoothing:none;font-size:clamp(20px,3.4vw,34px)}
+.slide span{display:block;margin-top:8px;font-size:clamp(13px,1.5vw,15px);color:#ffffffc4}
+.bars{position:absolute;top:clamp(14px,2vw,22px);left:max(3vw,16px);right:max(3vw,16px);display:flex;gap:8px;z-index:2}
+.bar{appearance:none;border:0;padding:12px 0;background:none;flex:1;display:block}
+.bar i{display:block;height:3px;border-radius:2px;background:#ffffff45;overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:#fff}
+.bar:focus-visible i{outline:2px solid #fff;outline-offset:3px}
+.step{position:absolute;top:50%;transform:translateY(-50%);z-index:2;appearance:none;border:0;width:48px;height:48px;border-radius:50%;background:#00000059;display:grid;place-items:center;transition:background .2s}
+.step:hover{background:#000000a6}
+.step svg{width:13px;height:21px;fill:#fff}
+.step.next svg{transform:scaleX(-1)}
+.step.prev{left:max(2vw,10px)}
+.step.next{right:max(2vw,10px)}
+.step:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.tag{max-width:none;margin:0 auto;padding:clamp(44px,5.6vw,78px) max(5vw,18px) 0;font-family:var(--pix);-webkit-font-smoothing:none;letter-spacing:0;font-size:15px;color:var(--mut);text-align:center;line-height:1.8}
+.tag b{color:var(--ink);font-weight:400}
+.tag>*{display:inline-block}
+@media(min-width:1180px){.tag{white-space:nowrap;font-size:16px}html[lang=en] .tag{white-space:normal}}
+@media(min-width:1500px){.tag{font-size:18px}html[lang=en] .tag{white-space:nowrap;font-size:16px}}
+</style>
+<header class="show" id="top">
+  <div class="stage" id="stage">
+    <a class="slide" href="#roto" data-tkey="w2.t">
+      <video src="videos/roto.mp4" poster="videos/roto.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+      <span class="veil"></span>
+      <figcaption><b data-i="w2.t">ロト</b><span data-i="w2.r">人物の切り抜き・髪とモーションブラーの処理</span></figcaption>
+    </a>
+    <a class="slide" href="#matte" data-tkey="w3.t">
+      <video src="videos/matte.mp4" poster="videos/matte.jpg" muted playsinline preload="metadata" aria-hidden="true"></video>
+      <span class="veil"></span>
+      <figcaption><b data-i="w3.t">3Dマットペイント</b><span data-i="w3.r">背景拡張・カメラプロジェクション</span></figcaption>
+    </a>
+    <a class="slide" href="#paintout" data-tkey="w4.t">
+      <video src="videos/paintout.mp4" poster="videos/paintout.jpg" muted playsinline preload="metadata" aria-hidden="true"></video>
+      <span class="veil"></span>
+      <figcaption><b data-i="w4.t">消し込み</b><span data-i="w4.r">ワイヤー・リグ除去・クリーンプレート作成</span></figcaption>
+    </a>
+    <a class="slide" href="#dance" data-tkey="w1.t">
+      <img src="videos/dance.png" alt="" width="1920" height="1080">
+      <span class="veil"></span>
+      <figcaption><b data-i="w1.t">踊らせてみた</b><span data-i="w1.r">モデリング・リギング・リターゲット・3D+2D合成</span></figcaption>
+    </a>
+    <button class="step prev" type="button" id="prev" data-i-aria="aria.pw" aria-label="前の作品"><svg aria-hidden="true"><use href="#arw"/></svg></button>
+    <button class="step next" type="button" id="next" data-i-aria="aria.nw" aria-label="次の作品"><svg aria-hidden="true"><use href="#arw"/></svg></button>
+    <div class="bars" id="bars">
+      <button class="bar" type="button" data-i-aria="w1.t" aria-label="踊らせてみた"><i><b></b></i></button>
+      <button class="bar" type="button" data-i-aria="w2.t" aria-label="ロト"><i><b></b></i></button>
+      <button class="bar" type="button" data-i-aria="w3.t" aria-label="3Dマットペイント"><i><b></b></i></button>
+      <button class="bar" type="button" data-i-aria="w4.t" aria-label="消し込み"><i><b></b></i></button>
+    </div>
+  </div>
+  <p class="tag"><b data-i="tag.a">モデリングからリギング、モーションのリターゲットまで。</b> <span data-i="tag.b">マットペイント、ロト、消し込みで実写プレートを仕上げます。</span></p>
+</header>
+
+<style>
+#work{padding-left:max(3vw,16px);padding-right:max(3vw,16px);padding-top:clamp(64px,9.5vw,140px)}
+#work .wrap{max-width:1500px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4.4vw,64px);row-gap:clamp(44px,6vw,86px)}
+.card{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;text-decoration:none;display:block;width:100%}
+.still{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b1a24;box-shadow:0 0 0 1px var(--line);transition:transform .18s steps(3),box-shadow .18s steps(3)}
+.still img,.still svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.still .wip,.bigwrap .wip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-family:var(--pix);-webkit-font-smoothing:none;font-size:clamp(16px,1.6vw,22px);letter-spacing:.04em;color:#5f5f66;text-shadow:0 0 5px #fff,0 0 5px #fff,0 0 10px #fff,0 0 10px #fff}
+.bigwrap{position:relative}
+.bigwrap .wip{font-size:clamp(20px,2vw,26px)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#00000014 2px 3px)}
+.card:hover .still,.card:focus-visible .still{transform:translate(-4px,-4px);box-shadow:0 0 0 1px var(--ink),8px 8px 0 var(--ink)}
+.card:focus-visible{outline:none}
+.card h2{font-size:16px;margin-top:18px;display:flex;gap:10px;align-items:baseline}
+.card h2 .num{font-style:normal;font-size:13px;color:var(--mut)}
+.card p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+h2.sec{font-size:15px;color:var(--mut);margin-bottom:18px}
+</style>
+<section class="band" id="work" style="padding-top:clamp(44px,5.6vw,78px)"><div class="wrap"><div class="grid">
+
+  <a class="card" href="#roto" data-tkey="w2.t">
+    <div class="still"><img src="videos/roto.jpg" alt=""><span class="scan"></span></div>
+    <h2><em class="num">01</em><span data-i="w2.t">ロト</span></h2>
+    <p data-i="w2.r">人物の切り抜き・髪とモーションブラーの処理</p>
+    <span class="more"><span data-i="pg.detail">制作の流れを見る</span><svg class="cur"><use href="#arw"/></svg></span>
+  </a>
+
+  <a class="card" href="#matte" data-tkey="w3.t">
+    <div class="still"><img src="videos/matte.jpg" alt=""><span class="scan"></span></div>
+    <h2><em class="num">02</em><span data-i="w3.t">3Dマットペイント</span></h2>
+    <p data-i="w3.r">背景拡張・カメラプロジェクション</p>
+    <span class="more"><span data-i="pg.detail">制作の流れを見る</span><svg class="cur"><use href="#arw"/></svg></span>
+  </a>
+
+  <a class="card" href="#paintout" data-tkey="w4.t">
+    <div class="still"><img src="videos/paintout.jpg" alt=""><span class="scan"></span></div>
+    <h2><em class="num">03</em><span data-i="w4.t">消し込み</span></h2>
+    <p data-i="w4.r">ワイヤー・リグ除去・クリーンプレート作成</p>
+    <span class="more"><span data-i="pg.detail">制作の流れを見る</span><svg class="cur"><use href="#arw"/></svg></span>
+  </a>
+
+  <a class="card" href="#dance" data-tkey="w1.t">
+    <div class="still"><img src="videos/dance.png" alt="" width="1920" height="1080"><span class="scan"></span><span class="wip" data-i="pg.soon">制作中</span></div>
+    <h2><em class="num">04</em><span data-i="w1.t">踊らせてみた</span></h2>
+    <p data-i="w1.r">モデリング・リギング・リターゲット・3D+2D合成</p>
+    <span class="more"><span data-i="pg.detail">制作の流れを見る</span><svg class="cur"><use href="#arw"/></svg></span>
+  </a>
+
+</div></div></section>
+
+<style>
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+.about{border-top:1px solid var(--line);padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
+.about .wrap{max-width:none}
+.prof{display:grid;grid-template-columns:minmax(36ch,1fr) auto;gap:clamp(32px,5vw,110px);align-items:start}
+.bio .who{font-family:Galmuri11,var(--pix);font-weight:700;-webkit-font-smoothing:none;font-size:clamp(28px,4.4vw,42px);line-height:1.25;margin:0 0 22px;-webkit-text-stroke:0.6px currentColor;paint-order:stroke fill}
+.bio p{margin:0 0 18px;font-size:18px;letter-spacing:-.015em;max-width:42em}
+.reach{margin:34px 0 0!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
+.mail{font-family:var(--pix);-webkit-font-smoothing:none;font-size:clamp(19px,2.6vw,26px);letter-spacing:0;text-decoration:none;box-shadow:inset 0 -10px 0 var(--sky);padding:0 3px 2px;white-space:nowrap;transition:box-shadow .2s}
+.mail:hover{box-shadow:inset 0 -34px 0 var(--sky)}
+.bio p:last-child{margin-bottom:0}
+.skills{justify-self:end}
+.skills h3{font-size:15px;color:var(--mut);margin-bottom:20px}
+.skills dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 22px;align-items:start}
+.skills dt{margin-top:7px}
+.skills dt{font-family:var(--pix);-webkit-font-smoothing:none;font-size:13px;color:var(--mut);white-space:nowrap}
+.skills dd{margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:9px 10px}
+.tools span{font-family:var(--pix);-webkit-font-smoothing:none;font-size:13px;line-height:1.5;border:1px solid var(--ink);background:var(--card);padding:6px 11px;color:var(--ink);box-shadow:3px 3px 0 var(--line)}
+.tools .tool{display:inline-flex;align-items:center;gap:7px}
+.tools .tool span{border:0;background:none;padding:0;box-shadow:none;font:inherit}
+.ic{width:15px;height:15px;flex:none;display:block;border-radius:3px;object-fit:contain}
+@media(max-width:1200px){.prof{grid-template-columns:minmax(0,1fr);gap:40px}.skills{justify-self:start;max-width:none}.skills dl{grid-template-columns:minmax(0,1fr);gap:6px 0}.skills dt{margin-top:12px}}
+footer{padding:26px max(3vw,16px) 46px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer .wrap{max-width:none}
+@media(prefers-reduced-motion:no-preference){
+.rv{opacity:0;transform:translateY(18px);transition:opacity .62s cubic-bezier(.2,.6,.2,1),transform .62s cubic-bezier(.2,.6,.2,1)}
+.rv.in{opacity:1;transform:none}
+}
+</style>
+<style>
+.other{border-top:1px solid var(--line);padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
+.other .wrap{max-width:1500px}
+.otherlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,34px)}
+.ocard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);padding:clamp(22px,2.6vw,32px);transition:transform .18s steps(3),box-shadow .18s steps(3)}
+.ocard:hover,.ocard:focus-visible{transform:translate(-4px,-4px);box-shadow:0 0 0 1px var(--ink),8px 8px 0 var(--ink);outline:none}
+.ocard b{display:block;font-family:var(--pix);-webkit-font-smoothing:none;font-weight:400;font-size:clamp(17px,1.8vw,21px);margin-bottom:12px}
+.ocard p{margin:0;color:var(--mut);font-size:15px;line-height:1.7}
+@media(max-width:700px){.otherlist{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band other" id="other"><div class="wrap">
+  <h2 class="sec" data-i="other.h">その他の作業</h2>
+  <div class="otherlist">
+    <a class="ocard" href="#tools">
+      <b data-i="tl.h">ツール開発</b>
+      <p data-i="tl.lead">Nukeの作業中にくり返していた手順を、自分用のメニューにまとめました。</p>
+      <span class="more"><span data-i="other.more">見る</span><svg class="cur"><use href="#arw"/></svg></span>
+    </a>
+    <a class="ocard" href="#archive">
+      <b data-i="arch.h">アーカイブ</b>
+      <p data-i="arch.lead">リールに入れていない、これまでのモデリングとルックの習作です。</p>
+      <span class="more"><span data-i="other.more">見る</span><svg class="cur"><use href="#arw"/></svg></span>
+    </a>
+  </div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+  <h2 class="sec" data-i="about.h">プロフィール</h2>
+  <div class="prof">
+    <div class="bio">
+      <p class="who" data-i="name">キム・ジョンウン</p>
+      <p data-i="about.p1">実写とCGが出会う境目を、違和感なくつなぐ仕事をしています。はじめはMayaで一枚の絵をつくる人間でした。その絵が動いてほしいという気持ちが、いまの仕事につながっています。</p>
+      <p data-i="about.p2">つくる側の目と、合成する側の目。その両方を持つアーティストを目指しています。</p>
+      <p class="reach" id="contact"><a class="mail" href="mailto:rossie769@gmail.com">rossie769@gmail.com</a></p>
+    </div>
+    <div class="skills">
+      <h3 data-i="sk.h">できること</h3>
+      <dl>
+        <dt data-i="sk.comp">コンポジット</dt>
+        <dd class="tools"><span data-i="c1">ロト</span><span data-i="c2">消し込み</span><span data-i="c3">3Dマットペイント</span><span data-i="c4">3D+2D合成</span></dd>
+        <dt data-i="sk.3d">3D</dt>
+        <dd class="tools"><span data-i="g1">モデリング</span><span data-i="g2">リギング</span><span data-i="g5">スキニング</span><span data-i="g3">リターゲット</span><span data-i="g6">ライティング</span><span data-i="g7">テクスチャリング</span><span data-i="g4">レンダリング</span></dd>
+        <dt data-i="sk.tool">ツール</dt>
+        <dd class="tools"><span class="tool"><img class="ic" src="icons/nuke.png" alt="" width="64" height="64"><span data-i="x1">Nuke</span></span><span class="tool"><img class="ic" src="icons/maya.png" alt="" width="64" height="64"><span data-i="x2">Maya</span></span><span class="tool"><span data-i="x8">V-Ray</span></span><span class="tool"><img class="ic" src="icons/zbrush.png" alt="" width="57" height="64"><span data-i="x3">ZBrush</span></span><span class="tool"><img class="ic" src="icons/substance.png" alt="" width="64" height="64"><span data-i="x4">Substance 3D Painter</span></span><span class="tool"><img class="ic" src="icons/photoshop.png" alt="" width="64" height="64"><span data-i="x5">Photoshop</span></span><span class="tool"><img class="ic" src="icons/illustrator.png" alt="" width="64" height="64"><span data-i="x6">Illustrator</span></span><span class="tool"><img class="ic" src="icons/premiere.png" alt="" width="64" height="64"><span data-i="x7">Premiere Pro</span></span></dd>
+      </dl>
+    </div>
+  </div>
+</div></section>
+<footer><div class="wrap" data-i="foot">© 2026 キム・ジョンウン・各リンクと画面の画像はサンプルです</div></footer>
+
+
+<script>
+{
+  const DICT={"ja": {"nav.work": "作品", "nav.arch": "アーカイブ", "nav.prof": "プロフィール", "nav.contact": "Contact", "name": "キム・ジョンウン", "tag.a": "モデリングからリギング、モーションのリターゲットまで。", "tag.b": "マットペイント、ロト、消し込みで実写プレートを仕上げます。", "w1.t": "踊らせてみた", "w1.r": "モデリング・リギング・リターゲット・3D+2D合成", "w2.t": "ロト", "w2.r": "人物の切り抜き・髪とモーションブラー・3D合成", "w3.t": "3Dマットペイント", "w3.r": "背景拡張・カメラプロジェクション", "w4.t": "消し込み", "w4.r": "ワイヤー・リグ除去・クリーンプレート作成", "w1.b": "自分でデザインしたキャラクターをモデリングし、リギングまで仕上げたうえで、ダンスモーションをリターゲットしました。3DCGと2Dの素材を一枚の絵にまとめています。楽曲は宝鐘マリン。", "w2.b": "動きのある人物をフレーム単位で切り抜きました。髪の毛の先やモーションブラーのかかった輪郭は、エッジを調整しながら馴染ませています。カメラを3Dで解いて手すりをモデリングし、拡張した背景とあわせて一枚の絵にまとめました。", "w3.b": "カメラトラッキングに合わせて背景を描き足し、カードに投影して奥行きを出しました。カメラが動いてもパースが破綻しないように組んでいます。", "w4.b": "ワイヤーやリグなど、画面に残ってはいけないものを消しました。前後のフレームから背景を持ってきてクリーンプレートをつくり、動きに合わせて馴染ませています。", "w1.s1": "モデリング", "w1.s2": "リギング", "w1.s3": "リターゲット", "w1.s4": "3D+2D合成", "w2.s1": "プレート", "w2.s2": "パーツ分け", "w2.s3": "髪の処理", "w2.s6": "グレーディングと仕上げ", "w2.d6": "床と左右の影を敷いて各パスを重ね、グレードとレンズディストーションで全体を整えました。", "w2.s5": "背景の作成とカードへのマッピング", "w2.d5": "拡張する背景をつくり、カードにマッピングしました。カメラは先に解いたトラッキングカメラをそのまま使い、カメラが動いてもパースが噛み合うようにしています。", "w2.s4": "カメラトラックと3D", "w3.s5": "カメラトラック", "w3.d5": "カメラを解いて三次元の空間を起こしました。以降の投影はすべてこのカメラを使っています。", "w3.s6": "背景の作成", "w3.d6": "画面の外へ続く背景をつくりました。", "w3.s7": "プロジェクション", "w3.d7": "つくった背景をカードとスフィアに投影し、トラッキングカメラでレンダリングして、カメラが動いてもパースが噛み合うようにしました。", "w3.s8": "3D要素の合成", "w3.d8": "Mayaでレンダリングした連番を持ち込み、空間に重ねました。", "w3.s9": "影と仕上げ", "w3.d9": "人物の影を別につくって敷き、被写界深度を加えたうえでグレードで全体を整えました。", "w3.s1": "プレート", "w3.s2": "キーイングとディスピル", "w3.s3": "マットの補強", "w3.s4": "エッジ処理", "w4.s5": "マットの分割", "w4.d5": "人物と手を複数のパートに分け、足すロトと引くロトを重ねました。手は動きが変わる区間を切り出して作り直しています。", "w4.s6": "要素の追加と仕上げ", "w4.d6": "壁の要素を足したうえで、Kodak GT5274のグレインとレンズディストーションをプレートに合わせて仕上げました。", "w4.s1": "プレート", "w4.s2": "カメラトラック", "w4.s3": "クリーンプレート", "w4.s4": "投影", "watch": "本編を見る", "note": "4つの枠は仮置きのサンプルです。各工程のキャプチャをいただければ差し替えます。", "arch.bar": "アーカイブ — 3Dスチル", "arch.hint": "ドラッグでワイヤーフレームと最終レンダーを比較", "a1": "おもちゃ", "a2": "おもちゃ", "a3": "おもちゃ", "a4": "おもちゃ", "a5": "おもちゃ", "a6": "おもちゃ", "about.h": "プロフィール", "about.p1": "実写とCGが出会う境目を、違和感なくつなぐ仕事をしています。はじめはMayaで一枚の絵をつくる人間でした。その絵が動いてほしいという気持ちが、いまの仕事につながっています。", "about.p2": "つくる側の目と、合成する側の目。その両方を持つアーティストを目指しています。", "t1": "Nuke", "t2": "3Dモデリング", "t3": "リギング", "t4": "リターゲット", "t5": "マットペイント", "contact.h": "コンタクト", "foot": "© 2026 キム・ジョンウン・各リンクと画面の画像はサンプルです", "aria.prev": "前へ", "aria.next": "次へ", "aria.close": "閉じる", "aria.pw": "前の作品", "aria.nw": "次の作品", "pg.back": "作品一覧へ戻る", "pg.process": "制作の流れ", "pg.role": "担当", "pg.tools": "使用ツール", "pg.draft": "この解説は下書きです。実際の工程に合わせて書き換えてください。", "pg.next": "次の作品", "pg.detail": "制作の流れを見る", "pg.shot": "工程のキャプチャが入ります", "w1.d1": "キャラクターのデザインを起こし、形をつくり込みます。", "w1.d2": "ボーンを入れ、動かせる状態にします。", "w1.d3": "ダンスのモーションをキャラクターに移します。", "w1.d4": "3DCGと2Dの素材を一枚の絵にまとめます。", "w2.d1": "ロトが必要になる動きのあるプレートを選びました。1920×1080のEXR連番、151フレーム。", "w2.d2": "コアのマットはModNetで出し、その外側を頭・上半身・両肩・腕・手・バッグに分けてロトを引きました。動きが変わるところはフレームで区切って作り直しています。Rotoノードは88個。", "w2.d3": "髪の毛は別に取り出して扱いました。パーツごとにエッジ検出・収縮・バウンディングボックス調整をまとめたセットを通し、毛先やモーションブラーのかかった輪郭を整えています。", "w2.d4": "カメラトラックに合わせてMayaで手すりをつくり、V-Rayでレンダリングしました。書き出した連番をNukeに持ち込み、プレートの上で合成しています。", "w3.d1": "素材を確認し、ノイズを整えました。", "w3.d2": "グリーンを抜き、被写体に乗った緑かぶりを取り除きました。", "w3.d3": "キーで拾いきれないところは、ロトとロトペイントで補いました。", "w3.d4": "マットを広げて縁をぼかし、背景と接する線が浮かないようにしました。", "w4.d1": "EXR連番のプレートで、画面に残してはいけないものを洗い出しました。", "w4.d2": "カメラを解き、ポイントクラウドで空間の合い方を確認しました。", "w4.d3": "対象が写り込んでいないフレームから背景を集め、解像度を上げたクリーンプレートを用意しました。", "w4.d4": "クリーンプレートをカードに投影し、トラッキングカメラでレンダリングして動きに乗せました。ずれはコーナーピンで詰めています。", "pg.prev": "前の作品", "cmp.h": "原板と最終", "cmp.hint": "バーをドラッグして見比べてください", "cmp.before": "原板", "cmp.after": "最終", "cmp.need": "原板の画像をここに入れます", "sk.h": "できること", "sk.comp": "コンポジット", "sk.3d": "3D", "sk.tool": "ツール", "c1": "ロト", "c2": "消し込み", "c3": "3Dマットペイント", "c4": "3D+2D合成", "g1": "モデリング", "g2": "リギング", "g3": "リターゲット", "g4": "レンダリング", "x1": "Nuke", "x2": "Maya", "x3": "ZBrush", "x4": "Substance 3D Painter", "x5": "Photoshop", "x6": "Illustrator", "arch.need": "ワイヤーフレームの画像をここに入れます", "nav.tools": "ツール開発", "other.h": "その他の作業", "note.h": "アーティストノート", "w2.note": "カメラトラックが人物の動きまで妙に拾ってしまうのが、いちばん厄介でした。手がぶれるとカメラまで一緒にぶれるので、その上に3Dの手すりを置いても位置が合いません。\n\n最後はTransformノードで、フレームを見ながら一つずつ合わせていきました。根気で押し切ったところです。 (=^･ω･^=)", "note.todo": "このショットで難しかったところを、ここに書きます。", "other.more": "見る", "tl.h": "ツール開発", "tl.lead": "Nukeの作業中にくり返していた手順を、自分用のメニューにまとめました。", "tl.draft": "説明は下書きです。実際の挙動に合わせて書き換えてください。", "tl.key": "ショートカット", "tl.todo": "説明を入れてください", "tl.code": "コードはこれから載せます", "t1.n": "Resolution Compare", "t1.d": "選んだ2つのノードの解像度とピクセルアスペクト比を、小さな窓に並べて確認します。実写プレートと作業用の拡張フレームで幅が違うときに使います。", "t2.n": "Viewer A/B Compare", "t2.d": "ビューアのAとBを切り替えて、実際の画で位置がずれていないか見比べます。", "t3.n": "Vertical Layout", "t4.n": "Custom RenderSplines", "t5.n": "Set RenderSplines Thickness", "x8": "V-Ray", "x7": "Premiere Pro", "arch.h": "アーカイブ", "arch.sub": "3Dスチル", "arch.lead": "リールに入れていない、これまでのモデリングとルックの習作です。", "arch.spin": "ドラッグで回転", "arch.nospin": "ターンテーブルの連番画像を入れると回せるようになります", "arch.wire": "ワイヤー", "arch.render": "レンダー", "arch.wipe": "ワイヤーと最終レンダーを見比べる", "g5": "スキニング", "g6": "ライティング", "g7": "テクスチャリング", "pg.soon": "制作中"}, "ko": {"nav.work": "작품", "nav.arch": "아카이브", "nav.prof": "프로필", "nav.contact": "연락처", "name": "김정은", "tag.a": "모델링부터 리깅, 모션 리타게팅까지.", "tag.b": "매트페인팅, 로토, 리무빙으로 실사 플레이트를 마무리합니다.", "w1.t": "춤추어 보았다", "w1.r": "모델링 · 리깅 · 리타게팅 · 3D+2D 합성", "w2.t": "로토", "w2.r": "인물 분리 · 머리카락과 모션 블러 · 3D 합성", "w3.t": "3D 매트페인팅", "w3.r": "배경 확장 · 카메라 프로젝션", "w4.t": "리무빙", "w4.r": "와이어 · 리그 제거 · 클린 플레이트 제작", "w1.b": "직접 디자인한 캐릭터를 모델링하고 리깅까지 마친 뒤, 댄스 모션을 리타게팅했습니다. 3DCG와 2D 소재를 한 장면으로 합쳤습니다. 음악은 호쇼 마린.", "w2.b": "움직이는 인물을 프레임 단위로 분리했습니다. 머리카락 끝과 모션 블러가 걸린 외곽선은 에지를 조정해 자연스럽게 맞췄습니다. 카메라를 3D로 풀어 난간을 모델링해 넣고, 확장한 배경과 함께 한 장면으로 합쳤습니다.", "w3.b": "카메라 트래킹에 맞춰 배경을 그려 넣고, 카드에 투영해 깊이를 만들었습니다. 카메라가 움직여도 원근이 무너지지 않게 구성했습니다.", "w4.b": "와이어나 리그처럼 화면에 남으면 안 되는 것들을 지웠습니다. 앞뒤 프레임에서 배경을 가져와 클린 플레이트를 만들고 움직임에 맞춰 붙였습니다.", "w1.s1": "모델링", "w1.s2": "리깅", "w1.s3": "리타게팅", "w1.s4": "3D+2D 합성", "w2.s1": "플레이트", "w2.s2": "파트별 분할", "w2.s3": "머리카락 처리", "w2.s6": "그레이딩과 마무리", "w2.d6": "바닥과 좌우 그림자를 깔고 각 패스를 겹친 뒤, 그레이드와 렌즈 디스토션으로 전체를 맞췄습니다.", "w2.s5": "배경 생성과 카드 맵핑", "w2.d5": "확장할 배경을 만들어 카드에 맵핑했습니다. 카메라는 앞서 푼 트래킹 카메라를 그대로 써서, 카메라가 움직여도 원근이 맞물리게 했습니다.", "w2.s4": "카메라 트래킹과 3D", "w3.s5": "카메라 트래킹", "w3.d5": "카메라를 풀어 3차원 공간을 잡았습니다. 이후 투영은 모두 이 카메라를 씁니다.", "w3.s6": "배경 제작", "w3.d6": "화면 밖으로 이어질 배경을 만들었습니다.", "w3.s7": "프로젝션", "w3.d7": "만든 배경을 카드와 스피어에 투영하고 트래킹 카메라로 렌더해, 카메라가 움직여도 원근이 맞물리게 했습니다.", "w3.s8": "3D 요소 합성", "w3.d8": "Maya에서 렌더한 연번을 가져와 공간에 얹었습니다.", "w3.s9": "그림자와 마무리", "w3.d9": "인물 그림자를 따로 만들어 깔고, 심도를 더한 뒤 그레이드로 전체를 맞췄습니다.", "w3.s1": "플레이트", "w3.s2": "키잉과 디스필", "w3.s3": "매트 보강", "w3.s4": "에지 처리", "w4.s5": "매트 분할", "w4.d5": "인물과 손을 여러 파트로 나누고, 더하는 로토와 빼는 로토를 겹쳤습니다. 손은 움직임이 바뀌는 구간을 끊어 따로 만들었습니다.", "w4.s6": "요소 추가와 마무리", "w4.d6": "벽의 요소를 더한 뒤, Kodak GT5274 그레인과 렌즈 디스토션을 플레이트에 맞춰 마무리했습니다.", "w4.s1": "플레이트", "w4.s2": "카메라 트래킹", "w4.s3": "클린 플레이트", "w4.s4": "프로젝션", "watch": "본편 보기", "note": "네 칸은 임시 샘플입니다. 공정별 캡처를 주시면 교체합니다.", "arch.bar": "아카이브 — 3D 스틸", "arch.hint": "드래그해서 와이어프레임과 최종 렌더 비교", "a1": "장난감", "a2": "장난감", "a3": "장난감", "a4": "장난감", "a5": "장난감", "a6": "장난감", "about.h": "프로필", "about.p1": "실사와 CG가 만나는 경계를 자연스럽게 잇는 일을 합니다. 처음에는 Maya로 한 장의 그림을 만드는 사람이었습니다. 그 그림이 움직였으면 좋겠다는 생각이 지금의 일로 이어졌습니다.", "about.p2": "만드는 사람의 눈과 합성하는 사람의 눈. 그 둘을 함께 가진 아티스트를 목표로 합니다.", "t1": "Nuke", "t2": "3D 모델링", "t3": "리깅", "t4": "리타게팅", "t5": "매트페인팅", "contact.h": "연락처", "foot": "© 2026 김정은 · 각 링크와 화면 이미지는 샘플입니다", "aria.prev": "이전", "aria.next": "다음", "aria.close": "닫기", "aria.pw": "이전 작품", "aria.nw": "다음 작품", "pg.back": "작품 목록으로", "pg.process": "작업 과정", "pg.role": "담당", "pg.tools": "사용 툴", "pg.draft": "이 설명은 초안입니다. 실제 공정에 맞게 고쳐 주세요.", "pg.next": "다음 작품", "pg.detail": "작업 과정 보기", "pg.shot": "공정 캡처가 들어갈 자리", "w1.d1": "캐릭터 디자인을 잡고 형태를 만듭니다.", "w1.d2": "본을 넣어 움직일 수 있는 상태로 만듭니다.", "w1.d3": "댄스 모션을 캐릭터에 옮깁니다.", "w1.d4": "3DCG와 2D 소재를 한 장면으로 합칩니다.", "w2.d1": "로토가 필요할 만한 움직임이 있는 플레이트를 골랐습니다. 1920×1080 EXR 시퀀스, 151프레임.", "w2.d2": "코어 매트는 ModNet으로 뽑고, 그 바깥을 머리, 상체, 양쪽 어깨, 팔, 손, 가방으로 나눠 각각 로토를 그렸습니다. 움직임이 바뀌는 지점은 프레임 구간을 끊어 다시 만들었습니다. Roto 노드 88개.", "w2.d3": "머리카락은 따로 떼어내 다뤘습니다. 파트마다 에지 검출, 수축, 바운딩 박스 조정을 묶은 세트를 통과시켜 가닥 끝과 모션 블러가 걸린 외곽선을 정리했습니다.", "w2.d4": "카메라 트랙에 맞춰 Maya에서 난간을 만들고 V-Ray로 렌더했습니다. 뽑아낸 시퀀스를 Nuke로 가져와 플레이트 위에 합성했습니다.", "w3.d1": "원본 소재를 확인하고 노이즈를 정리했습니다.", "w3.d2": "그린을 키로 뽑고, 피사체에 물든 초록 기운을 걷어냈습니다.", "w3.d3": "키로 다 잡히지 않는 부분은 로토와 로토페인트로 메웠습니다.", "w3.d4": "매트를 넓히고 가장자리를 흐려서, 배경과 맞닿는 선이 튀지 않게 했습니다.", "w4.d1": "EXR 시퀀스 플레이트에서 화면에 남으면 안 되는 것들을 추려냈습니다.", "w4.d2": "카메라를 풀고 포인트 클라우드로 공간이 맞물리는지 확인했습니다.", "w4.d3": "대상이 가려지지 않은 프레임에서 배경을 모아, 해상도를 올린 클린 플레이트를 만들었습니다.", "w4.d4": "클린 플레이트를 카드에 투영하고 트래킹 카메라로 렌더해 움직임에 얹었습니다. 어긋나는 부분은 코너핀으로 잡았습니다.", "pg.prev": "이전 작품", "cmp.h": "원본과 최종", "cmp.hint": "바를 끌어서 비교해 보세요", "cmp.before": "원본", "cmp.after": "최종", "cmp.need": "원본 플레이트 이미지가 들어갈 자리", "sk.h": "할 수 있는 작업", "sk.comp": "합성", "sk.3d": "3D", "sk.tool": "사용 툴", "c1": "로토", "c2": "리무빙", "c3": "3D 매트페인팅", "c4": "3D+2D 합성", "g1": "모델링", "g2": "리깅", "g3": "리타게팅", "g4": "렌더링", "x1": "Nuke", "x2": "Maya", "x3": "ZBrush", "x4": "Substance 3D Painter", "x5": "Photoshop", "x6": "Illustrator", "arch.need": "와이어프레임 이미지가 들어갈 자리", "nav.tools": "도구 개발", "other.h": "그 외 작업", "note.h": "아티스트의 노트", "w2.note": "카메라 트래킹이 인물 움직임까지 묘하게 따라가는 게 제일 까다로웠습니다. 손이 흔들리면 카메라도 같이 흔들려서, 그 위에 3D 난간을 올려도 위치가 계속 어긋났어요.\n\n결국 Transform 노드로 프레임을 보면서 하나씩 맞췄습니다. 끈기와 집념으로 밀어붙인 부분이에요. (=^･ω･^=)", "note.todo": "이 샷에서 어려웠던 점을 여기에 적습니다.", "other.more": "보기", "tl.h": "도구 개발", "tl.lead": "Nuke 작업 중 반복하던 과정을 직접 메뉴로 묶었습니다.", "tl.draft": "설명은 초안입니다. 실제 동작에 맞게 고쳐 주세요.", "tl.key": "단축키", "tl.todo": "설명을 넣어 주세요", "tl.code": "코드는 추후 추가", "t1.n": "Resolution Compare", "t1.d": "선택한 두 노드의 해상도와 픽셀 종횡비를 작은 창에 나란히 보여줍니다. 실사 플레이트와 작업용 확장 프레임의 가로 폭이 다를 때 씁니다.", "t2.n": "Viewer A/B Compare", "t2.d": "뷰어의 A와 B를 전환해서 실제 화면에서 위치가 밀리지 않았는지 비교합니다.", "t3.n": "Vertical Layout", "t4.n": "Custom RenderSplines", "t5.n": "Set RenderSplines Thickness", "x8": "V-Ray", "x7": "Premiere Pro", "arch.h": "아카이브", "arch.sub": "3D 스틸", "arch.lead": "릴에 넣지 않은, 그동안의 모델링과 룩 습작입니다.", "arch.spin": "드래그해서 회전", "arch.nospin": "턴테이블 연번 이미지를 넣으면 회전됩니다", "arch.wire": "와이어", "arch.render": "렌더", "arch.wipe": "와이어프레임과 최종 렌더 비교", "g5": "스키닝", "g6": "라이팅", "g7": "텍스처링", "pg.soon": "제작 중"}, "en": {"nav.work": "Work", "nav.arch": "Archive", "nav.prof": "Profile", "nav.contact": "Contact", "name": "Kim Jungeun", "tag.a": "Modelling, rigging, motion retargeting.", "tag.b": "Matte painting, roto and paint-out to finish the plate.", "w1.t": "Made It Dance", "w1.r": "Modelling · Rigging · Retargeting · 3D+2D comp", "w2.t": "Roto", "w2.r": "Character isolation · hair and motion blur · 3D comp", "w3.t": "3D matte painting", "w3.r": "Set extension · camera projection", "w4.t": "Paint-out", "w4.r": "Wire and rig removal · clean plates", "w1.b": "I designed the character, modelled and rigged it, then retargeted a dance motion onto it, bringing the 3D and 2D elements together into one image. Music by Houshou Marine.", "w2.b": "Frame-by-frame isolation of a moving figure, with hair tips and motion-blurred edges tuned so the matte sits naturally. The camera was solved in 3D, the railing modelled and rendered back in, and everything brought together with the extended background.", "w3.b": "Background painted to match the camera track and projected onto cards for depth, built so the perspective holds as the camera moves.", "w4.b": "Wires, rigs and anything that shouldn't stay in frame, removed. Clean plates built from neighbouring frames and tracked back in.", "w1.s1": "Modelling", "w1.s2": "Rigging", "w1.s3": "Retargeting", "w1.s4": "3D+2D comp", "w2.s1": "Plate", "w2.s2": "Splitting by part", "w2.s3": "Hair", "w2.s6": "Grading and finish", "w2.d6": "Floor and side shadows laid in, the passes stacked, then grade and lens distortion to tie the frame together.", "w2.s5": "Background and card mapping", "w2.d5": "The background was built and mapped onto cards, using the same tracked camera so the perspective holds as the camera moves.", "w2.s4": "Camera track and 3D", "w3.s5": "Camera track", "w3.d5": "The camera was solved to recover the 3D space; everything projected afterwards uses it.", "w3.s6": "Building the background", "w3.d6": "The background that carries on past the frame was built.", "w3.s7": "Projection", "w3.d7": "It was projected onto cards and a sphere and rendered through the tracked camera, so the perspective holds as the camera moves.", "w3.s8": "3D elements", "w3.d8": "A sequence rendered in Maya was brought in and set into the space.", "w3.s9": "Shadows and finish", "w3.d9": "A separate shadow pass was laid under the figure, depth of field added, and the whole frame graded.", "w3.s1": "Plate", "w3.s2": "Key and despill", "w3.s3": "Filling the matte", "w3.s4": "Edge work", "w4.s5": "Splitting the matte", "w4.d5": "Figure and hands were split into parts, with additive and subtractive roto layered together. The hands were rebuilt over the frames where the motion changes.", "w4.s6": "Added elements and finish", "w4.d6": "Elements were added to the wall, then Kodak GT5274 grain and lens distortion matched back to the plate.", "w4.s1": "Plate", "w4.s2": "Camera track", "w4.s3": "Clean plate", "w4.s4": "Projection", "watch": "Watch the full piece", "note": "These four frames are placeholders until the step captures are in.", "arch.bar": "Archive — 3D stills", "arch.hint": "Drag to compare wireframe and final render", "a1": "Toys", "a2": "Toys", "a3": "Toys", "a4": "Toys", "a5": "Toys", "a6": "Toys", "about.h": "Profile", "about.p1": "I work on the seam where live action meets CG. I began as someone who made a single still image in Maya. Wanting that image to move is what led me to the work I do now.", "about.p2": "I want both eyes: the one that builds the asset and the one that puts it in the shot.", "t1": "Nuke", "t2": "3D modelling", "t3": "Rigging", "t4": "Retargeting", "t5": "Matte painting", "contact.h": "Contact", "foot": "© 2026 Kim Jungeun · Links and screen images are placeholders", "aria.prev": "Previous", "aria.next": "Next", "aria.close": "Close", "aria.pw": "Previous work", "aria.nw": "Next work", "pg.back": "Back to work", "pg.process": "Process", "pg.role": "Role", "pg.tools": "Tools", "pg.draft": "This write-up is a draft — replace it with your own account of the work.", "pg.next": "Next work", "pg.detail": "See the process", "pg.shot": "Step capture goes here", "w1.d1": "Designing the character and building the forms.", "w1.d2": "Adding bones so the model can move.", "w1.d3": "Transferring the dance motion onto the character.", "w1.d4": "Bringing the 3D and 2D elements together into one image.", "w2.d1": "A plate chosen for the kind of movement that needs roto. A 151-frame EXR sequence at 1920×1080.", "w2.d2": "ModNet produced the core matte; outside it, head, torso, shoulders, arms, hands and bag were each rotoscoped, then split again at the frames where the motion changes. 88 Roto nodes in all.", "w2.d3": "Hair was pulled out and handled on its own. Each part runs through the same edge-detect, erode and bounding-box set to settle the strand tips and motion-blurred outlines.", "w2.d4": "Matched to the camera track, the railing was built in Maya and rendered with V-Ray. The rendered sequence was brought into Nuke and composited over the plate.", "w3.d1": "The source was checked over and denoised.", "w3.d2": "The green was pulled and the spill taken off the subject.", "w3.d3": "What the key could not hold was filled in with roto and rotopaint.", "w3.d4": "The matte was grown and its edge softened so the line against the background does not read as cut.", "w4.d1": "Working from an EXR sequence, everything that should not stay in frame was identified.", "w4.d2": "The camera was solved and checked against a point cloud.", "w4.d3": "Background was gathered from frames where the subject was clear, and built into an upscaled clean plate.", "w4.d4": "The clean plate was projected onto cards and rendered through the tracked camera to follow the move, with corner pins closing the gaps.", "pg.prev": "Previous work", "cmp.h": "Plate and final", "cmp.hint": "Drag the bar to compare", "cmp.before": "PLATE", "cmp.after": "FINAL", "cmp.need": "Source plate image goes here", "sk.h": "What I do", "sk.comp": "Compositing", "sk.3d": "3D", "sk.tool": "Tools", "c1": "Roto", "c2": "Paint-out", "c3": "3D matte painting", "c4": "3D+2D comp", "g1": "Modelling", "g2": "Rigging", "g3": "Retargeting", "g4": "Rendering", "x1": "Nuke", "x2": "Maya", "x3": "ZBrush", "x4": "Substance 3D Painter", "x5": "Photoshop", "x6": "Illustrator", "arch.need": "Wireframe capture goes here", "nav.tools": "Tools", "other.h": "Other work", "note.h": "Artist's note", "w2.note": "The hardest part was that the camera solve quietly picked up the subject's own motion. When her hand shook the camera shook with it, so the 3D railing never sat where it should.\n\nIn the end I matched it frame by frame with Transform nodes. Pure stubbornness. (=^･ω･^=)", "note.todo": "What was difficult in this shot goes here.", "other.more": "View", "tl.h": "Tool development", "tl.lead": "Steps I kept repeating in Nuke, pulled together into a menu of my own.", "tl.draft": "These notes are a draft — replace them with what each tool really does.", "tl.key": "Shortcut", "tl.todo": "Description to be filled in", "tl.code": "Code to be added", "t1.n": "Resolution Compare", "t1.d": "Shows the resolution and pixel aspect of two selected nodes side by side in a small window, for when the plate and the working frame differ in width.", "t2.n": "Viewer A/B Compare", "t2.d": "Flips the viewer between A and B to check whether anything has shifted in the actual frame.", "t3.n": "Vertical Layout", "t4.n": "Custom RenderSplines", "t5.n": "Set RenderSplines Thickness", "x8": "V-Ray", "x7": "Premiere Pro", "arch.h": "Archive", "arch.sub": "3D stills", "arch.lead": "Modelling and look studies that didn't make the reel.", "arch.spin": "Drag to rotate", "arch.nospin": "Add a turntable sequence and this will spin", "arch.wire": "Wire", "arch.render": "Render", "arch.wipe": "Compare wireframe and final render", "g5": "Skinning", "g6": "Lighting", "g7": "Texturing", "pg.soon": "In production"}};
+  let lang='ja';
+  const apply=(root)=>{
+    const d=DICT[lang];
+    for(const el of root.querySelectorAll('[data-i]')){const v=d[el.dataset.i];if(v!==undefined)el.textContent=v}
+    for(const el of root.querySelectorAll('[data-i-aria]')){const v=d[el.dataset.iAria];if(v!==undefined)el.setAttribute('aria-label',v)}
+  };
+  window.__i18n={
+    get lang(){return lang},
+    t(k){return DICT[lang][k]},
+    apply
+  };
+  const set=(l)=>{
+    if(!DICT[l])return;
+    lang=l;
+    document.documentElement.lang=l;
+    apply(document);
+    for(const b of document.querySelectorAll('#langs button'))b.setAttribute('aria-pressed',String(b.dataset.lang===l));
+    try{localStorage.setItem('lang',l)}catch(e){}
+  };
+  window.__i18n.set=set;
+  for(const b of document.querySelectorAll('#langs button'))b.addEventListener('click',()=>set(b.dataset.lang));
+  let saved=null;
+  try{saved=localStorage.getItem('lang')}catch(e){}
+  if(saved&&DICT[saved])set(saved);
+}
+</script>
+
+<script>
+{
+  const slides=[...document.querySelectorAll('.slide')];
+  const bars=[...document.querySelectorAll('.bar')];
+  const fills=bars.map(b=>b.querySelector('b'));
+  const stage=document.getElementById('stage');
+  const still=matchMedia('(prefers-reduced-motion:reduce)');
+  const FALLBACK=5;
+  let at=0,timer=null,held=false,planned=FALLBACK,startedAt=0,rest=FALLBACK;
+  const vid=(i)=>slides[i].querySelector('video');
+  const span=(i)=>{const v=vid(i);return v&&isFinite(v.duration)&&v.duration>0?v.duration:FALLBACK};
+  const fillTo=(i,sec)=>{
+    const f=fills[i];
+    f.style.transition='none';f.style.width='0';
+    void f.offsetWidth;
+    if(still.matches)return;
+    f.style.transition='width '+sec.toFixed(2)+'s linear';
+    f.style.width='100%';
+  };
+  const freeze=(i)=>{const f=fills[i];const w=f.getBoundingClientRect().width;f.style.transition='none';f.style.width=w+'px'};
+  const thaw=(i,sec)=>{const f=fills[i];void f.offsetWidth;f.style.transition='width '+sec.toFixed(2)+'s linear';f.style.width='100%'};
+  const clear=(i)=>{const f=fills[i];f.style.transition='none';f.style.width='0'};
+  const arm=(sec)=>{clearTimeout(timer);if(still.matches||held)return;timer=setTimeout(()=>go(at+1),sec*1000+250)};
+  const go=(n)=>{
+    at=(n+slides.length)%slides.length;
+    slides.forEach((el,i)=>{
+      el.toggleAttribute('data-on',i===at);
+      const v=el.querySelector('video');
+      if(!v)return;
+      if(i===at){try{v.currentTime=0}catch(e){}if(!held&&!still.matches)v.play().catch(()=>{})}
+      else{v.pause();try{v.currentTime=0}catch(e){}}
+    });
+    fills.forEach((f,i)=>{if(i!==at)clear(i)});
+    planned=span(at);rest=planned;startedAt=performance.now();
+    fillTo(at,planned);
+    arm(planned);
+  };
+  for(const b of bars)b.addEventListener('click',()=>go(bars.indexOf(b)));
+  const step=(d)=>go(at+d);
+  document.getElementById('prev').addEventListener('click',()=>step(-1));
+  document.getElementById('next').addEventListener('click',()=>step(1));
+  document.addEventListener('keydown',(e)=>{
+    if(e.key==='ArrowLeft')step(-1);
+    if(e.key==='ArrowRight')step(1);
+  });
+  const hold=(on)=>{
+    if(on===held)return;
+    held=on;
+    const v=vid(at);
+    if(on){
+      clearTimeout(timer);
+      rest=Math.max(0,planned-(performance.now()-startedAt)/1000);
+      freeze(at);
+      if(v)v.pause();
+    }else{
+      startedAt=performance.now();planned=rest;
+      thaw(at,rest);
+      if(v&&!still.matches)v.play().catch(()=>{});
+      arm(rest);
+    }
+  };
+  for(const el of slides){
+    const v=el.querySelector('video');
+    if(!v)continue;
+    v.addEventListener('loadedmetadata',()=>{
+      const i=slides.indexOf(el);
+      if(i!==at||held)return;
+      planned=span(i);rest=planned;startedAt=performance.now();
+      fillTo(i,planned);arm(planned);
+    });
+    v.addEventListener('ended',()=>{if(slides.indexOf(el)===at&&!held)go(at+1)});
+  }
+  go(0);
+}
+</script>
+
+<style>
+.page .band{padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
+.page .wrap{max-width:1360px}
+.navrow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:clamp(24px,4vw,40px)}
+.back,.prevwork{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);text-decoration:none}
+.back:hover,.prevwork:hover{color:var(--ink)}
+.prevwork b{font-family:var(--pix);-webkit-font-smoothing:none;font-weight:400;color:var(--ink)}
+.prevwork .cur{width:9px;height:14px;margin:0}
+.back .cur{width:9px;height:14px;margin:0}
+.page h1{font-size:clamp(26px,4.4vw,42px)}
+.roles{margin:14px 0 clamp(26px,4vw,40px);font-size:15px;color:var(--mut)}
+.roles b{font-weight:400;color:var(--ink);margin-right:10px}
+.big{display:block;width:100%;aspect-ratio:16/9;background:#0b1a24;border:1px solid var(--line)}
+img.big{height:auto;object-fit:cover}
+.soon{display:grid;place-items:center}
+.soon span{font-family:var(--pix);-webkit-font-smoothing:none;font-size:13px;color:#ffffffa6;border:1px solid #ffffff3d;padding:7px 14px}
+.page .lead{margin:clamp(22px,3vw,30px) 0 clamp(22px,3vw,28px);font-size:18px;max-width:none}
+.page h2.sec{margin-bottom:10px}
+.draft{margin:0 0 clamp(24px,3vw,32px);font-size:13px;color:var(--mut)}
+.comp{position:relative;width:100%;aspect-ratio:var(--ar,16/9);overflow:hidden;border:1px solid var(--line);touch-action:none;background:#0c1620}
+.comp .lay{position:absolute;inset:0}
+.comp .lay svg,.comp .lay img{display:block;width:100%;height:100%;object-fit:cover}
+.comp .wire{clip-path:inset(0 calc(100% - var(--x,50) * 1%) 0 0)}
+.comp .plate{background:#1b1f24;display:grid;place-items:center}
+.comp .plate span{font-size:13px;color:#ffffffa6;padding:0 16px;text-align:center}
+.handle{position:absolute;top:0;bottom:0;left:calc(var(--x,50) * 1%);width:4px;margin-left:-2px;pointer-events:none;background:repeating-linear-gradient(#fff 0 4px,#0d1620 4px 8px)}
+.handle .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:39px;height:39px;display:block}
+.cmpbig{width:100%;margin:0 0 16px;--ar:16/9}
+.flow li.wide{grid-template-columns:minmax(0,1fr)}
+.flow li.wide .draft{margin:12px 0 0}
+.cmpbig .lay img{display:block;width:100%;height:100%;object-fit:cover}
+.plate{background:#1b1f24;display:grid;place-items:center}
+.plate span{font-size:13px;color:#ffffffa6;padding:0 16px;text-align:center}
+.shotimg{display:block;width:100%;max-width:640px;image-rendering:pixelated;border:1px solid var(--line);background:#2b2b2b;margin:0 0 18px}
+.toollist{list-style:none;margin:0;padding:0;display:grid;gap:clamp(22px,3vw,34px);max-width:52em}
+.toollist li{border-top:1px solid var(--line);padding-top:clamp(16px,2vw,22px)}
+.toollist h3{font-size:17px;display:flex;gap:12px;align-items:baseline}
+.toollist h3 em{font-style:normal;color:var(--mut);font-size:14px}
+.key{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px}
+.key b{font-family:var(--pix);-webkit-font-smoothing:none;font-weight:400;color:var(--mut)}
+.key code{font-family:var(--pix);-webkit-font-smoothing:none;font-size:13px;border:1px solid var(--ink);background:var(--card);padding:4px 9px;box-shadow:2px 2px 0 var(--line)}
+.toollist p:not(.key){margin:12px 0 0;color:var(--mut);font-size:15px}
+.toollist .todo{color:var(--mut);opacity:.7}
+.toolrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 clamp(40px,6vw,64px)}
+.toolrow b{font-family:var(--pix);-webkit-font-smoothing:none;font-weight:400;font-size:13px;color:var(--mut)}
+.toolrow .tools{display:flex;flex-wrap:wrap;gap:9px 10px}
+.archive .wrap{max-width:1100px}
+.viewer{display:grid;gap:clamp(18px,2.6vw,28px);margin-top:clamp(24px,3.4vw,36px)}
+.stageBox{position:relative;width:min(100%,calc(66svh * var(--ar,16/9)));aspect-ratio:var(--ar,16/9);margin:0 auto;overflow:hidden;background:#0c1620;border:1px solid var(--line);touch-action:none;cursor:ew-resize}
+.stageBox img.rend{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stageBox .lay{position:absolute;inset:0}
+.stageBox .wire{clip-path:inset(0 calc(100% - var(--x,0) * 1%) 0 0)}
+.stageBox .plate{background:#1b1f24;display:grid;place-items:center}
+.stageBox .plate span{font-size:13px;color:#ffffffa6;padding:0 16px;text-align:center}
+.tagL,.tagR{position:absolute;top:12px;font-family:var(--pix);-webkit-font-smoothing:none;font-size:12px;color:#fff;background:#0d1620;padding:4px 8px;pointer-events:none}
+.tagL{left:12px}.tagR{right:12px}
+.spin{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-family:var(--pix);-webkit-font-smoothing:none;font-size:12px;color:#fff;background:#0d1620;padding:4px 10px;pointer-events:none}
+.vmeta h2{font-size:19px}
+.vnote{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.wiperow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px;max-width:520px}
+.wiperow b{font-family:var(--pix);-webkit-font-smoothing:none;font-weight:400;font-size:13px;color:var(--mut)}
+.wiperow input{flex:1;min-width:200px;height:30px;-webkit-appearance:none;appearance:none;background:none;cursor:ew-resize}
+.wiperow input::-webkit-slider-runnable-track{height:6px;border:1px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--line);border-radius:0}
+.wiperow input::-moz-range-track{height:6px;border:1px solid var(--ink);background:var(--card);box-shadow:3px 3px 0 var(--line);border-radius:0}
+.wiperow input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;margin-top:-11px;width:26px;height:26px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2013%2013%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20fill=%22%230d1620%22%20d=%22M4%200h1v1h-1zM5%200h1v1h-1zM6%200h1v1h-1zM7%200h1v1h-1zM8%200h1v1h-1zM2%201h1v1h-1zM3%201h1v1h-1zM4%201h1v1h-1zM8%201h1v1h-1zM9%201h1v1h-1zM10%201h1v1h-1zM1%202h1v1h-1zM2%202h1v1h-1zM10%202h1v1h-1zM11%202h1v1h-1zM1%203h1v1h-1zM11%203h1v1h-1zM0%204h1v1h-1zM1%204h1v1h-1zM11%204h1v1h-1zM12%204h1v1h-1zM0%205h1v1h-1zM12%205h1v1h-1zM0%206h1v1h-1zM12%206h1v1h-1zM0%207h1v1h-1zM12%207h1v1h-1zM0%208h1v1h-1zM1%208h1v1h-1zM11%208h1v1h-1zM12%208h1v1h-1zM1%209h1v1h-1zM11%209h1v1h-1zM1%2010h1v1h-1zM2%2010h1v1h-1zM10%2010h1v1h-1zM11%2010h1v1h-1zM2%2011h1v1h-1zM3%2011h1v1h-1zM4%2011h1v1h-1zM8%2011h1v1h-1zM9%2011h1v1h-1zM10%2011h1v1h-1zM4%2012h1v1h-1zM5%2012h1v1h-1zM6%2012h1v1h-1zM7%2012h1v1h-1zM8%2012h1v1h-1z%22/%3E%3Cpath%20fill=%22%23fff%22%20d=%22M5%201h1v1h-1zM6%201h1v1h-1zM7%201h1v1h-1zM3%202h1v1h-1zM4%202h1v1h-1zM5%202h1v1h-1zM6%202h1v1h-1zM7%202h1v1h-1zM8%202h1v1h-1zM9%202h1v1h-1zM2%203h1v1h-1zM3%203h1v1h-1zM4%203h1v1h-1zM5%203h1v1h-1zM6%203h1v1h-1zM7%203h1v1h-1zM8%203h1v1h-1zM9%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM3%204h1v1h-1zM4%204h1v1h-1zM5%204h1v1h-1zM6%204h1v1h-1zM7%204h1v1h-1zM8%204h1v1h-1zM9%204h1v1h-1zM10%204h1v1h-1zM1%205h1v1h-1zM2%205h1v1h-1zM3%205h1v1h-1zM4%205h1v1h-1zM5%205h1v1h-1zM6%205h1v1h-1zM7%205h1v1h-1zM8%205h1v1h-1zM9%205h1v1h-1zM10%205h1v1h-1zM11%205h1v1h-1zM1%206h1v1h-1zM2%206h1v1h-1zM3%206h1v1h-1zM4%206h1v1h-1zM5%206h1v1h-1zM6%206h1v1h-1zM7%206h1v1h-1zM8%206h1v1h-1zM9%206h1v1h-1zM10%206h1v1h-1zM11%206h1v1h-1zM1%207h1v1h-1zM2%207h1v1h-1zM3%207h1v1h-1zM4%207h1v1h-1zM5%207h1v1h-1zM6%207h1v1h-1zM7%207h1v1h-1zM8%207h1v1h-1zM9%207h1v1h-1zM10%207h1v1h-1zM11%207h1v1h-1zM2%208h1v1h-1zM3%208h1v1h-1zM4%208h1v1h-1zM5%208h1v1h-1zM6%208h1v1h-1zM7%208h1v1h-1zM8%208h1v1h-1zM9%208h1v1h-1zM10%208h1v1h-1zM2%209h1v1h-1zM3%209h1v1h-1zM4%209h1v1h-1zM5%209h1v1h-1zM6%209h1v1h-1zM7%209h1v1h-1zM8%209h1v1h-1zM9%209h1v1h-1zM10%209h1v1h-1zM3%2010h1v1h-1zM4%2010h1v1h-1zM5%2010h1v1h-1zM6%2010h1v1h-1zM7%2010h1v1h-1zM8%2010h1v1h-1zM9%2010h1v1h-1zM5%2011h1v1h-1zM6%2011h1v1h-1zM7%2011h1v1h-1z%22/%3E%3C/svg%3E") center/26px 26px no-repeat;cursor:ew-resize}
+.wiperow input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2013%2013%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20fill=%22%230d1620%22%20d=%22M4%200h1v1h-1zM5%200h1v1h-1zM6%200h1v1h-1zM7%200h1v1h-1zM8%200h1v1h-1zM2%201h1v1h-1zM3%201h1v1h-1zM4%201h1v1h-1zM8%201h1v1h-1zM9%201h1v1h-1zM10%201h1v1h-1zM1%202h1v1h-1zM2%202h1v1h-1zM10%202h1v1h-1zM11%202h1v1h-1zM1%203h1v1h-1zM11%203h1v1h-1zM0%204h1v1h-1zM1%204h1v1h-1zM11%204h1v1h-1zM12%204h1v1h-1zM0%205h1v1h-1zM12%205h1v1h-1zM0%206h1v1h-1zM12%206h1v1h-1zM0%207h1v1h-1zM12%207h1v1h-1zM0%208h1v1h-1zM1%208h1v1h-1zM11%208h1v1h-1zM12%208h1v1h-1zM1%209h1v1h-1zM11%209h1v1h-1zM1%2010h1v1h-1zM2%2010h1v1h-1zM10%2010h1v1h-1zM11%2010h1v1h-1zM2%2011h1v1h-1zM3%2011h1v1h-1zM4%2011h1v1h-1zM8%2011h1v1h-1zM9%2011h1v1h-1zM10%2011h1v1h-1zM4%2012h1v1h-1zM5%2012h1v1h-1zM6%2012h1v1h-1zM7%2012h1v1h-1zM8%2012h1v1h-1z%22/%3E%3Cpath%20fill=%22%23fff%22%20d=%22M5%201h1v1h-1zM6%201h1v1h-1zM7%201h1v1h-1zM3%202h1v1h-1zM4%202h1v1h-1zM5%202h1v1h-1zM6%202h1v1h-1zM7%202h1v1h-1zM8%202h1v1h-1zM9%202h1v1h-1zM2%203h1v1h-1zM3%203h1v1h-1zM4%203h1v1h-1zM5%203h1v1h-1zM6%203h1v1h-1zM7%203h1v1h-1zM8%203h1v1h-1zM9%203h1v1h-1zM10%203h1v1h-1zM2%204h1v1h-1zM3%204h1v1h-1zM4%204h1v1h-1zM5%204h1v1h-1zM6%204h1v1h-1zM7%204h1v1h-1zM8%204h1v1h-1zM9%204h1v1h-1zM10%204h1v1h-1zM1%205h1v1h-1zM2%205h1v1h-1zM3%205h1v1h-1zM4%205h1v1h-1zM5%205h1v1h-1zM6%205h1v1h-1zM7%205h1v1h-1zM8%205h1v1h-1zM9%205h1v1h-1zM10%205h1v1h-1zM11%205h1v1h-1zM1%206h1v1h-1zM2%206h1v1h-1zM3%206h1v1h-1zM4%206h1v1h-1zM5%206h1v1h-1zM6%206h1v1h-1zM7%206h1v1h-1zM8%206h1v1h-1zM9%206h1v1h-1zM10%206h1v1h-1zM11%206h1v1h-1zM1%207h1v1h-1zM2%207h1v1h-1zM3%207h1v1h-1zM4%207h1v1h-1zM5%207h1v1h-1zM6%207h1v1h-1zM7%207h1v1h-1zM8%207h1v1h-1zM9%207h1v1h-1zM10%207h1v1h-1zM11%207h1v1h-1zM2%208h1v1h-1zM3%208h1v1h-1zM4%208h1v1h-1zM5%208h1v1h-1zM6%208h1v1h-1zM7%208h1v1h-1zM8%208h1v1h-1zM9%208h1v1h-1zM10%208h1v1h-1zM2%209h1v1h-1zM3%209h1v1h-1zM4%209h1v1h-1zM5%209h1v1h-1zM6%209h1v1h-1zM7%209h1v1h-1zM8%209h1v1h-1zM9%209h1v1h-1zM10%209h1v1h-1zM3%2010h1v1h-1zM4%2010h1v1h-1zM5%2010h1v1h-1zM6%2010h1v1h-1zM7%2010h1v1h-1zM8%2010h1v1h-1zM9%2010h1v1h-1zM5%2011h1v1h-1zM6%2011h1v1h-1zM7%2011h1v1h-1z%22/%3E%3C/svg%3E") center/26px 26px no-repeat;cursor:ew-resize}
+.wiperow input:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.thumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(28px,4vw,44px)}
+.thumb{appearance:none;border:1px solid var(--line);background:var(--card);padding:0;width:104px;aspect-ratio:16/10;overflow:hidden;transition:box-shadow .18s steps(3),transform .18s steps(3)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb[data-on]{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.thumb:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--line)}
+.page:not(.toolpage):not(.archive) .wrap{max-width:min(1360px,calc(72svh * 16/9))}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:clamp(26px,4vw,44px)}
+.flow li{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.flow .shot{aspect-ratio:16/9;border:1px solid var(--line);display:grid;place-items:center}
+.flow .shot span{font-size:12px;color:#ffffffd9;background:#0009;padding:4px 9px}
+.flow h3{font-size:17px;display:flex;gap:12px;align-items:baseline}
+.flow h3 em{font-style:normal;color:var(--mut);font-size:14px}
+.flow .txt{min-width:0}
+.flow p{margin:10px 0 0;color:var(--mut);font-size:15px}
+.cmpblock{margin:clamp(34px,5vw,54px) 0 0}
+.cmpblock h2.sec{margin-bottom:14px}
+.note{margin:clamp(36px,5vw,58px) 0 0;border:1px solid var(--ink);background:light-dark(#fffdf6,#17171a);box-shadow:7px 7px 0 var(--line)}
+.note .hd{padding:11px 16px;border-bottom:1px solid var(--ink);background:var(--card);font-family:var(--pix);-webkit-font-smoothing:none;font-size:14px}
+.note .bd{position:relative;padding:16px 22px 22px 56px;min-height:178px;background-image:repeating-linear-gradient(light-dark(#e8e5d6,#24242a) 0 1px,transparent 1px 32px);background-position:0 47px}
+.note .bd::before{content:"";position:absolute;top:0;bottom:0;left:36px;width:1px;background:light-dark(#edc3c3,#412a2c)}
+.note .bd p{margin:0;font-family:var(--pix);-webkit-font-smoothing:none;letter-spacing:0;font-size:15px;line-height:32px;color:var(--mut);white-space:pre-line}
+@media(max-width:620px){.note .bd{padding-left:34px}.note .bd::before{left:18px}}
+.nextwork{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(44px,6vw,72px);font-size:15px;color:var(--mut);text-decoration:none}
+.pager{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.pager .nextwork{margin-top:0;font-size:14px}
+.pagerrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:clamp(44px,6vw,72px)}
+.pagerrow .nextwork{margin-top:0;margin-left:auto}
+.nextwork b{font-family:var(--pix);-webkit-font-smoothing:none;font-weight:400;color:var(--ink)}
+.nextwork .cur{width:9px;height:14px;margin:0 0 0 2px;transform:scaleX(-1)}
+.nextwork:hover{color:var(--ink)}
+.more{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;color:var(--mut)}
+.more .cur{width:8px;height:13px;margin:0;transform:scaleX(-1)}
+.card:hover .more,.card:focus-visible .more{color:var(--ink)}
+@media(max-width:860px){.flow li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<article class="page archive" id="archive" hidden>
+  <div class="band">
+    <div class="wrap">
+      <div class="navrow">
+        <a class="back" href="#top"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.back">作品一覧へ戻る</span></a>
+      </div>
+      <h1 data-i="arch.h">アーカイブ</h1>
+      <p class="roles"><b data-i="arch.sub">3Dスチル</b> <span data-i="arch.lead">リールに入れていない、これまでのモデリングとルックの習作です。</span></p>
+
+      <div class="viewer">
+        <div class="stageBox" id="vstage" style="--ar:1600/900;--x:0">
+          <img class="rend" id="vrend" src="arch/a4.jpg" alt="">
+          <div class="lay wire plate" id="vwire"><span data-i="arch.need">ワイヤーフレームの画像をここに入れます</span></div>
+          <span class="tagL" data-i="arch.wire">ワイヤー</span><span class="tagR" data-i="arch.render">レンダー</span>
+          <span class="spin" id="vspin" data-i="arch.spin">ドラッグで回転</span>
+        </div>
+        <div class="vmeta">
+          <h2 id="vtitle" data-i="a4">おもちゃ</h2>
+          <p class="vnote" id="vnote" data-i="arch.nospin">ターンテーブルの連番画像を入れると回せるようになります</p>
+          <label class="wiperow">
+            <b data-i="arch.wipe">ワイヤーと最終レンダーを見比べる</b>
+            <input type="range" id="vwipe" min="0" max="100" value="0" step="1">
+          </label>
+        </div>
+      </div>
+
+      <div class="thumbs" id="vthumbs">
+        <button class="thumb" type="button" data-n="0" aria-label="おもちゃ"><img src="arch/a4.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="1" aria-label="子ども部屋"><img src="arch/a6.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="2" aria-label="キャラクターグッズ"><img src="arch/a1.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="3" aria-label="キャラクター"><img src="arch/a5.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="4" aria-label="ゲーム機"><img src="arch/a2.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="5" aria-label="ラジオ"><img src="arch/a3.jpg" alt="" loading="lazy" style="object-position:50% 70%"></button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="page toolpage" id="tools" hidden>
+  <div class="band">
+    <div class="wrap">
+      <div class="navrow">
+        <a class="back" href="#top"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.back">作品一覧へ戻る</span></a>
+      </div>
+      <h1 data-i="tl.h">ツール開発</h1>
+      <p class="lead" data-i="tl.lead">Nukeの作業中にくり返していた手順を、自分用のメニューにまとめました。</p>
+      <img class="shotimg" src="tools/menu.png" alt="Nuke Custom menu" width="986" height="388">
+      <p class="draft" data-i="tl.draft">説明は下書きです。実際の挙動に合わせて書き換えてください。</p>
+      <ol class="toollist">
+      <li>
+        <h3><em>01</em><span data-i="t1.n">Resolution Compare</span></h3>
+        <p class="key"><b data-i="tl.key">ショートカット</b><code>Ctrl+Alt+R</code></p>
+        <p data-i="t1.d">選んだ2つのノードの解像度とピクセルアスペクト比を、小さな窓に並べて確認します。実写プレートと作業用の拡張フレームで幅が違うときに使います。</p>
+      </li>
+      <li>
+        <h3><em>02</em><span data-i="t2.n">Viewer A/B Compare</span></h3>
+        <p class="key"><b data-i="tl.key">ショートカット</b><code>Ctrl+Alt+B</code></p>
+        <p data-i="t2.d">ビューアのAとBを切り替えて、実際の画で位置がずれていないか見比べます。</p>
+      </li>
+      <li>
+        <h3><em>03</em><span data-i="t3.n">Vertical Layout</span></h3>
+        <p class="key"><b data-i="tl.key">ショートカット</b><code>Ctrl+Alt+L</code></p>
+        <p class="todo" data-i="tl.todo">説明を入れてください</p>
+      </li>
+      <li>
+        <h3><em>04</em><span data-i="t4.n">Custom RenderSplines</span></h3>
+        <p class="key"><b data-i="tl.key">ショートカット</b><code>Ctrl+Alt+S</code></p>
+        <p class="todo" data-i="tl.todo">説明を入れてください</p>
+      </li>
+      <li>
+        <h3><em>05</em><span data-i="t5.n">Set RenderSplines Thickness</span></h3>
+        <p class="key"><b data-i="tl.key">ショートカット</b><code>Ctrl+Alt+T</code></p>
+        <p class="todo" data-i="tl.todo">説明を入れてください</p>
+      </li>
+      </ol>
+    </div>
+  </div>
+</article>
+<article class="page" id="dance" hidden>
+  <div class="band">
+    <div class="wrap">
+      <div class="navrow">
+        <a class="back" href="#top"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.back">作品一覧へ戻る</span></a>
+        <span class="pager"><a class="prevwork" href="#paintout"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.prev">前の作品</span> <b data-i="w4.t">消し込み</b></a><a class="nextwork" href="#roto"><span data-i="pg.next">次の作品</span> <b data-i="w2.t">ロト</b><svg class="cur"><use href="#arw"/></svg></a></span>
+      </div>
+      <h1 data-i="w1.t">踊らせてみた</h1>
+      <p class="roles"><b data-i="pg.role">担当</b> <span data-i="w1.r">モデリング・リギング・リターゲット・3D+2D合成</span></p>
+      <div class="bigwrap"><img class="big" src="videos/dance.png" alt="" width="1920" height="1080"><span class="wip" data-i="pg.soon">制作中</span></div>
+      <p class="lead" data-i="w1.b">自分でデザインしたキャラクターをモデリングし、リギングまで仕上げたうえで、ダンスモーションをリターゲットしました。3DCGと2Dの素材を一枚の絵にまとめています。楽曲は宝鐘マリン。</p>
+      <p class="toolrow"><b data-i="pg.tools">使用ツール</b><span class="tools"><span class="tool"><img class="ic" src="icons/nuke.png" alt="" width="64" height="64"><span data-i="x1">Nuke</span></span><span class="tool"><img class="ic" src="icons/maya.png" alt="" width="64" height="64"><span data-i="x2">Maya</span></span><span class="tool"><img class="ic" src="icons/substance.png" alt="" width="64" height="64"><span data-i="x4">Substance 3D Painter</span></span><span class="tool"><img class="ic" src="icons/photoshop.png" alt="" width="64" height="64"><span data-i="x5">Photoshop</span></span><span class="tool"><img class="ic" src="icons/illustrator.png" alt="" width="64" height="64"><span data-i="x6">Illustrator</span></span></span></p>
+      <h2 class="sec" data-i="pg.process">制作の流れ</h2>
+      <p class="draft" data-i="pg.draft">この解説は下書きです。実際の工程に合わせて書き換えてください。</p>
+      <ol class="flow">      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#e9e9ec,#c4c4ca)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>01</em><span data-i="w1.s1">モデリング</span></h3>
+        <p data-i="w1.d1">キャラクターのデザインを起こし、形をつくり込みます。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#dfe9ef,#9fb4c0)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>02</em><span data-i="w1.s2">リギング</span></h3>
+        <p data-i="w1.d2">ボーンを入れ、動かせる状態にします。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#cfe3ee,#5c8294)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>03</em><span data-i="w1.s3">リターゲット</span></h3>
+        <p data-i="w1.d3">ダンスのモーションをキャラクターに移します。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#abe7ff,#2c4a5e)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>04</em><span data-i="w1.s4">3D+2D合成</span></h3>
+        <p data-i="w1.d4">3DCGと2Dの素材を一枚の絵にまとめます。</p>
+        </div>
+      </li>
+      </ol>
+      <section class="note">
+        <div class="hd" data-i="note.h">アーティストノート</div>
+        <div class="bd"><p data-i="note.todo">このショットで難しかったところを、ここに書きます。</p></div>
+      </section>
+      <nav class="pagerrow"><a class="prevwork" href="#paintout"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.prev">前の作品</span> <b data-i="w4.t">消し込み</b></a><a class="nextwork" href="#roto"><span data-i="pg.next">次の作品</span> <b data-i="w2.t">ロト</b><svg class="cur"><use href="#arw"/></svg></a></nav>
+    </div>
+  </div>
+</article>
+<article class="page" id="roto" hidden>
+  <div class="band">
+    <div class="wrap">
+      <div class="navrow">
+        <a class="back" href="#top"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.back">作品一覧へ戻る</span></a>
+        <span class="pager"><a class="prevwork" href="#dance"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.prev">前の作品</span> <b data-i="w1.t">踊らせてみた</b></a><a class="nextwork" href="#matte"><span data-i="pg.next">次の作品</span> <b data-i="w3.t">3Dマットペイント</b><svg class="cur"><use href="#arw"/></svg></a></span>
+      </div>
+      <h1 data-i="w2.t">ロト</h1>
+      <p class="roles"><b data-i="pg.role">担当</b> <span data-i="w2.r">人物の切り抜き・髪とモーションブラー・3D合成</span></p>
+      <video class="big" src="videos/roto.mp4" poster="videos/roto.jpg" controls playsinline preload="metadata"></video>
+      <p class="lead" data-i="w2.b">動きのある人物をフレーム単位で切り抜きました。髪の毛の先やモーションブラーのかかった輪郭は、エッジを調整しながら馴染ませています。カメラを3Dで解いて手すりをモデリングし、拡張した背景とあわせて一枚の絵にまとめました。</p>
+      <p class="toolrow"><b data-i="pg.tools">使用ツール</b><span class="tools"><span class="tool"><img class="ic" src="icons/nuke.png" alt="" width="64" height="64"><span data-i="x1">Nuke</span></span><span class="tool"><img class="ic" src="icons/maya.png" alt="" width="64" height="64"><span data-i="x2">Maya</span></span><span class="tool"><span data-i="x8">V-Ray</span></span><span class="tool"><img class="ic" src="icons/substance.png" alt="" width="64" height="64"><span data-i="x4">Substance 3D Painter</span></span><span class="tool"><img class="ic" src="icons/photoshop.png" alt="" width="64" height="64"><span data-i="x5">Photoshop</span></span></span></p>
+
+      <h2 class="sec" data-i="pg.process">制作の流れ</h2>
+      <ol class="flow">      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#e9e9ec,#c4c4ca)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>01</em><span data-i="w2.s1">プレート</span></h3>
+        <p data-i="w2.d1">ロトが必要になる動きのあるプレートを選びました。1920×1080のEXR連番、151フレーム。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#dfe9ef,#9fb4c0)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>02</em><span data-i="w2.s2">パーツ分け</span></h3>
+        <p data-i="w2.d2">コアのマットはModNetで出し、その外側を頭・上半身・両肩・腕・手・バッグに分けてロトを引きました。動きが変わるところはフレームで区切って作り直しています。Rotoノードは88個。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#cfe3ee,#5c8294)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>03</em><span data-i="w2.s3">髪の処理</span></h3>
+        <p data-i="w2.d3">髪の毛は別に取り出して扱いました。パーツごとにエッジ検出・収縮・バウンディングボックス調整をまとめたセットを通し、毛先やモーションブラーのかかった輪郭を整えています。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#d8e2e8,#7c93a1)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>04</em><span data-i="w2.s4">カメラトラックと3D</span></h3>
+        <p data-i="w2.d4">カメラトラックに合わせてMayaで手すりをつくり、V-Rayでレンダリングしました。書き出した連番をNukeに持ち込み、プレートの上で合成しています。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#cdd9e2,#6d8796)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>05</em><span data-i="w2.s5">背景の作成とカードへのマッピング</span></h3>
+        <p data-i="w2.d5">拡張する背景をつくり、カードにマッピングしました。カメラは先に解いたトラッキングカメラをそのまま使い、カメラが動いてもパースが噛み合うようにしています。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#c6d4de,#58707f)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>06</em><span data-i="w2.s6">グレーディングと仕上げ</span></h3>
+        <p data-i="w2.d6">床と左右の影を敷いて各パスを重ね、グレードとレンズディストーションで全体を整えました。</p>
+        </div>
+      </li>
+      </ol>
+      <section class="cmpblock">
+        <h2 class="sec" data-i="cmp.h">原板と最終</h2>
+        <div class="comp cmpbig" style="--x:50">
+          <div class="lay"><img src="videos/roto.jpg" alt=""></div>
+          <div class="lay wire plate"><span data-i="cmp.need">原板の画像をここに入れます</span></div>
+          <span class="tagL" data-i="cmp.before">原板</span><span class="tagR" data-i="cmp.after">最終</span>
+          <span class="handle"><svg class="knob" viewBox="0 0 13 13" aria-hidden="true" shape-rendering="crispEdges"><use href="#knobshape"/></svg></span>
+        </div>
+        <p class="draft" data-i="cmp.hint">バーをドラッグして見比べてください</p>
+      </section>
+      <section class="note">
+        <div class="hd" data-i="note.h">アーティストノート</div>
+        <div class="bd"><p data-i="w2.note">カメラトラックが人物の動きまで妙に拾ってしまうのが、いちばん厄介でした。手がぶれるとカメラまで一緒にぶれるので、その上に3Dの手すりを置いても位置が合いません。
+
+最後はTransformノードで、フレームを見ながら一つずつ合わせていきました。根気で押し切ったところです。 (=^･ω･^=)</p></div>
+      </section>
+      <nav class="pagerrow"><a class="prevwork" href="#dance"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.prev">前の作品</span> <b data-i="w1.t">踊らせてみた</b></a><a class="nextwork" href="#matte"><span data-i="pg.next">次の作品</span> <b data-i="w3.t">3Dマットペイント</b><svg class="cur"><use href="#arw"/></svg></a></nav>
+    </div>
+  </div>
+</article>
+<article class="page" id="matte" hidden>
+  <div class="band">
+    <div class="wrap">
+      <div class="navrow">
+        <a class="back" href="#top"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.back">作品一覧へ戻る</span></a>
+        <span class="pager"><a class="prevwork" href="#roto"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.prev">前の作品</span> <b data-i="w2.t">ロト</b></a><a class="nextwork" href="#paintout"><span data-i="pg.next">次の作品</span> <b data-i="w4.t">消し込み</b><svg class="cur"><use href="#arw"/></svg></a></span>
+      </div>
+      <h1 data-i="w3.t">3Dマットペイント</h1>
+      <p class="roles"><b data-i="pg.role">担当</b> <span data-i="w3.r">背景拡張・カメラプロジェクション</span></p>
+      <video class="big" src="videos/matte.mp4" poster="videos/matte.jpg" controls playsinline preload="metadata"></video>
+      <p class="lead" data-i="w3.b">カメラトラッキングに合わせて背景を描き足し、カードに投影して奥行きを出しました。カメラが動いてもパースが破綻しないように組んでいます。</p>
+      <p class="toolrow"><b data-i="pg.tools">使用ツール</b><span class="tools"><span class="tool"><img class="ic" src="icons/nuke.png" alt="" width="64" height="64"><span data-i="x1">Nuke</span></span><span class="tool"><img class="ic" src="icons/maya.png" alt="" width="64" height="64"><span data-i="x2">Maya</span></span><span class="tool"><span data-i="x8">V-Ray</span></span><span class="tool"><img class="ic" src="icons/substance.png" alt="" width="64" height="64"><span data-i="x4">Substance 3D Painter</span></span><span class="tool"><img class="ic" src="icons/photoshop.png" alt="" width="64" height="64"><span data-i="x5">Photoshop</span></span></span></p>
+
+      <h2 class="sec" data-i="pg.process">制作の流れ</h2>
+      <p class="draft" data-i="pg.draft">この解説は下書きです。実際の工程に合わせて書き換えてください。</p>
+      <ol class="flow">
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#e9e9ec,#c4c4ca)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>01</em><span data-i="w3.s1">プレート</span></h3>
+        <p data-i="w3.d1">素材を確認し、ノイズを整えました。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#e3ecec,#b3c8c4)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>02</em><span data-i="w3.s2">キーイングとディスピル</span></h3>
+        <p data-i="w3.d2">グリーンを抜き、被写体に乗った緑かぶりを取り除きました。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#dfe9ef,#9fb4c0)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>03</em><span data-i="w3.s3">マットの補強</span></h3>
+        <p data-i="w3.d3">キーで拾いきれないところは、ロトとロトペイントで補いました。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#d8e2e8,#7c93a1)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>04</em><span data-i="w3.s4">エッジ処理</span></h3>
+        <p data-i="w3.d4">マットを広げて縁をぼかし、背景と接する線が浮かないようにしました。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#cfe3ee,#5c8294)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>05</em><span data-i="w3.s5">カメラトラック</span></h3>
+        <p data-i="w3.d5">カメラを解いて三次元の空間を起こしました。以降の投影はすべてこのカメラを使っています。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#dbe6e0,#8fa89b)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>06</em><span data-i="w3.s6">背景の作成</span></h3>
+        <p data-i="w3.d6">画面の外へ続く背景をつくりました。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#cdd9e2,#6d8796)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>07</em><span data-i="w3.s7">プロジェクション</span></h3>
+        <p data-i="w3.d7">つくった背景をカードとスフィアに投影し、トラッキングカメラでレンダリングして、カメラが動いてもパースが噛み合うようにしました。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#d2dbe4,#75879a)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>08</em><span data-i="w3.s8">3D要素の合成</span></h3>
+        <p data-i="w3.d8">Mayaでレンダリングした連番を持ち込み、空間に重ねました。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#c6d4de,#58707f)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>09</em><span data-i="w3.s9">影と仕上げ</span></h3>
+        <p data-i="w3.d9">人物の影を別につくって敷き、被写界深度を加えたうえでグレードで全体を整えました。</p>
+        </div>
+      </li>
+      </ol>
+      <section class="cmpblock">
+        <h2 class="sec" data-i="cmp.h">原板と最終</h2>
+        <div class="comp cmpbig" style="--x:50">
+          <div class="lay"><img src="videos/matte.jpg" alt=""></div>
+          <div class="lay wire plate"><span data-i="cmp.need">原板の画像をここに入れます</span></div>
+          <span class="tagL" data-i="cmp.before">原板</span><span class="tagR" data-i="cmp.after">最終</span>
+          <span class="handle"><svg class="knob" viewBox="0 0 13 13" aria-hidden="true" shape-rendering="crispEdges"><use href="#knobshape"/></svg></span>
+        </div>
+        <p class="draft" data-i="cmp.hint">バーをドラッグして見比べてください</p>
+      </section>
+      <section class="note">
+        <div class="hd" data-i="note.h">アーティストノート</div>
+        <div class="bd"><p data-i="note.todo">このショットで難しかったところを、ここに書きます。</p></div>
+      </section>
+      <nav class="pagerrow"><a class="prevwork" href="#roto"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.prev">前の作品</span> <b data-i="w2.t">ロト</b></a><a class="nextwork" href="#paintout"><span data-i="pg.next">次の作品</span> <b data-i="w4.t">消し込み</b><svg class="cur"><use href="#arw"/></svg></a></nav>
+    </div>
+  </div>
+</article>
+<article class="page" id="paintout" hidden>
+  <div class="band">
+    <div class="wrap">
+      <div class="navrow">
+        <a class="back" href="#top"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.back">作品一覧へ戻る</span></a>
+        <span class="pager"><a class="prevwork" href="#matte"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.prev">前の作品</span> <b data-i="w3.t">3Dマットペイント</b></a><a class="nextwork" href="#dance"><span data-i="pg.next">次の作品</span> <b data-i="w1.t">踊らせてみた</b><svg class="cur"><use href="#arw"/></svg></a></span>
+      </div>
+      <h1 data-i="w4.t">消し込み</h1>
+      <p class="roles"><b data-i="pg.role">担当</b> <span data-i="w4.r">ワイヤー・リグ除去・クリーンプレート作成</span></p>
+      <video class="big" src="videos/paintout.mp4" poster="videos/paintout.jpg" controls playsinline preload="metadata"></video>
+      <p class="lead" data-i="w4.b">ワイヤーやリグなど、画面に残ってはいけないものを消しました。前後のフレームから背景を持ってきてクリーンプレートをつくり、動きに合わせて馴染ませています。</p>
+      <p class="toolrow"><b data-i="pg.tools">使用ツール</b><span class="tools"><span class="tool"><img class="ic" src="icons/nuke.png" alt="" width="64" height="64"><span data-i="x1">Nuke</span></span><span class="tool"><img class="ic" src="icons/photoshop.png" alt="" width="64" height="64"><span data-i="x5">Photoshop</span></span></span></p>
+
+      <h2 class="sec" data-i="pg.process">制作の流れ</h2>
+      <p class="draft" data-i="pg.draft">この解説は下書きです。実際の工程に合わせて書き換えてください。</p>
+      <ol class="flow">
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#e9e9ec,#c4c4ca)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>01</em><span data-i="w4.s1">プレート</span></h3>
+        <p data-i="w4.d1">EXR連番のプレートで、画面に残してはいけないものを洗い出しました。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#dfe9ef,#9fb4c0)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>02</em><span data-i="w4.s2">カメラトラック</span></h3>
+        <p data-i="w4.d2">カメラを解き、ポイントクラウドで空間の合い方を確認しました。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#cfe3ee,#5c8294)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>03</em><span data-i="w4.s3">クリーンプレート</span></h3>
+        <p data-i="w4.d3">対象が写り込んでいないフレームから背景を集め、解像度を上げたクリーンプレートを用意しました。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#d8e2e8,#7c93a1)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>04</em><span data-i="w4.s4">投影</span></h3>
+        <p data-i="w4.d4">クリーンプレートをカードに投影し、トラッキングカメラでレンダリングして動きに乗せました。ずれはコーナーピンで詰めています。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#cdd9e2,#6d8796)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>05</em><span data-i="w4.s5">マットの分割</span></h3>
+        <p data-i="w4.d5">人物と手を複数のパートに分け、足すロトと引くロトを重ねました。手は動きが変わる区間を切り出して作り直しています。</p>
+        </div>
+      </li>
+      <li>
+        <div class="shot" style="background:linear-gradient(160deg,#c6d4de,#58707f)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="txt">
+        <h3><em>06</em><span data-i="w4.s6">要素の追加と仕上げ</span></h3>
+        <p data-i="w4.d6">壁の要素を足したうえで、Kodak GT5274のグレインとレンズディストーションをプレートに合わせて仕上げました。</p>
+        </div>
+      </li>
+      </ol>
+      <section class="cmpblock">
+        <h2 class="sec" data-i="cmp.h">原板と最終</h2>
+        <div class="comp cmpbig" style="--x:50">
+          <div class="lay"><img src="videos/paintout.jpg" alt=""></div>
+          <div class="lay wire plate"><span data-i="cmp.need">原板の画像をここに入れます</span></div>
+          <span class="tagL" data-i="cmp.before">原板</span><span class="tagR" data-i="cmp.after">最終</span>
+          <span class="handle"><svg class="knob" viewBox="0 0 13 13" aria-hidden="true" shape-rendering="crispEdges"><use href="#knobshape"/></svg></span>
+        </div>
+        <p class="draft" data-i="cmp.hint">バーをドラッグして見比べてください</p>
+      </section>
+      <section class="note">
+        <div class="hd" data-i="note.h">アーティストノート</div>
+        <div class="bd"><p data-i="note.todo">このショットで難しかったところを、ここに書きます。</p></div>
+      </section>
+      <nav class="pagerrow"><a class="prevwork" href="#matte"><svg class="cur"><use href="#arw"/></svg><span data-i="pg.prev">前の作品</span> <b data-i="w3.t">3Dマットペイント</b></a><a class="nextwork" href="#dance"><span data-i="pg.next">次の作品</span> <b data-i="w1.t">踊らせてみた</b><svg class="cur"><use href="#arw"/></svg></a></nav>
+    </div>
+  </div>
+</article>
+
+<script>
+{
+  const pages=[...document.querySelectorAll('.page')];
+  const ids=pages.map(p=>p.id);
+  const main=[document.getElementById('top'),document.getElementById('work'),
+              document.getElementById('other'),document.getElementById('about'),
+              document.querySelector('footer')].filter(Boolean);
+  try{history.scrollRestoration='manual'}catch(e){}
+  let prev=-1,homeY=0;
+  const route=()=>{
+    const id=location.hash.replace(/^#/,'');
+    const hit=ids.indexOf(id);
+    if(prev<0&&hit>=0)homeY=window.scrollY;
+    pages.forEach((p,i)=>{p.hidden=i!==hit;p.querySelectorAll('video').forEach(v=>{if(i!==hit)v.pause()})});
+    for(const el of main)el.hidden=hit>=0;
+    const back=prev>=0&&hit<0;
+    prev=hit;
+    if(hit<0&&!back)return;
+    const y=hit>=0?0:homeY;
+    const jump=()=>{try{window.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,y)}};
+    jump();
+    requestAnimationFrame(()=>{jump();requestAnimationFrame(jump)});
+  };
+  addEventListener('hashchange',route);
+  route();
+}
+</script>
+<script>
+{
+  for(const comp of document.querySelectorAll('.comp')){
+    const wipe=(e)=>{
+      const r=comp.getBoundingClientRect();
+      const pct=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100));
+      comp.style.setProperty('--x',pct.toFixed(1));
+    };
+    comp.addEventListener('pointerdown',(e)=>{comp.setPointerCapture(e.pointerId);wipe(e)});
+    comp.addEventListener('pointermove',(e)=>{if(comp.hasPointerCapture(e.pointerId))wipe(e)});
+  }
+}
+</script>
+<script>
+{
+  const ITEMS=[
+    {k:'a4',ar:'1600/900',rend:['arch/a4.jpg'],wire:[]},
+    {k:'a6',ar:'1600/900',rend:['arch/a6.jpg'],wire:[]},
+    {k:'a1',ar:'1600/900',rend:['arch/a1.jpg'],wire:[]},
+    {k:'a5',ar:'1600/1064',rend:['arch/a5.jpg'],wire:[]},
+    {k:'a2',ar:'1600/1600',rend:['arch/a2.jpg'],wire:[]},
+    {k:'a3',ar:'1052/1600',rend:['arch/a3.jpg'],wire:[]}
+  ];
+  const stage=document.getElementById('vstage');
+  const rend=document.getElementById('vrend');
+  const wire=document.getElementById('vwire');
+  const title=document.getElementById('vtitle');
+  const note=document.getElementById('vnote');
+  const spin=document.getElementById('vspin');
+  const wipe=document.getElementById('vwipe');
+  const thumbs=[...document.querySelectorAll('.thumb')];
+  let at=0,frame=0;
+  const cur=()=>ITEMS[at];
+  const draw=()=>{
+    const it=cur();
+    const n=it.rend.length;
+    frame=((frame%n)+n)%n;
+    rend.src=it.rend[frame];
+    stage.style.setProperty('--ar',it.ar);
+    if(it.wire.length){
+      wire.innerHTML='';
+      wire.classList.remove('plate');
+      const img=document.createElement('img');
+      img.src=it.wire[Math.min(frame,it.wire.length-1)];
+      img.alt='';
+      wire.appendChild(img);
+    }
+    spin.hidden=n<2;
+  };
+  const pick=(n)=>{
+    at=(n+ITEMS.length)%ITEMS.length;
+    frame=0;
+    const it=cur();
+    title.dataset.i=it.k;
+    title.textContent=window.__i18n.t(it.k)||'';
+    note.hidden=it.rend.length>1;
+    thumbs.forEach((t,i)=>t.toggleAttribute('data-on',i===at));
+    draw();
+  };
+  thumbs.forEach((t,i)=>t.addEventListener('click',()=>pick(i)));
+  wipe.addEventListener('input',()=>stage.style.setProperty('--x',wipe.value));
+  let down=false,x0=0,f0=0;
+  stage.addEventListener('pointerdown',(e)=>{
+    if(cur().rend.length<2)return;
+    down=true;x0=e.clientX;f0=frame;stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove',(e)=>{
+    if(!down)return;
+    const step=Math.max(14,stage.getBoundingClientRect().width/cur().rend.length);
+    frame=f0+Math.round((e.clientX-x0)/step);
+    draw();
+  });
+  const up=()=>{down=false};
+  stage.addEventListener('pointerup',up);
+  stage.addEventListener('pointercancel',up);
+  pick(0);
+}
+</script>
+<script>
+{
+  const mq=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!mq.matches&&'IntersectionObserver'in window){
+    const groups=[['.tag'],['#work .card'],['#other h2.sec','#other .ocard'],['#about .bio','#about .skills']];
+    const io=new IntersectionObserver((es)=>{
+      for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}
+    },{rootMargin:'0px 0px -12% 0px',threshold:.08});
+    for(const g of groups){
+      let i=0;
+      for(const sel of g)for(const el of document.querySelectorAll(sel)){
+        el.classList.add('rv');el.style.transitionDelay=(i++*70)+'ms';io.observe(el);
+      }
+    }
+  }
+}
+</script>
+</body>
+</html>

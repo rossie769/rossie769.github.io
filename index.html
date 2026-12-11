@@ -280,7 +280,7 @@ footer .wrap{max-width:none}
   for(const b of document.querySelectorAll('#langs button'))b.addEventListener('click',()=>set(b.dataset.lang));
   let saved=null;
   try{saved=localStorage.getItem('lang')}catch(e){}
-  if(saved&&DICT[saved])set(saved);
+  set(saved&&DICT[saved]?saved:'ko');
 }
 </script>
 

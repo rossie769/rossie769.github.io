@@ -382,10 +382,6 @@ img.big{height:auto;object-fit:cover}
 .comp .lay{position:absolute;inset:0}
 .comp .lay svg,.comp .lay img,.comp .lay video{display:block;width:100%;height:100%;object-fit:cover}
 .comp .wire{clip-path:inset(0 calc(100% - var(--x,50) * 1%) 0 0)}
-.comp.brush .paint{clip-path:polygon(0 0,0 0,0 0)}
-.comp.brush.done .paint{clip-path:inset(0 0 0 calc(var(--x,0) * 1%))}
-.comp.brush .handle{opacity:0;transition:opacity .45s ease}
-.comp.brush.done .handle{opacity:1}
 .comp .plate{background:#1b1f24;display:grid;place-items:center}
 .comp .plate span{font-size:13px;color:#ffffffa6;padding:0 16px;text-align:center}
 .handle{position:absolute;top:0;bottom:0;left:calc(var(--x,50) * 1%);width:4px;margin-left:-2px;pointer-events:none;background:repeating-linear-gradient(#fff 0 4px,#0d1620 4px 8px)}
@@ -655,9 +651,9 @@ img.big{height:auto;object-fit:cover}
       </ol>
       <section class="cmpblock">
         <h2 class="sec" data-i="cmp.h">原板と最終</h2>
-        <div class="comp cmpbig brush" style="--x:0">
-          <div class="lay"><video src="videos/roto_original.mp4" poster="videos/roto_original.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
-          <div class="lay paint"><video src="videos/roto_final.mp4" poster="videos/roto_final.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+        <div class="comp cmpbig" style="--x:50">
+          <div class="lay"><video src="videos/roto_final.mp4" poster="videos/roto_final.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+          <div class="lay wire"><video src="videos/roto_original.mp4" poster="videos/roto_original.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
           <span class="tagL" data-i="cmp.before">原板</span><span class="tagR" data-i="cmp.after">最終</span>
           <span class="handle"><svg class="knob" viewBox="0 0 13 13" aria-hidden="true" shape-rendering="crispEdges"><use href="#knobshape"/></svg></span>
         </div>
@@ -994,57 +990,6 @@ img.big{height:auto;object-fit:cover}
       if(Math.abs(d)>0.12&&Math.abs(d)<4){try{vs[1].currentTime=vs[0].currentTime}catch(e){}}
     });
   }
-}
-</script>
-<script>
-{
-  const BANDS=6, SUB=16, DUR=900, STAGGER=250, SETTLE=45;
-  const ease=t=>1-Math.pow(1-t,3);
-  const run=(comp)=>{
-    const paint=comp.querySelector('.paint');
-    if(!paint)return;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-      comp.style.setProperty('--x',SETTLE);comp.classList.add('done');paint.style.clipPath='';return;
-    }
-    const rows=BANDS*SUB, jit=[], delay=[], len=[];
-    for(let i=0;i<BANDS;i++){delay.push(i*STAGGER);len.push(DUR*(.85+Math.random()*.35));}
-    for(let r=0;r<rows;r++){const e=(r%SUB)/(SUB-1);
-      const tip=Math.pow(Math.abs(e-.5)*2,1.7)*7.5;
-      const bristle=Math.sin(r*1.9)*1.6+Math.sin(r*5.3)*1.1+(Math.random()-.5)*1.4;
-      jit.push(bristle-tip);}
-    const total=delay[BANDS-1]+len[BANDS-1];
-    const t0=performance.now();
-    const frame=(now)=>{
-      const t=now-t0;
-      const pts=[];
-      for(let r=0;r<rows;r++){
-        const band=Math.floor(r/SUB);
-        const p=Math.min(1,Math.max(0,(t-delay[band])/len[band]));
-        const edge=p>0&&p<1?1:0;
-        const x=Math.max(0,Math.min(100,ease(p)*108+jit[r]*edge));
-        const y0=r/rows*100, y1=(r+1)/rows*100;
-        pts.push([x,y0],[x,y1]);
-      }
-      paint.style.clipPath='polygon(0% 0%,'+pts.map(q=>q[0].toFixed(2)+'% '+q[1].toFixed(2)+'%').join(',')+',0% 100%)';
-      if(t<total+60){requestAnimationFrame(frame);return}
-      paint.style.clipPath='';
-      comp.style.setProperty('--x','0');
-      comp.classList.add('done');
-      const s0=performance.now();
-      const slide=(n)=>{const k=Math.min(1,(n-s0)/520);
-        comp.style.setProperty('--x',(ease(k)*SETTLE).toFixed(1));
-        if(k<1)requestAnimationFrame(slide)};
-      requestAnimationFrame(slide);
-    };
-    requestAnimationFrame(frame);
-  };
-  const brushes=[...document.querySelectorAll('.comp.brush')];
-  if(brushes.length&&'IntersectionObserver'in window){
-    const io=new IntersectionObserver((es)=>{
-      for(const e of es){if(e.isIntersecting){io.unobserve(e.target);run(e.target)}}
-    },{threshold:.35});
-    for(const c of brushes)io.observe(c);
-  }else{for(const c of brushes){c.style.setProperty('--x',SETTLE);c.classList.add('done')}}
 }
 </script>
 </body>

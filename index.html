@@ -435,6 +435,8 @@ img.big{height:auto;object-fit:cover}
 .flow{list-style:none;margin:0;padding:0;display:grid;gap:clamp(26px,4vw,44px)}
 .flow li{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
 .flow .shot{aspect-ratio:16/9;border:1px solid var(--line);display:grid;place-items:center}
+.flow .shot.free{aspect-ratio:auto;display:block;background:none!important}
+.flow .shot img{display:block;width:100%;height:auto}
 .flow .shot span{font-size:12px;color:#ffffffd9;background:#0009;padding:4px 9px}
 .flow h3{font-size:17px;display:flex;gap:12px;align-items:baseline}
 .flow h3 em{font-style:normal;color:var(--mut);font-size:14px}
@@ -613,7 +615,7 @@ img.big{height:auto;object-fit:cover}
         </div>
       </li>
       <li>
-        <div class="shot" style="background:linear-gradient(160deg,#dfe9ef,#9fb4c0)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="shot free"><img src="process/roto_02.png" alt="" width="815" height="879"></div>
         <div class="txt">
         <h3><em>02</em><span data-i="w2.s2">パーツ分け</span></h3>
         <p data-i="w2.d2">コアのマットはModNetで出し、その外側を頭・上半身・両肩・腕・手・バッグに分けてロトを引きました。動きが変わるところはフレームで区切って作り直しています。Rotoノードは88個。</p>

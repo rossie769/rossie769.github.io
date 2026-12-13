@@ -984,11 +984,17 @@ img.big{height:auto;object-fit:cover}
   for(const c of comps){
     const vs=[...c.querySelectorAll('video')];
     if(vs.length!==2)continue;
-    vs[0].addEventListener('timeupdate',()=>{
-      if(vs[1].readyState<2||vs[1].paused)return;
-      const d=vs[0].currentTime-vs[1].currentTime;
-      if(Math.abs(d)>0.12&&Math.abs(d)<4){try{vs[1].currentTime=vs[0].currentTime}catch(e){}}
-    });
+    const m=vs[0],sl=vs[1];
+    const sync=()=>{
+      if(m.paused||sl.readyState<2)return;
+      const d=m.currentTime-sl.currentTime,ad=Math.abs(d);
+      if(ad>0.25){try{sl.currentTime=m.currentTime}catch(e){}if(sl.playbackRate!==1)sl.playbackRate=1}
+      else if(ad>0.012){sl.playbackRate=Math.min(1.4,Math.max(0.6,1+d*2.2))}
+      else if(sl.playbackRate!==1){sl.playbackRate=1}
+    };
+    const loop=()=>{sync();
+      if('requestVideoFrameCallback'in m){m.requestVideoFrameCallback(loop)}else{requestAnimationFrame(loop)}};
+    loop();
   }
 }
 </script>

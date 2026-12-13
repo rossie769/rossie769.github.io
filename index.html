@@ -380,7 +380,7 @@ img.big{height:auto;object-fit:cover}
 .draft{margin:0 0 clamp(24px,3vw,32px);font-size:13px;color:var(--mut)}
 .comp{position:relative;width:100%;aspect-ratio:var(--ar,16/9);overflow:hidden;border:1px solid var(--line);touch-action:none;background:#0c1620}
 .comp .lay{position:absolute;inset:0}
-.comp .lay svg,.comp .lay img{display:block;width:100%;height:100%;object-fit:cover}
+.comp .lay svg,.comp .lay img,.comp .lay video{display:block;width:100%;height:100%;object-fit:cover}
 .comp .wire{clip-path:inset(0 calc(100% - var(--x,50) * 1%) 0 0)}
 .comp .plate{background:#1b1f24;display:grid;place-items:center}
 .comp .plate span{font-size:13px;color:#ffffffa6;padding:0 16px;text-align:center}
@@ -652,8 +652,8 @@ img.big{height:auto;object-fit:cover}
       <section class="cmpblock">
         <h2 class="sec" data-i="cmp.h">原板と最終</h2>
         <div class="comp cmpbig" style="--x:50">
-          <div class="lay"><img src="videos/roto.jpg" alt=""></div>
-          <div class="lay wire plate"><span data-i="cmp.need">原板の画像をここに入れます</span></div>
+          <div class="lay"><video src="videos/roto_final.mp4" poster="videos/roto_final.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+          <div class="lay wire"><video src="videos/roto_original.mp4" poster="videos/roto_original.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
           <span class="tagL" data-i="cmp.before">原板</span><span class="tagR" data-i="cmp.after">最終</span>
           <span class="handle"><svg class="knob" viewBox="0 0 13 13" aria-hidden="true" shape-rendering="crispEdges"><use href="#knobshape"/></svg></span>
         </div>
@@ -753,8 +753,8 @@ img.big{height:auto;object-fit:cover}
       <section class="cmpblock">
         <h2 class="sec" data-i="cmp.h">原板と最終</h2>
         <div class="comp cmpbig" style="--x:50">
-          <div class="lay"><img src="videos/matte.jpg" alt=""></div>
-          <div class="lay wire plate"><span data-i="cmp.need">原板の画像をここに入れます</span></div>
+          <div class="lay"><video src="videos/matte_final.mp4" poster="videos/matte_final.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+          <div class="lay wire"><video src="videos/matte_original.mp4" poster="videos/matte_original.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
           <span class="tagL" data-i="cmp.before">原板</span><span class="tagR" data-i="cmp.after">最終</span>
           <span class="handle"><svg class="knob" viewBox="0 0 13 13" aria-hidden="true" shape-rendering="crispEdges"><use href="#knobshape"/></svg></span>
         </div>
@@ -830,8 +830,8 @@ img.big{height:auto;object-fit:cover}
       <section class="cmpblock">
         <h2 class="sec" data-i="cmp.h">原板と最終</h2>
         <div class="comp cmpbig" style="--x:50">
-          <div class="lay"><img src="videos/paintout.jpg" alt=""></div>
-          <div class="lay wire plate"><span data-i="cmp.need">原板の画像をここに入れます</span></div>
+          <div class="lay"><video src="videos/paintout_final.mp4" poster="videos/paintout_final.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+          <div class="lay wire"><video src="videos/paintout_original.mp4" poster="videos/paintout_original.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
           <span class="tagL" data-i="cmp.before">原板</span><span class="tagR" data-i="cmp.after">最終</span>
           <span class="handle"><svg class="knob" viewBox="0 0 13 13" aria-hidden="true" shape-rendering="crispEdges"><use href="#knobshape"/></svg></span>
         </div>
@@ -966,6 +966,29 @@ img.big{height:auto;object-fit:cover}
         el.classList.add('rv');el.style.transitionDelay=(i++*70)+'ms';io.observe(el);
       }
     }
+  }
+}
+</script>
+<script>
+{
+  const comps=[...document.querySelectorAll('.comp')].filter(c=>c.querySelector('video'));
+  if(comps.length&&'IntersectionObserver'in window){
+    const io=new IntersectionObserver((es)=>{
+      for(const e of es){
+        const vs=e.target.querySelectorAll('video');
+        for(const v of vs){ if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()} }
+      }
+    },{threshold:.15});
+    for(const c of comps)io.observe(c);
+  }
+  for(const c of comps){
+    const vs=[...c.querySelectorAll('video')];
+    if(vs.length!==2)continue;
+    vs[0].addEventListener('timeupdate',()=>{
+      if(vs[1].readyState<2||vs[1].paused)return;
+      const d=vs[0].currentTime-vs[1].currentTime;
+      if(Math.abs(d)>0.12&&Math.abs(d)<4){try{vs[1].currentTime=vs[0].currentTime}catch(e){}}
+    });
   }
 }
 </script>

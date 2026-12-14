@@ -2052,6 +2052,8 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       inner = res.scene;
       inner.traverse(o => {
         if (o.isMesh || o.isSkinnedMesh) {
+          /* a flat card the render multiplies under the fringe; opaque here */
+          if (/hair_shadow/i.test(o.name)) { o.visible = false; return; }
           meshes.push(o);
           o.userData.m0 = o.material;
           o.frustumCulled = false;

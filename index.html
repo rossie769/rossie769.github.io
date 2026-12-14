@@ -528,6 +528,7 @@ img.big{height:auto;object-fit:cover}
 .nk-view{position:relative;background:#111;display:grid;place-items:center;overflow:hidden}
 .nk-im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nk-spl{position:absolute;inset:0;width:100%;height:100%}
+.nk-spl{position:absolute;inset:0;width:100%;height:100%}
 .nk-spl path{fill:none;stroke:#ffd400;stroke-width:var(--sw,2);vector-effect:non-scaling-stroke;stroke-dasharray:5 4}
 .nk-spl.rndr path{stroke-dasharray:none;fill:rgba(255,212,0,.14)}
 .nk-badge{position:absolute;left:8px;top:7px;z-index:2;padding:2px 7px;background:rgba(0,0,0,.66);color:#ffd400}
@@ -566,7 +567,6 @@ img.big{height:auto;object-fit:cover}
       </div>
       <h1 data-i="tl.h">ツール開発</h1>
       <p class="lead" data-i="tl.lead">Nukeの作業中にくり返していた手順を、自分用のメニューにまとめました。</p>
-      <img class="shotimg" src="tools/menu.png" alt="Nuke Custom menu" width="986" height="388">
 
       <div class="nk" id="nk" tabindex="0" role="application" aria-label="Nuke custom menu demo">
         <div class="nk-bar">
@@ -594,11 +594,10 @@ img.big{height:auto;object-fit:cover}
             <button class="nk-node" type="button" data-k="wrt" data-w="2048" data-h="1080" data-pa="1.00" style="--x:30;--y:86">Write1</button>
           </div>
           <div class="nk-view" id="nkView">
-            <img class="nk-im" id="nkImA" src="videos/matte_original.jpg" alt="">
-            <img class="nk-im" id="nkImB" src="videos/matte_final.jpg" alt="" hidden>
-            <svg class="nk-spl" id="nkSpl" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M74 30c3-6 10-6 13 0 2 5 1 10-1 14 5 3 7 9 7 16 0 9-1 18-3 25-4 2-14 2-18 0-2-7-3-16-3-25 0-7 2-13 7-16-2-4-4-9-2-14z"/>
-              <path d="M62 84c10-4 30-4 40 0 4 2 4 4 0 5-12 3-30 3-40 0-4-1-4-3 0-5z"/>
+            <svg class="nk-spl" id="nkSpl" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <image id="nkImA" href="videos/roto_original.jpg" x="0" y="0" width="160" height="90" preserveAspectRatio="xMidYMid meet"/>
+              <image id="nkImB" href="videos/roto_final.jpg" x="0" y="0" width="160" height="90" preserveAspectRatio="xMidYMid meet" style="display:none"/>
+              <path transform="translate(-4.4,1.5)" d="M72.6 33c0-2.1 1.5-3.6 3.4-3.6s3.4 1.5 3.4 3.6c0 1.5-.5 2.6-1.1 3.2 2.5 1.1 3.9 3.8 3.9 7v17c0 1.5-.3 2.6-.6 3.4l.5 19c0 .9-.6 1.4-1.6 1.4h-1.5c-1 0-1.5-.5-1.6-1.4l-1.2-14-1.2 14c-.1.9-.6 1.4-1.6 1.4h-1.5c-1 0-1.6-.5-1.6-1.4l.5-19c-.3-.8-.6-1.9-.6-3.4v-17c0-3.2 1.4-5.9 3.9-7-.6-.6-1.1-1.7-1.1-3.2z"/>
             </svg>
             <span class="nk-badge" id="nkBadge">A</span>
             <span class="nk-tagr" id="nkTag" hidden>render ON</span>
@@ -703,7 +702,7 @@ img.big{height:auto;object-fit:cover}
     },
     b:function(){
       ab = ab==='A' ? 'B' : 'A';
-      imA.hidden = ab!=='A'; imB.hidden = ab!=='B'; badge.textContent=ab;
+      imA.style.display = ab==='A'?'':'none'; imB.style.display = ab==='B'?'':'none'; badge.textContent=ab;
       msg('Viewer A/B Compare — '+ab);
     },
     l:function(){
@@ -762,9 +761,9 @@ img.big{height:auto;object-fit:cover}
 <script>
 (function(){
   var ds=[].slice.call(document.querySelectorAll('.tooldemo')); if(!ds.length) return;
-  var SPL='<svg class="nk-spl" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">'+
-    '<path d="M74 30c3-6 10-6 13 0 2 5 1 10-1 14 5 3 7 9 7 16 0 9-1 18-3 25-4 2-14 2-18 0-2-7-3-16-3-25 0-7 2-13 7-16-2-4-4-9-2-14z"/>'+
-    '<path d="M62 84c10-4 30-4 40 0 4 2 4 4 0 5-12 3-30 3-40 0-4-1-4-3 0-5z"/></svg>';
+  var SPL='<svg class="nk-spl" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
+    '<image href="videos/roto_original.jpg" x="0" y="0" width="160" height="90" preserveAspectRatio="xMidYMid meet"/>'+
+    '<path transform="translate(-4.4,1.5)" d="M72.6 33c0-2.1 1.5-3.6 3.4-3.6s3.4 1.5 3.4 3.6c0 1.5-.5 2.6-1.1 3.2 2.5 1.1 3.9 3.8 3.9 7v17c0 1.5-.3 2.6-.6 3.4l.5 19c0 .9-.6 1.4-1.6 1.4h-1.5c-1 0-1.5-.5-1.6-1.4l-1.2-14-1.2 14c-.1.9-.6 1.4-1.6 1.4h-1.5c-1 0-1.6-.5-1.6-1.4l.5-19c-.3-.8-.6-1.9-.6-3.4v-17c0-3.2 1.4-5.9 3.9-7-.6-.6-1.1-1.7-1.1-3.2z"/></svg>';
   function chip(x,y,t,k){ return '<button class="nk-node" type="button" data-k="'+k+'" style="--x:'+x+';--y:'+y+'">'+t+'</button>'; }
   ds.forEach(function(d){
     var kind=d.dataset.demo, st=d.querySelector('.stage'), out=d.querySelector('.out'), btn=d.querySelector('.run'), S={};
@@ -776,7 +775,7 @@ img.big{height:auto;object-fit:cover}
       S.pop=st.querySelector('.nk-pop');
       btn.onclick=function(){ S.pop.hidden=!S.pop.hidden; out.textContent=S.pop.hidden?'':'Read1 / Reformat1'; };
     } else if(kind==='b'){
-      st.innerHTML='<img class="nk-im" src="videos/matte_original.jpg" alt=""><img class="nk-im" src="videos/matte_final.jpg" alt="" hidden><span class="nk-badge">A</span>';
+      st.innerHTML='<img class="nk-im" src="videos/roto_original.jpg" alt=""><img class="nk-im" src="videos/roto_final.jpg" alt="" hidden><span class="nk-badge">A</span>';
       var im=st.querySelectorAll('.nk-im'), bd=st.querySelector('.nk-badge'), a=true;
       btn.onclick=function(){ a=!a; im[0].hidden=!a; im[1].hidden=a; bd.textContent=a?'A':'B'; out.textContent='viewer '+(a?'A':'B'); };
     } else if(kind==='l'){
@@ -787,11 +786,11 @@ img.big{height:auto;object-fit:cover}
           n.style.setProperty('--x', v?50:pos[i][0]); n.style.setProperty('--y', v?10+i*20:pos[i][1]); });
         out.textContent='vertical layout '+(v?'on':'off'); };
     } else if(kind==='s'){
-      st.innerHTML='<img class="nk-im" src="videos/matte_original.jpg" alt="">'+SPL;
+      st.innerHTML=SPL;
       var sv=st.querySelector('.nk-spl'), on=false;
       btn.onclick=function(){ on=!on; sv.classList.toggle('rndr',on); out.textContent='render '+(on?'ON':'OFF'); };
     } else if(kind==='t'){
-      st.innerHTML='<img class="nk-im" src="videos/matte_original.jpg" alt="">'+SPL;
+      st.innerHTML=SPL;
       var sv2=st.querySelector('.nk-spl'); sv2.classList.add('rndr'); var w=2;
       btn.onclick=function(){ w = w>=5?1:w+1; sv2.style.setProperty('--sw',w); out.textContent='thickness '+w+' px'; };
     }
@@ -1014,8 +1013,8 @@ img.big{height:auto;object-fit:cover}
       <section class="cmpblock">
         <h2 class="sec" data-i="cmp.h">原板と最終</h2>
         <div class="comp cmpbig" style="--x:50">
-          <div class="lay"><video src="videos/matte_final.mp4" poster="videos/matte_final.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
-          <div class="lay wire"><video src="videos/matte_original.mp4" poster="videos/matte_original.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+          <div class="lay"><video src="videos/matte_final.mp4" poster="videos/roto_final.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+          <div class="lay wire"><video src="videos/matte_original.mp4" poster="videos/roto_original.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
           <span class="tagL" data-i="cmp.before">原板</span><span class="tagR" data-i="cmp.after">最終</span>
           <span class="handle"><svg class="knob" viewBox="0 0 13 13" aria-hidden="true" shape-rendering="crispEdges"><use href="#knobshape"/></svg></span>
         </div>

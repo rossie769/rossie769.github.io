@@ -531,8 +531,8 @@ img.big{height:auto;object-fit:cover}
 .nk-im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nk-spl{position:absolute;inset:0;width:100%;height:100%}
 .nk-spl{position:absolute;inset:0;width:100%;height:100%}
-.nk-spl path{fill:none;stroke:var(--psc,var(--sc,#ffd400));stroke-width:var(--psw,var(--sw,2));vector-effect:non-scaling-stroke;stroke-dasharray:5 4}
-.nk-spl.rndr path{stroke-dasharray:none}
+.nk-spl path{fill:none;stroke:#ff2b2b;stroke-width:1;vector-effect:non-scaling-stroke}
+.nk-spl.rndr path{stroke:var(--psc,var(--sc,#2dff6a));stroke-width:var(--psw,var(--sw,2))}
 .nk-wipehint{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);z-index:2;padding:2px 7px;background:rgba(0,0,0,.6);color:#cfcfcf;font-size:11px}
 .nk-view{cursor:inherit}
 .nk-badge{position:absolute;left:8px;top:7px;z-index:2;padding:2px 7px;background:rgba(0,0,0,.66);color:#ffd400}
@@ -641,7 +641,7 @@ img.big{height:auto;object-fit:cover}
             <div class="row"><label>color</label>
               <input class="num" id="nkCr" value="1" readonly><input class="num" id="nkCg" value="0" readonly>
               <input class="num" id="nkCb" value="0" readonly><input class="num" value="1" readonly>
-              <input type="color" id="nkColor" value="#ff0000" aria-label="spline color">
+              <input type="color" id="nkColor" value="#2dff6a" aria-label="spline color">
             </div>
             <div class="row"><label>thickness (px)</label>
               <input class="num" id="nkThN" value="2" readonly>
@@ -838,7 +838,7 @@ img.big{height:auto;object-fit:cover}
   window.addEventListener('resize',drawWire);
   drawWire(); setTimeout(drawWire,300);
   var mode='s', paths=[].slice.call(spl.querySelectorAll('path'));
-  var tint=['#ff2d2d','#2dff6a','#2d9bff'];
+  var tint=['#2dff6a','#2d9bff','#ffb02d'];
   paths.forEach(function(p,i){ p.style.setProperty('--psc',tint[i%3]); p.style.setProperty('--psw','2'); });
   function setMode(){
     var one = mode==='s';
@@ -975,7 +975,7 @@ img.big{height:auto;object-fit:cover}
       var sv=st.querySelector('.nk-spl'), on=false;
       var ui=document.createElement('span');
       ui.style.cssText='display:flex;gap:7px;align-items:center;margin-left:auto';
-      ui.innerHTML='<input type="color" value="#ff0000" style="width:22px;height:19px;padding:0;border:1px solid #111;background:#2b2b2b" aria-label="color">';
+      ui.innerHTML='<input type="color" value="#2dff6a" style="width:22px;height:19px;padding:0;border:1px solid #111;background:#2b2b2b" aria-label="color">';
       d.querySelector('.bottom').appendChild(ui);
       var col=ui.querySelector('input');
       col.oninput=function(){ sv.style.setProperty('--sc',col.value); out.textContent='color '+col.value; };
@@ -984,11 +984,11 @@ img.big{height:auto;object-fit:cover}
     } else if(kind==='t'){
       st.innerHTML=SPL;
       var sv2=st.querySelector('.nk-spl'); sv2.classList.add('rndr');
-      var ps=[].slice.call(sv2.querySelectorAll('path')), tnt=['#ff2d2d','#2d9bff'];
+      var ps=[].slice.call(sv2.querySelectorAll('path')), tnt=['#2dff6a','#2d9bff'];
       ps.forEach(function(p,i){ p.style.setProperty('--psc',tnt[i%2]); p.style.setProperty('--psw','2'); });
       var ui2=document.createElement('span');
       ui2.style.cssText='display:flex;gap:8px;align-items:center;margin-left:auto';
-      ui2.innerHTML='<input type="color" value="#ff2d2d" style="width:22px;height:19px;padding:0;border:1px solid #111;background:#2b2b2b" aria-label="color">'+
+      ui2.innerHTML='<input type="color" value="#2dff6a" style="width:22px;height:19px;padding:0;border:1px solid #111;background:#2b2b2b" aria-label="color">'+
         '<input type="range" min="0" max="20" step="1" value="2" style="width:104px;accent-color:#ffd400" aria-label="thickness">';
       d.querySelector('.bottom').appendChild(ui2);
       var cl2=ui2.querySelector('input[type=color]'), rg=ui2.querySelector('input[type=range]');

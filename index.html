@@ -611,8 +611,8 @@ img.big{height:auto;object-fit:cover}
             <svg class="nk-wire" id="nkWire" aria-hidden="true"></svg>
             <button class="nk-node" type="button" data-k="read" data-w="2048" data-h="1080" data-pa="1.00" style="--x:22;--y:16">Read1</button>
             <button class="nk-node" type="button" data-k="read" data-w="1920" data-h="1080" data-pa="1.00" style="--x:74;--y:14">Read2</button>
-            <button class="nk-node" type="button" data-k="roto" data-w="1920" data-h="1080" data-pa="1.00" style="--x:70;--y:36">Roto1</button>
-            <button class="nk-node" type="button" data-k="" data-w="2560" data-h="1080" data-pa="1.00" style="--x:26;--y:52">Reformat1</button>
+            <button class="nk-node" type="button" data-k="" data-w="2560" data-h="1080" data-pa="1.00" style="--x:70;--y:36">Reformat1</button>
+            <button class="nk-node" type="button" data-k="roto" data-w="2048" data-h="1080" data-pa="1.00" style="--x:26;--y:52">Roto1</button>
             <button class="nk-node" type="button" data-k="mrg" data-w="2560" data-h="1080" data-pa="1.00" style="--x:64;--y:68">Merge1</button>
             <button class="nk-node" type="button" data-k="wrt" data-w="2048" data-h="1080" data-pa="1.00" style="--x:30;--y:86">Write1</button>
           </div>
@@ -621,7 +621,7 @@ img.big{height:auto;object-fit:cover}
               <defs><clipPath id="nkCR"><rect id="nkCRr" x="80" y="0" width="80" height="90"/></clipPath></defs>
               <image id="nkImA" href="videos/roto_original.jpg" x="0" y="0" width="160" height="90" preserveAspectRatio="xMidYMid meet"/>
               <image id="nkImB" href="videos/roto_final.jpg" x="0" y="0" width="160" height="90" preserveAspectRatio="xMidYMid meet" clip-path="url(#nkCR)" style="display:none"/>
-              <g id="nkDiv" style="display:none"><line id="nkDl" x1="80" y1="0" x2="80" y2="90" stroke="#fff" stroke-width=".6" vector-effect="non-scaling-stroke"/><g id="nkDh"><circle cx="80" cy="45" r="3.4" fill="rgba(0,0,0,.5)" stroke="#fff" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="M78.2 45h3.6M79.3 43.9 78.2 45l1.1 1.1M80.7 43.9 81.8 45l-1.1 1.1" fill="none" stroke="#fff" stroke-width=".6" vector-effect="non-scaling-stroke"/></g></g>
+              <g id="nkDiv" style="display:none"><line x1="80" y1="0" x2="80" y2="90" stroke="rgba(0,0,0,.55)" stroke-width="2.4" vector-effect="non-scaling-stroke" id="nkDlS"/><line id="nkDl" x1="80" y1="0" x2="80" y2="90" stroke="#fff" stroke-width=".8" vector-effect="non-scaling-stroke"/><g id="nkDh"><circle cx="80" cy="45" r="4.6" fill="none" stroke="#fff" stroke-width=".7" vector-effect="non-scaling-stroke"/><circle cx="80" cy="45" r="1" fill="#fff"/><path d="M72.4 45h3.4M75.1 43.6 76.4 45l-1.3 1.4M87.6 45h-3.4M84.9 43.6 83.6 45l1.3 1.4" fill="none" stroke="#fff" stroke-width=".7" vector-effect="non-scaling-stroke"/></g></g>
               <path d="M44 86.5c9-2.5 26-2.5 35 0 2.6.7 2.6 2 0 2.7-10.6 2.2-24.4 2.2-35 0-2.6-.7-2.6-2 0-2.7z"/><path transform="translate(-4.4,1.5)" d="M72.6 33c0-2.1 1.5-3.6 3.4-3.6s3.4 1.5 3.4 3.6c0 1.5-.5 2.6-1.1 3.2 2.5 1.1 3.9 3.8 3.9 7v17c0 1.5-.3 2.6-.6 3.4l.5 19c0 .9-.6 1.4-1.6 1.4h-1.5c-1 0-1.5-.5-1.6-1.4l-1.2-14-1.2 14c-.1.9-.6 1.4-1.6 1.4h-1.5c-1 0-1.6-.5-1.6-1.4l.5-19c-.3-.8-.6-1.9-.6-3.4v-17c0-3.2 1.4-5.9 3.9-7-.6-.6-1.1-1.7-1.1-3.2z"/>
             </svg>
             <span class="nk-badge" id="nkBadge">A</span>
@@ -666,25 +666,25 @@ img.big{height:auto;object-fit:cover}
       <p class="draft" data-i="tl.draft">説明は下書きです。実際の挙動に合わせて書き換えてください。</p>
       <ol class="toollist">
       <li>
-        <h3><em>01</em><span data-i="t1.n">Resolution Compare</span></h3>
+        <h3><em>01</em><span data-i="t3.n">Vertical Layout</span></h3>
+        <p class="key"><b data-i="tl.key">ショートカット</b><code>Ctrl+Alt+L</code></p>
+        <p class="todo" data-i="tl.todo">説明を入れてください</p>
+      
+        <div class="tooldemo" data-demo="l"><div class="stage"></div><div class="bottom"><button class="run" type="button">Ctrl+Alt+L</button><span class="out"></span></div></div>
+      </li>
+      <li>
+        <h3><em>02</em><span data-i="t1.n">Resolution Compare</span></h3>
         <p class="key"><b data-i="tl.key">ショートカット</b><code>Ctrl+Alt+R</code></p>
         <p data-i="t1.d">選んだ2つのノードの解像度とピクセルアスペクト比を、小さな窓に並べて確認します。実写プレートと作業用の拡張フレームで幅が違うときに使います。</p>
       
         <div class="tooldemo" data-demo="r"><div class="stage"></div><div class="bottom"><button class="run" type="button">Ctrl+Alt+R</button><span class="out"></span></div></div>
       </li>
       <li>
-        <h3><em>02</em><span data-i="t2.n">Viewer A/B Compare</span></h3>
+        <h3><em>03</em><span data-i="t2.n">Viewer A/B Compare</span></h3>
         <p class="key"><b data-i="tl.key">ショートカット</b><code>Ctrl+Alt+B</code></p>
         <p data-i="t2.d">選んだ2つのノードを1つのビューアに重ね、ワイプを左右に動かして見比べます。先に選んだノードがベースになり、ワイプを越えた側にもう一方が出ます。</p>
       
         <div class="tooldemo" data-demo="b"><div class="stage pic"></div><div class="bottom"><button class="run" type="button">Ctrl+Alt+B</button><span class="out"></span></div></div>
-      </li>
-      <li>
-        <h3><em>03</em><span data-i="t3.n">Vertical Layout</span></h3>
-        <p class="key"><b data-i="tl.key">ショートカット</b><code>Ctrl+Alt+L</code></p>
-        <p class="todo" data-i="tl.todo">説明を入れてください</p>
-      
-        <div class="tooldemo" data-demo="l"><div class="stage"></div><div class="bottom"><button class="run" type="button">Ctrl+Alt+L</button><span class="out"></span></div></div>
       </li>
       <li>
         <h3><em>04</em><span data-i="t4.n">Custom RenderSplines</span></h3>
@@ -699,8 +699,7 @@ img.big{height:auto;object-fit:cover}
         <p data-i="t5.d">RenderSplinesノードを複数選んで、色と太さをまとめて変更します。1つずつプロパティを開き直す手間がなくなります。</p>
       
         <div class="tooldemo" data-demo="t"><div class="stage pic"></div><div class="bottom"><button class="run" type="button">Ctrl+Alt+T</button><span class="out"></span></div></div>
-      </li>
-      </ol>
+      </li></ol>
     </div>
   </div>
 </article>
@@ -871,6 +870,7 @@ img.big{height:auto;object-fit:cover}
       x=Math.max(6,Math.min(154,x));
       rc.setAttribute('x',x); rc.setAttribute('width',160-x);
       dl.setAttribute('x1',x); dl.setAttribute('x2',x);
+      var sh=document.getElementById('nkDlS'); sh.setAttribute('x1',x); sh.setAttribute('x2',x);
       dh.setAttribute('transform','translate('+(x-80)+',0)');
     }
     function fromEvt(e){
@@ -902,26 +902,28 @@ img.big{height:auto;object-fit:cover}
   ds.forEach(function(d){
     var kind=d.dataset.demo, st=d.querySelector('.stage'), out=d.querySelector('.out'), btn=d.querySelector('.run'), S={};
     if(kind==='r'){
-      st.innerHTML=chip(26,32,'Read1','read')+chip(70,32,'Reformat1','')+
+      st.innerHTML=chip(26,32,'Read1','read')+chip(70,32,'Read2','read')+
         '<div class="nk-pop" style="right:10px;bottom:8px;min-width:200px" hidden><h4>Resolution Compare</h4><table><tbody>'+
-        '<tr><td>Read1</td><td>2048 x 1080</td></tr><tr><td>Reformat1</td><td>2560 x 1080</td></tr>'+
-        '<tr class="dif"><td>width diff</td><td>512 px</td></tr></tbody></table></div>';
+        '<tr><td>Read1</td><td>2048 x 1080</td></tr><tr><td>Read2</td><td>1920 x 1080</td></tr>'+
+        '<tr class="dif"><td>width diff</td><td>128 px</td></tr></tbody></table></div>';
       S.pop=st.querySelector('.nk-pop');
-      btn.onclick=function(){ S.pop.hidden=!S.pop.hidden; out.textContent=S.pop.hidden?'':'Read1 / Reformat1'; };
+      btn.onclick=function(){ S.pop.hidden=!S.pop.hidden; out.textContent=S.pop.hidden?'':'Read1 / Read2'; };
     } else if(kind==='b'){
       st.innerHTML='<svg class="nk-spl dsvg" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
         '<defs><clipPath id="dcr"><rect class="dcr" x="80" y="0" width="80" height="90"/></clipPath></defs>'+
         '<image href="videos/roto_original.jpg" x="0" y="0" width="160" height="90" preserveAspectRatio="xMidYMid meet"/>'+
         '<image class="ib" href="videos/roto_final.jpg" x="0" y="0" width="160" height="90" preserveAspectRatio="xMidYMid meet" clip-path="url(#dcr)" style="display:none"/>'+
-        '<g class="dv" style="display:none"><line class="dvl" x1="80" y1="0" x2="80" y2="90" stroke="#fff" stroke-width=".6" vector-effect="non-scaling-stroke"/>'+
-        '<circle class="dvc" cx="80" cy="45" r="3.4" fill="rgba(0,0,0,.5)" stroke="#fff" stroke-width=".6" vector-effect="non-scaling-stroke"/></g></svg>'+
+        '<g class="dv" style="display:none"><line class="dvs" x1="80" y1="0" x2="80" y2="90" stroke="rgba(0,0,0,.55)" stroke-width="2.4" vector-effect="non-scaling-stroke"/>'+
+        '<line class="dvl" x1="80" y1="0" x2="80" y2="90" stroke="#fff" stroke-width=".8" vector-effect="non-scaling-stroke"/>'+
+        '<circle class="dvc" cx="80" cy="45" r="4.6" fill="none" stroke="#fff" stroke-width=".7" vector-effect="non-scaling-stroke"/></g></svg>'+
         '<span class="nk-badge">A</span><span class="nk-badge bb" style="left:auto;right:8px;display:none">B</span>';
       var sv=st.querySelector('.dsvg'), ib=st.querySelector('.ib'), dv=st.querySelector('.dv'),
           rc=st.querySelector('.dcr'), dl=st.querySelector('.dvl'), dc=st.querySelector('.dvc'),
           bb=st.querySelector('.bb'), on=false, dg=false;
       function setW(x){ x=Math.max(6,Math.min(154,x));
         rc.setAttribute('x',x); rc.setAttribute('width',160-x);
-        dl.setAttribute('x1',x); dl.setAttribute('x2',x); dc.setAttribute('cx',x); }
+        dl.setAttribute('x1',x); dl.setAttribute('x2',x); dc.setAttribute('cx',x);
+        var sh=st.querySelector('.dvs'); sh.setAttribute('x1',x); sh.setAttribute('x2',x); }
       function fe(e){ var r=sv.getBoundingClientRect(), sc=Math.min(r.width/160,r.height/90),
         ox=(r.width-160*sc)/2; return (e.clientX-r.left-ox)/sc; }
       sv.addEventListener('pointerdown',function(e){ if(!on) return; dg=true; sv.setPointerCapture(e.pointerId); setW(fe(e)); e.preventDefault(); });

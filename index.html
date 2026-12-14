@@ -1636,6 +1636,15 @@ img.big{height:auto;object-fit:cover}
   }
 }
 </script>
+<script>
+/* the i18n bootstrap sits above the work pages, so it only reached the part of
+   the document parsed so far. Re-apply now that everything exists. */
+document.addEventListener('DOMContentLoaded',()=>{
+  try{window.__i18n.set(window.__i18n.lang)}catch(e){}
+});
+if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}catch(e){}}
+</script>
+
 <script type="module">
 /* 3D asset viewer — matte painting page.
    Loads three.js from the CDN only when the viewer scrolls into view,
@@ -1676,7 +1685,7 @@ img.big{height:auto;object-fit:cover}
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       scene = new T3.Scene();
       camera = new T3.PerspectiveCamera(38, 16 / 10, 0.01, 100);
-      camera.position.set(1.5, 0.95, 1.85);
+      camera.position.set(1.18, 0.74, 1.46);
       scene.add(new T3.HemisphereLight(0xffffff, 0x4c4c55, 2.0));
       const k1 = new T3.DirectionalLight(0xffffff, 2.1); k1.position.set(3, 5, 4); scene.add(k1);
       const k2 = new T3.DirectionalLight(0xffffff, 0.7); k2.position.set(-4, 2, -3); scene.add(k2);

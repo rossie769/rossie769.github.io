@@ -1658,7 +1658,8 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   const say = (k, f) => { msg.dataset.i = k; msg.textContent = T(k, f); msg.hidden = false; };
 
   let T3 = null, renderer, scene, camera, controls, loader, raf = 0, live = false;
-  let LINE, SOLID, MATTE;
+  let LINE, SOLID, MATTE, DIR;
+  let touched = false;   /* has the viewer been dragged yet */
   const cache = Object.create(null);
   const inner = Object.create(null);   /* the loaded gltf scene, for the wire overlay */
   const wires = Object.create(null);
@@ -1675,21 +1676,28 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     booted = true;
     say('g3.load', '読み込み中…');
     try {
-      const [three, oc, gl, dr] = await Promise.all([
+      const [three, oc, gl, dr, rg] = await Promise.all([
         import('three'),
         import('three/addons/controls/OrbitControls.js'),
         import('three/addons/loaders/GLTFLoader.js'),
-        import('three/addons/loaders/DRACOLoader.js')
+        import('three/addons/loaders/DRACOLoader.js'),
+        import('three/addons/loaders/RGBELoader.js')
       ]);
       T3 = three;
       renderer = new T3.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = T3.NeutralToneMapping || T3.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
       scene = new T3.Scene();
       camera = new T3.PerspectiveCamera(38, 16 / 10, 0.01, 100);
-      camera.position.set(1.18, 0.74, 1.46);
-      scene.add(new T3.HemisphereLight(0xffffff, 0x4c4c55, 2.0));
-      const k1 = new T3.DirectionalLight(0xffffff, 2.1); k1.position.set(3, 5, 4); scene.add(k1);
-      const k2 = new T3.DirectionalLight(0xffffff, 0.7); k2.position.set(-4, 2, -3); scene.add(k2);
+      DIR = new T3.Vector3(1.18, 0.74, 1.46).normalize();
+      camera.position.copy(DIR).multiplyScalar(2);
+      /* lights carry the look until the hdri lands, then step back */
+      const hemi = new T3.HemisphereLight(0xffffff, 0x4c4c55, 2.0);
+      const k1 = new T3.DirectionalLight(0xffffff, 2.1); k1.position.set(3, 5, 4);
+      const k2 = new T3.DirectionalLight(0xffffff, 0.7); k2.position.set(-4, 2, -3);
+      scene.add(hemi); scene.add(k1); scene.add(k2);
+      loadEnv(rg.RGBELoader, [hemi, k1, k2], [0.35, 0.55, 0.2]);
       /* the quad edges come from a side file; glTF only carries triangles,
          and a triangle wireframe shows the diagonals Maya never drew */
       LINE = new T3.LineBasicMaterial({ color: 0x1d1d22 });
@@ -1702,9 +1710,8 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       controls.enablePan = false;
       controls.autoRotate = true;
       controls.autoRotateSpeed = 0.9;
-      controls.minDistance = 0.55;
-      controls.maxDistance = 6;
-      cv.addEventListener('pointerdown', () => { controls.autoRotate = false; }, { once: true });
+      cv.addEventListener('pointerdown', () => { controls.autoRotate = false; touched = true; }, { once: true });
+      cv.addEventListener('wheel', () => { touched = true; }, { passive: true });
       const draco = new dr.DRACOLoader();
       draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/draco/');
       loader = new gl.GLTFLoader();
@@ -1715,6 +1722,28 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       console.error('[g3]', e);
       fail();
     }
+  }
+
+  /* the dome light's own hdri out of the Maya scene, used for reflections
+     and ambient only — the page keeps its own flat background */
+  function loadEnv(RGBELoader, lights, dim) {
+    let at = 0;
+    const next = () => {
+      if (at >= BASES.length) return;
+      const url = BASES[at++] + 'env.hdr?v=' + MV;
+      new RGBELoader().load(url, (tex) => {
+        try {
+          tex.mapping = T3.EquirectangularReflectionMapping;
+          const pm = new T3.PMREMGenerator(renderer);
+          pm.compileEquirectangularShader();
+          scene.environment = pm.fromEquirectangular(tex).texture;
+          scene.environmentIntensity = 1.0;
+          tex.dispose(); pm.dispose();
+          lights.forEach((l, i) => { l.intensity = dim[i]; });
+        } catch (e) { console.error('[g3] env', e); }
+      }, undefined, next);
+    };
+    next();
   }
 
   function fit(obj) {
@@ -1749,10 +1778,42 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     }, undefined, () => { if (key === k) load(k, at + 1); });
   }
 
+  /* Maya's F: fit the projected bounding box at the default angle rather
+     than the bounding sphere, which would leave a wide margin on a long body */
+  function frame(obj, margin) {
+    const box = new T3.Box3().setFromObject(obj);
+    if (box.isEmpty()) return;
+    const mid = box.getCenter(new T3.Vector3());
+    const up = new T3.Vector3(0, 1, 0);
+    const right = new T3.Vector3().crossVectors(DIR, up).normalize();
+    const vup = new T3.Vector3().crossVectors(right, DIR).normalize();
+    const tanV = Math.tan(T3.MathUtils.degToRad(camera.fov) / 2);
+    const tanH = tanV * camera.aspect;
+    let dist = 0;
+    for (let i = 0; i < 8; i++) {
+      const p = new T3.Vector3(
+        (i & 1) ? box.max.x : box.min.x,
+        (i & 2) ? box.max.y : box.min.y,
+        (i & 4) ? box.max.z : box.min.z).sub(mid);
+      const x = p.dot(right), y = p.dot(vup), z = p.dot(DIR);
+      dist = Math.max(dist, z + Math.abs(x) / tanH, z + Math.abs(y) / tanV);
+    }
+    dist = Math.max(dist, 1e-4) * (margin || 1.05);
+    controls.target.copy(mid);
+    camera.position.copy(mid).addScaledVector(DIR, dist);
+    camera.near = dist / 200;
+    camera.far = dist * 20;
+    camera.updateProjectionMatrix();
+    controls.minDistance = dist * 0.25;
+    controls.maxDistance = dist * 4;
+    controls.update();
+  }
+
   function show(k) {
     if (cur) scene.remove(cur);
     cur = cache[k];
     scene.add(cur);
+    frame(cur);
     paint();
     msg.hidden = true;
     if (!raf && live) tick();
@@ -1799,6 +1860,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (cur && !touched) frame(cur);
   }
 
   function tick() {

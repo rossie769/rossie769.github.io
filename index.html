@@ -579,6 +579,12 @@ img.big{height:auto;object-fit:cover}
 .tooldemo .bottom{display:flex;gap:10px;align-items:center;border-top:1px solid #1b1b1b;background:#232323;padding:6px 9px}
 .tooldemo .run{padding:3px 9px;border:1px solid #111;background:#4d4d4d;color:#fff;font:inherit;cursor:inherit}
 .tooldemo .run:hover{background:#5a7fa8}
+.tooldemo .bnodes{display:flex;flex-direction:column;gap:6px;padding:9px;background:#2e2e2e;border-right:1px solid #1b1b1b;overflow:auto}
+.tooldemo .bn{display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid #111;background:#8f8f8f;color:#111;font:inherit;text-align:left;cursor:inherit}
+.tooldemo .bn i{width:9px;height:9px;border:1px solid rgba(0,0,0,.5);display:inline-block;flex:none}
+.tooldemo .bn.on{outline:2px solid #ffd400;outline-offset:1px}
+.tooldemo .ctl{display:flex;gap:7px;align-items:center;margin-left:auto}
+.tooldemo .ctl[data-off=1]{opacity:.35;pointer-events:none}
 .tooldemo .out{color:#9fe0a0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <article class="page toolpage" id="tools" hidden>
@@ -913,7 +919,7 @@ img.big{height:auto;object-fit:cover}
   var ds=[].slice.call(document.querySelectorAll('.tooldemo')); if(!ds.length) return;
   var SPL='<svg class="nk-spl" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<image href="videos/roto_original.jpg" x="0" y="0" width="160" height="90" preserveAspectRatio="xMidYMid meet"/>'+
-    '<path transform="translate(-4.4,1.5)" d="M72.6 33c0-2.1 1.5-3.6 3.4-3.6s3.4 1.5 3.4 3.6c0 1.5-.5 2.6-1.1 3.2 2.5 1.1 3.9 3.8 3.9 7v17c0 1.5-.3 2.6-.6 3.4l.5 19c0 .9-.6 1.4-1.6 1.4h-1.5c-1 0-1.5-.5-1.6-1.4l-1.2-14-1.2 14c-.1.9-.6 1.4-1.6 1.4h-1.5c-1 0-1.6-.5-1.6-1.4l.5-19c-.3-.8-.6-1.9-.6-3.4v-17c0-3.2 1.4-5.9 3.9-7-.6-.6-1.1-1.7-1.1-3.2z"/><path d="M44 86.5c9-2.5 26-2.5 35 0 2.6.7 2.6 2 0 2.7-10.6 2.2-24.4 2.2-35 0-2.6-.7-2.6-2 0-2.7z"/></svg>';
+    '<path transform="translate(-4.4,1.5)" d="M72.6 33c0-2.1 1.5-3.6 3.4-3.6s3.4 1.5 3.4 3.6c0 1.5-.5 2.6-1.1 3.2 2.5 1.1 3.9 3.8 3.9 7v17c0 1.5-.3 2.6-.6 3.4l.5 19c0 .9-.6 1.4-1.6 1.4h-1.5c-1 0-1.5-.5-1.6-1.4l-1.2-14-1.2 14c-.1.9-.6 1.4-1.6 1.4h-1.5c-1 0-1.6-.5-1.6-1.4l.5-19c-.3-.8-.6-1.9-.6-3.4v-17c0-3.2 1.4-5.9 3.9-7-.6-.6-1.1-1.7-1.1-3.2z"/><path d="M44 86.5c9-2.5 26-2.5 35 0 2.6.7 2.6 2 0 2.7-10.6 2.2-24.4 2.2-35 0-2.6-.7-2.6-2 0-2.7z"/><path d="M96 80c7-2 20-2 27 0 2 .6 2 1.6 0 2.1-8.2 1.7-18.8 1.7-27 0-2-.5-2-1.5 0-2.1z"/></svg>';
   function chip(x,y,t,k){ return '<button class="nk-node" type="button" data-k="'+k+'" style="--x:'+x+';--y:'+y+'">'+t+'</button>'; }
   ds.forEach(function(d,id){
     var kind=d.dataset.demo, st=d.querySelector('.stage'), out=d.querySelector('.out'), btn=d.querySelector('.run'), S={};
@@ -991,23 +997,42 @@ img.big{height:auto;object-fit:cover}
       btn.onclick=function(){ on=!on; sv.classList.toggle('rndr',on);
         sv.style.setProperty('--sc',col.value); out.textContent = on?'2 shapes rendered':'off'; };
     } else if(kind==='t'){
-      st.innerHTML=SPL;
+      st.classList.remove('pic');
+      st.style.cssText='height:176px;display:grid;grid-template-columns:150px minmax(0,1fr);background:#333';
+      var tnt=['#2dff6a','#2d9bff','#ffb02d'], nm=['RenderSplines1','RenderSplines2','RenderSplines3'];
+      var col='<div class="bnodes">';
+      nm.forEach(function(n,k){ col+='<button class="bn" type="button" data-k="'+k+'"><i style="background:'+tnt[k]+'"></i>'+n+'</button>'; });
+      col+='</div>';
+      st.innerHTML=col+'<div style="position:relative;background:#111">'+SPL+'</div>';
       var sv2=st.querySelector('.nk-spl'); sv2.classList.add('rndr');
-      var ps=[].slice.call(sv2.querySelectorAll('path')), tnt=['#2dff6a','#2d9bff'];
-      ps.forEach(function(p,i){ p.style.setProperty('--psc',tnt[i%2]); p.style.setProperty('--psw','2'); });
+      var ps=[].slice.call(sv2.querySelectorAll('path'));
+      ps.forEach(function(p,k){ p.style.setProperty('--psc',tnt[k%3]); p.style.setProperty('--psw','2'); });
+      var chips=[].slice.call(st.querySelectorAll('.bn'));
       var ui2=document.createElement('span');
-      ui2.style.cssText='display:flex;gap:8px;align-items:center;margin-left:auto';
+      ui2.className='ctl'; ui2.dataset.off='1';
       ui2.innerHTML='<input type="color" value="#2dff6a" style="width:22px;height:19px;padding:0;border:1px solid #111;background:#2b2b2b" aria-label="color">'+
-        '<input type="range" min="0" max="20" step="1" value="2" style="width:104px;accent-color:#ffd400" aria-label="thickness">';
+        '<input type="range" min="0" max="20" step="1" value="2" style="width:100px;accent-color:#ffd400" aria-label="thickness">';
       d.querySelector('.bottom').appendChild(ui2);
-      var cl2=ui2.querySelector('input[type=color]'), rg=ui2.querySelector('input[type=range]');
+      var cl2=ui2.querySelector('input[type=color]'), rg=ui2.querySelector('input[type=range]'), live=false;
+      function sel(){ return chips.filter(function(c){return c.classList.contains('on')}); }
       function apply(what){
-        ps.forEach(function(p){ p.style.setProperty('--psc',cl2.value); p.style.setProperty('--psw',rg.value); });
-        out.textContent = ps.length+' nodes — '+(what==='c' ? 'color '+cl2.value : 'thickness '+rg.value+' px');
+        var picked=sel(); if(!picked.length) return;
+        picked.forEach(function(c){ var p=ps[+c.dataset.k];
+          p.style.setProperty('--psc',cl2.value); p.style.setProperty('--psw',rg.value);
+          c.querySelector('i').style.background=cl2.value; });
+        out.textContent = picked.length+'/'+ps.length+' nodes — '+(what==='c'?'color '+cl2.value:'thickness '+rg.value+' px');
       }
+      chips.forEach(function(c){ c.onclick=function(){ c.classList.toggle('on');
+        out.textContent = sel().length ? sel().length+' nodes selected' : 'select nodes first'; }; });
       cl2.oninput=function(){ apply('c'); };
       rg.oninput=function(){ apply('t'); };
-      btn.onclick=function(){ rg.value = (+rg.value>=8)?1:(+rg.value+1); apply('t'); };
+      btn.onclick=function(){
+        var picked=sel();
+        if(!picked.length){ out.textContent='select nodes on the left first'; return; }
+        live=true; ui2.dataset.off='0';
+        out.textContent=picked.length+' nodes selected — set colour and thickness';
+      };
+      out.textContent='select nodes on the left, then Ctrl+Alt+T';
     }
   });
 })();

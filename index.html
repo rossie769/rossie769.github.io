@@ -1789,12 +1789,14 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     const vup = new T3.Vector3().crossVectors(right, DIR).normalize();
     const tanV = Math.tan(T3.MathUtils.degToRad(camera.fov) / 2);
     const tanH = tanV * camera.aspect;
+    const cH = Math.hypot(DIR.x, DIR.z);     /* right is horizontal, so over a */
+    const vH = Math.hypot(vup.x, vup.z);     /* full spin |x| peaks at the radius */
 
-    /* fit the real silhouette, not the box: a box corner near the camera
-       subtends far more than the body ever reaches, and the model ends up
-       half the size it should be */
-    let total = 0;
+    /* fit the body itself, not its bounding box — a box corner near the
+       camera subtends far more than the model ever reaches. Each vertex is
+       taken at its turntable radius so nothing clips as the view spins. */
     const meshes = [];
+    let total = 0;
     obj.updateWorldMatrix(true, true);
     obj.traverse(o => {
       if (o.isMesh && o.geometry && o.geometry.attributes.position) {
@@ -1808,22 +1810,25 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       const pos = o.geometry.attributes.position;
       for (let i = 0; i < pos.count; i += step) {
         v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld).sub(mid);
-        const x = v.dot(right), y = v.dot(vup), z = v.dot(DIR);
-        const a = z + Math.abs(x) / tanH, b = z + Math.abs(y) / tanV;
+        const r = Math.hypot(v.x, v.z);
+        const z = v.y * DIR.y + r * cH;
+        const y = Math.abs(v.y * vup.y) + r * vH;
+        const a = z + r / tanH, b = z + y / tanV;
         if (a > dist) dist = a;
         if (b > dist) dist = b;
       }
     }
-    if (!(dist > 0)) {            /* nothing sampled: fall back to the box */
-      dist = box.getBoundingSphere(new T3.Sphere()).radius / Math.sin(T3.MathUtils.degToRad(camera.fov) / 2);
+    if (!(dist > 0)) {
+      dist = box.getBoundingSphere(new T3.Sphere()).radius /
+             Math.sin(T3.MathUtils.degToRad(camera.fov) / 2);
     }
-    dist = Math.max(dist, 1e-4) * (margin || 1.04);
+    dist = Math.max(dist, 1e-4) * (margin || 1.03);
     controls.target.copy(mid);
     camera.position.copy(mid).addScaledVector(DIR, dist);
     camera.near = dist / 200;
     camera.far = dist * 20;
     camera.updateProjectionMatrix();
-    controls.minDistance = dist * 0.25;
+    controls.minDistance = dist * 0.2;
     controls.maxDistance = dist * 4;
     controls.update();
   }

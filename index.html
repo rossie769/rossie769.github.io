@@ -1837,6 +1837,13 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     controls.minDistance = dist * 0.2;
     controls.maxDistance = dist * 4;
     controls.update();
+    console.log('[g3cam]', key, JSON.stringify({
+      DIR: DIR.toArray().map(v=>+v.toFixed(3)),
+      pos: camera.position.clone().sub(controls.target).toArray().map(v=>+v.toFixed(3)),
+      azimuthFromZ: +(Math.atan2(DIR.x, DIR.z) * 180 / Math.PI).toFixed(1),
+      elevation: +(Math.asin(DIR.y) * 180 / Math.PI).toFixed(1),
+      size: box.getSize(new T3.Vector3()).toArray().map(v=>+v.toFixed(3)),
+      dist: +dist.toFixed(3), aspect: +camera.aspect.toFixed(3)}));
   }
 
   function show(k) {

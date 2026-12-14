@@ -1713,9 +1713,9 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       controls.enableDamping = true;
       controls.dampingFactor = 0.08;
       controls.enablePan = false;
-      /* the opening angle is the point, so it holds still until dragged */
-      controls.autoRotate = false;
-      cv.addEventListener('pointerdown', () => { touched = true; }, { once: true });
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 0.9;
+      cv.addEventListener('pointerdown', () => { controls.autoRotate = false; touched = true; }, { once: true });
       cv.addEventListener('wheel', () => { touched = true; }, { passive: true });
       const draco = new dr.DRACOLoader();
       draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/draco/');

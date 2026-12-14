@@ -1789,24 +1789,35 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     const vup = new T3.Vector3().crossVectors(right, DIR).normalize();
     const tanV = Math.tan(T3.MathUtils.degToRad(camera.fov) / 2);
     const tanH = tanV * camera.aspect;
+
+    /* fit the real silhouette, not the box: a box corner near the camera
+       subtends far more than the body ever reaches, and the model ends up
+       half the size it should be */
+    let total = 0;
+    const meshes = [];
+    obj.updateWorldMatrix(true, true);
+    obj.traverse(o => {
+      if (o.isMesh && o.geometry && o.geometry.attributes.position) {
+        meshes.push(o); total += o.geometry.attributes.position.count;
+      }
+    });
+    const step = Math.max(1, Math.ceil(total / 40000));
+    const v = new T3.Vector3();
     let dist = 0;
-    for (let i = 0; i < 8; i++) {
-      const p = new T3.Vector3(
-        (i & 1) ? box.max.x : box.min.x,
-        (i & 2) ? box.max.y : box.min.y,
-        (i & 4) ? box.max.z : box.min.z).sub(mid);
-      const x = p.dot(right), y = p.dot(vup), z = p.dot(DIR);
-      dist = Math.max(dist, z + Math.abs(x) / tanH, z + Math.abs(y) / tanV);
+    for (const o of meshes) {
+      const pos = o.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i += step) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld).sub(mid);
+        const x = v.dot(right), y = v.dot(vup), z = v.dot(DIR);
+        const a = z + Math.abs(x) / tanH, b = z + Math.abs(y) / tanV;
+        if (a > dist) dist = a;
+        if (b > dist) dist = b;
+      }
     }
-    dist = Math.max(dist, 1e-4) * (margin || 1.05);
-    console.log('[g3frame]', JSON.stringify({dist:+dist.toFixed(4),
-      size:box.getSize(new T3.Vector3()).toArray().map(v=>+v.toFixed(3)),
-      mid:mid.toArray().map(v=>+v.toFixed(3)),
-      DIR:DIR.toArray().map(v=>+v.toFixed(3)), dlen:+DIR.length().toFixed(4),
-      right:right.toArray().map(v=>+v.toFixed(3)),
-      vup:vup.toArray().map(v=>+v.toFixed(3)),
-      tanV:+tanV.toFixed(4), tanH:+tanH.toFixed(4),
-      fov:camera.fov, aspect:+camera.aspect.toFixed(3)}));
+    if (!(dist > 0)) {            /* nothing sampled: fall back to the box */
+      dist = box.getBoundingSphere(new T3.Sphere()).radius / Math.sin(T3.MathUtils.degToRad(camera.fov) / 2);
+    }
+    dist = Math.max(dist, 1e-4) * (margin || 1.04);
     controls.target.copy(mid);
     camera.position.copy(mid).addScaledVector(DIR, dist);
     camera.near = dist / 200;

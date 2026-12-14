@@ -1731,6 +1731,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   /* relative first; the artifact preview sits on another origin, so fall
      back to the published site, which sends CORS headers */
   const BASES = ['models/', 'https://rossie769.github.io/models/'];
+  const MV = '2';   /* bump whenever a .glb is re-exported, or caches keep the old one */
 
   function load(k, at) {
     key = k;
@@ -1738,7 +1739,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     if (cache[k]) { show(k); return; }
     if (at >= BASES.length) { fail(); return; }
     say('g3.load', '読み込み中…');
-    loader.load(BASES[at] + k + '.glb', (res) => {
+    loader.load(BASES[at] + k + '.glb?v=' + MV, (res) => {
       const wrap = fit(res.scene);
       const ms = [];
       wrap.traverse(o => { if (o.isMesh) { o.userData.m0 = o.material; ms.push(o); } });

@@ -1372,7 +1372,6 @@ img.big{height:auto;object-fit:cover}
             <span class="g3grp">
               <button class="g3b on" type="button" data-m="car" data-i="g3.car">車</button>
               <button class="g3b" type="button" data-m="cart" data-i="g3.cart">カート</button>
-              <button class="g3b" type="button" data-m="props" data-i="g3.props">その他</button>
             </span>
             <span class="g3grp g3right">
               <button class="g3b on" type="button" data-v="tex" data-i="g3.tex">テクスチャ</button>
@@ -1659,8 +1658,10 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   const say = (k, f) => { msg.dataset.i = k; msg.textContent = T(k, f); msg.hidden = false; };
 
   let T3 = null, renderer, scene, camera, controls, loader, raf = 0, live = false;
-  let WIRE, SOLID, MATTE;
+  let LINE, SOLID, MATTE;
   const cache = Object.create(null);
+  const inner = Object.create(null);   /* the loaded gltf scene, for the wire overlay */
+  const wires = Object.create(null);
   let cur = null, key = 'car', mode = 'tex', booted = false, dead = false;
 
   function fail() {
@@ -1689,9 +1690,9 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       scene.add(new T3.HemisphereLight(0xffffff, 0x4c4c55, 2.0));
       const k1 = new T3.DirectionalLight(0xffffff, 2.1); k1.position.set(3, 5, 4); scene.add(k1);
       const k2 = new T3.DirectionalLight(0xffffff, 0.7); k2.position.set(-4, 2, -3); scene.add(k2);
-      /* wireframe reads as a black blob on a dense mesh, so the lines sit
-         over a flat shaded copy instead of floating on the background */
-      WIRE = new T3.MeshBasicMaterial({ color: 0x26262b, wireframe: true });
+      /* the quad edges come from a side file; glTF only carries triangles,
+         and a triangle wireframe shows the diagonals Maya never drew */
+      LINE = new T3.LineBasicMaterial({ color: 0x1d1d22 });
       SOLID = new T3.MeshLambertMaterial({ color: 0xdcdce0, polygonOffset: true,
         polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
       MATTE = new T3.MeshBasicMaterial({ color: 0xffffff });
@@ -1731,7 +1732,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   /* relative first; the artifact preview sits on another origin, so fall
      back to the published site, which sends CORS headers */
   const BASES = ['models/', 'https://rossie769.github.io/models/'];
-  const MV = '2';   /* bump whenever a .glb is re-exported, or caches keep the old one */
+  const MV = '3';   /* bump whenever a model is re-exported, or caches keep the old one */
 
   function load(k, at) {
     key = k;
@@ -1740,16 +1741,9 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     if (at >= BASES.length) { fail(); return; }
     say('g3.load', '読み込み中…');
     loader.load(BASES[at] + k + '.glb?v=' + MV, (res) => {
+      inner[k] = res.scene;
       const wrap = fit(res.scene);
-      const ms = [];
-      wrap.traverse(o => { if (o.isMesh) { o.userData.m0 = o.material; ms.push(o); } });
-      for (const o of ms) {
-        const line = new T3.Mesh(o.geometry, WIRE);
-        line.visible = false;
-        line.userData.clone = true;
-        o.add(line);
-        o.userData.line = line;
-      }
+      wrap.traverse(o => { if (o.isMesh) o.userData.m0 = o.material; });
       cache[k] = wrap;
       if (key === k) show(k);
     }, undefined, () => { if (key === k) load(k, at + 1); });
@@ -1766,11 +1760,36 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
 
   function paint() {
     if (cur) cur.traverse(o => {
-      if (!o.isMesh || o.userData.clone) return;
-      o.material = mode === 'wire' ? SOLID : mode === 'matte' ? MATTE : o.userData.m0;
-      if (o.userData.line) o.userData.line.visible = (mode === 'wire');
+      if (o.isMesh) o.material = mode === 'wire' ? SOLID : mode === 'matte' ? MATTE : o.userData.m0;
     });
     stage.classList.toggle('dark', mode === 'matte');
+    for (const k in wires) if (wires[k]) wires[k].visible = (mode === 'wire' && k === key);
+    if (mode === 'wire') addWire(key);
+  }
+
+  async function addWire(k) {
+    if (wires[k] !== undefined) {
+      if (wires[k]) wires[k].visible = (mode === 'wire' && key === k);
+      return;
+    }
+    wires[k] = null;
+    for (const b of BASES) {
+      try {
+        const r = await fetch(b + k + '_wire.bin?v=' + MV);
+        if (!r.ok) continue;
+        const buf = await r.arrayBuffer();
+        const head = new Uint32Array(buf, 0, 2);
+        const nv = head[0], ne = head[1];
+        const g = new T3.BufferGeometry();
+        g.setAttribute('position', new T3.BufferAttribute(new Float32Array(buf, 8, nv * 3), 3));
+        g.setIndex(new T3.BufferAttribute(new Uint32Array(buf, 8 + nv * 12, ne * 2), 1));
+        const ls = new T3.LineSegments(g, LINE);
+        ls.visible = (mode === 'wire' && key === k);
+        if (inner[k]) inner[k].add(ls);
+        wires[k] = ls;
+        break;
+      } catch (e) { /* fall through to the next base */ }
+    }
   }
 
   function resize() {

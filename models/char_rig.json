@@ -1,0 +1,126 @@
+{
+ "spring": [
+  {
+   "j": "hairAL1_L",
+   "p": "Head_M",
+   "c": [
+    "hairALend_L"
+   ],
+   "damp": 0.1,
+   "elas": 30.0,
+   "limit": 40.0
+  },
+  {
+   "j": "hairfront1_M",
+   "p": "Head_M",
+   "c": [
+    "hairfrontend_M"
+   ],
+   "damp": 0.1,
+   "elas": 30.0,
+   "limit": 40.0
+  },
+  {
+   "j": "hairAR1_R",
+   "p": "Head_M",
+   "c": [
+    "hairARend_R"
+   ],
+   "damp": 0.1,
+   "elas": 30.0,
+   "limit": 40.0
+  },
+  {
+   "j": "hairBR1_R",
+   "p": "hairBCR1_R",
+   "c": [
+    "hairBRend_R"
+   ],
+   "damp": 0.1,
+   "elas": 30.0,
+   "limit": 40.0
+  },
+  {
+   "j": "hairCR1_R",
+   "p": "hairBCR1_R",
+   "c": [
+    "hairCRend_R"
+   ],
+   "damp": 0.1,
+   "elas": 30.0,
+   "limit": 40.0
+  },
+  {
+   "j": "hairDR1_R",
+   "p": "Head_M",
+   "c": [
+    "hairDRend_R"
+   ],
+   "damp": 0.1,
+   "elas": 30.0,
+   "limit": 40.0
+  },
+  {
+   "j": "hairER1_R",
+   "p": "Head_M",
+   "c": [
+    "hairERend1_R",
+    "hairERend2_R"
+   ],
+   "damp": 0.1,
+   "elas": 30.0,
+   "limit": 40.0
+  },
+  {
+   "j": "hairback1_M",
+   "p": "Head_M",
+   "c": [
+    "hairbackend_M"
+   ],
+   "damp": 0.1,
+   "elas": 30.0,
+   "limit": 40.0
+  },
+  {
+   "j": "hairEL1_L",
+   "p": "Head_M",
+   "c": [
+    "hairELend1_L",
+    "hairELend2_L"
+   ],
+   "damp": 0.1,
+   "elas": 30.0,
+   "limit": 40.0
+  },
+  {
+   "j": "hairDL1_L",
+   "p": "Head_M",
+   "c": [
+    "hairDLend_L"
+   ],
+   "damp": 0.1,
+   "elas": 30.0,
+   "limit": 40.0
+  },
+  {
+   "j": "hairCL1_L",
+   "p": "hairBCL1_L",
+   "c": [
+    "hairCLend_L"
+   ],
+   "damp": 0.1,
+   "elas": 30.0,
+   "limit": 40.0
+  },
+  {
+   "j": "hairBL1_L",
+   "p": "hairBCL1_L",
+   "c": [
+    "hairBLend_L"
+   ],
+   "damp": 0.1,
+   "elas": 30.0,
+   "limit": 40.0
+  }
+ ]
+}

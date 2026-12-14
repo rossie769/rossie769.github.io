@@ -1690,7 +1690,9 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       renderer.toneMappingExposure = 1.15;
       scene = new T3.Scene();
       camera = new T3.PerspectiveCamera(38, 16 / 10, 0.01, 100);
-      DIR = new T3.Vector3(1.18, 0.74, 1.46).normalize();
+      /* front three-quarter, a little above the belt line: the car's nose
+         is +z, so this stands off its front-left corner */
+      DIR = new T3.Vector3(-0.60, 0.27, 0.75).normalize();
       camera.position.copy(DIR).multiplyScalar(2);
       /* lights carry the look until the hdri lands, then step back */
       const hemi = new T3.HemisphereLight(0xffffff, 0x4c4c55, 2.0);

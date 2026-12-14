@@ -1421,7 +1421,7 @@ img.big{height:auto;object-fit:cover}
       <p class="draft" data-i="pg.draft">この解説は下書きです。実際の工程に合わせて書き換えてください。</p>
       <ol class="flow">
       <li>
-        <div class="shot" style="background:linear-gradient(160deg,#e9e9ec,#c4c4ca)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="shot"><img src="process/paintout_01.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="txt">
         <h3><em>01</em><span data-i="w4.s1">プレート</span></h3>
         <p data-i="w4.d1">EXR連番のプレートです。壁のメニュー看板を差し替えてみることにして、消す範囲と新しく載せる範囲を決めました。</p>
@@ -1436,28 +1436,28 @@ img.big{height:auto;object-fit:cover}
         </div>
       </li>
       <li>
-        <div class="shot" style="background:linear-gradient(160deg,#cfe3ee,#5c8294)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="shot"><img src="process/paintout_03.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="txt">
         <h3><em>03</em><span data-i="w4.s3">クリーンプレート</span></h3>
         <p data-i="w4.d3">対象が写り込んでいないフレームから背景を集め、解像度を上げたクリーンプレートを用意しました。</p>
         </div>
       </li>
       <li>
-        <div class="shot" style="background:linear-gradient(160deg,#d8e2e8,#7c93a1)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="shot"><img src="process/paintout_04.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="txt">
         <h3><em>04</em><span data-i="w4.s4">投影</span></h3>
         <p data-i="w4.d4">クリーンプレートをカードに投影し、トラッキングカメラでレンダリングして動きに乗せました。ずれはコーナーピンで詰めています。</p>
         </div>
       </li>
       <li>
-        <div class="shot" style="background:linear-gradient(160deg,#cdd9e2,#6d8796)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="shot"><img src="process/paintout_05.png" alt="" loading="lazy" decoding="async"></div>
         <div class="txt">
         <h3><em>05</em><span data-i="w4.s5">マットの分割</span></h3>
         <p data-i="w4.d5">人物と手を複数のパートに分け、足すロトと引くロトを重ねました。手は動きが変わる区間を切り出して作り直しています。</p>
         </div>
       </li>
       <li>
-        <div class="shot" style="background:linear-gradient(160deg,#c6d4de,#58707f)"><span data-i="pg.shot">工程のキャプチャが入ります</span></div>
+        <div class="shot"><img src="process/paintout_06.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="txt">
         <h3><em>06</em><span data-i="w4.s6">要素の追加と仕上げ</span></h3>
         <p data-i="w4.d6">壁の要素を足したうえで、Kodak GT5274のグレインとレンズディストーションをプレートに合わせて仕上げました。</p>
@@ -1837,13 +1837,6 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     controls.minDistance = dist * 0.2;
     controls.maxDistance = dist * 4;
     controls.update();
-    console.log('[g3cam]', key, JSON.stringify({
-      DIR: DIR.toArray().map(v=>+v.toFixed(3)),
-      pos: camera.position.clone().sub(controls.target).toArray().map(v=>+v.toFixed(3)),
-      azimuthFromZ: +(Math.atan2(DIR.x, DIR.z) * 180 / Math.PI).toFixed(1),
-      elevation: +(Math.asin(DIR.y) * 180 / Math.PI).toFixed(1),
-      size: box.getSize(new T3.Vector3()).toArray().map(v=>+v.toFixed(3)),
-      dist: +dist.toFixed(3), aspect: +camera.aspect.toFixed(3)}));
   }
 
   function show(k) {

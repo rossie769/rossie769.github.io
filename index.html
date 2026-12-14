@@ -1801,6 +1801,11 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     dist = Math.max(dist, 1e-4) * (margin || 1.05);
     console.log('[g3frame]', JSON.stringify({dist:+dist.toFixed(4),
       size:box.getSize(new T3.Vector3()).toArray().map(v=>+v.toFixed(3)),
+      mid:mid.toArray().map(v=>+v.toFixed(3)),
+      DIR:DIR.toArray().map(v=>+v.toFixed(3)), dlen:+DIR.length().toFixed(4),
+      right:right.toArray().map(v=>+v.toFixed(3)),
+      vup:vup.toArray().map(v=>+v.toFixed(3)),
+      tanV:+tanV.toFixed(4), tanH:+tanH.toFixed(4),
       fov:camera.fov, aspect:+camera.aspect.toFixed(3)}));
     controls.target.copy(mid);
     camera.position.copy(mid).addScaledVector(DIR, dist);

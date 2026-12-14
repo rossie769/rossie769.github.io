@@ -1660,7 +1660,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   let T3 = null, renderer, scene, camera, controls, loader, raf = 0, live = false;
   /* opening angle per asset, in the model's own space: the car's nose is +z
      and the cart's handle is +z, so they want opposite sides */
-  const VIEW = { car: [-0.60, 0.27, 0.75], cart: [0.80, 0.47, -0.37] };
+  const VIEW = { car: [0.60, 0.27, 0.75], cart: [-0.80, 0.47, -0.37] };
   const dirFor = (k) => new T3.Vector3(...(VIEW[k] || VIEW.car)).normalize();
 
   let LINE, SOLID, MATTE, DIR;
@@ -1791,8 +1791,8 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     DIR = dirFor(key);
     const mid = box.getCenter(new T3.Vector3());
     const up = new T3.Vector3(0, 1, 0);
-    const right = new T3.Vector3().crossVectors(DIR, up).normalize();
-    const vup = new T3.Vector3().crossVectors(right, DIR).normalize();
+    const right = new T3.Vector3().crossVectors(up, DIR).normalize();
+    const vup = new T3.Vector3().crossVectors(DIR, right).normalize();
     const tanV = Math.tan(T3.MathUtils.degToRad(camera.fov) / 2);
     const tanH = tanV * camera.aspect;
     const cH = Math.hypot(DIR.x, DIR.z);     /* right is horizontal, so over a */

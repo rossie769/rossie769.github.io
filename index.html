@@ -2007,7 +2007,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   const URLS = (n) => ['models/' + n, 'models/' + n + '.txt',
                        'https://rossie769.github.io/models/' + n].map(u => u + '?v=' + MV);
   const TRIES = 3;
-  const WIRE_COL = 0x1d1d22;
+  const WIRE_COL = 0x000460;   /* Maya's object wire, sampled from her viewport */
   const WIRE_A = 1.0;
   /* a miss can come back as the host's own html page with a 200 on it */
   function usable(r) {
@@ -2496,7 +2496,10 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
 
   function paint() {
     for (const o of meshes) {
-      o.material = mode === 'wire' ? SOLID : mode === 'matte' ? MATTE : o.userData.m0;
+      /* the mesh view is her Maya viewport: the wire sits on the textured
+         model, not on flat grey, which is what makes lashes read as lashes
+         and a fringe tip read as hair rather than a grey spike */
+      o.material = mode === 'matte' ? MATTE : o.userData.m0;
     }
     for (const l of lines) l.visible = (mode === 'wire');
     stage.classList.toggle('dark', mode === 'matte');

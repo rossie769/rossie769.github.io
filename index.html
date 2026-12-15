@@ -2402,6 +2402,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   function dbg(tag, hp) {
     window.__c3 = { tag, parts: (hp || []).map(o => o.name),
       all: meshes.map(o => o.name),
+      o: { wrap, meshes, camera, controls, T3 },
       cam: camera.position.toArray().map(n => +n.toFixed(3)),
       tgt: controls.target.toArray().map(n => +n.toFixed(3)),
       d: +camera.position.distanceTo(controls.target).toFixed(3) };

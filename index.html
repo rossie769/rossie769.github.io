@@ -2123,11 +2123,6 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   }
 
   function frame(obj, margin, only) {
-    const box = new T3.Box3();
-    if (only && only.length) for (const o of only) box.expandByObject(o);
-    else box.setFromObject(obj);
-    if (box.isEmpty()) return;
-    const mid = box.getCenter(new T3.Vector3());
     const up = new T3.Vector3(0, 1, 0);
     const right = new T3.Vector3().crossVectors(up, DIR).normalize();
     const vup = new T3.Vector3().crossVectors(DIR, right).normalize();
@@ -2148,6 +2143,20 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       for (const o of only) { ms.push(o); total += o.geometry.attributes.position.count; }
     }
     const step = Math.max(1, Math.ceil(total / 30000));
+    /* centre on the parts being framed, from their own vertices — a Box3 over
+       skinned meshes comes back as the whole figure */
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (const o of ms) {
+      const pos = o.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i += step) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
+        if (v.x < lo[0]) lo[0] = v.x; if (v.x > hi[0]) hi[0] = v.x;
+        if (v.y < lo[1]) lo[1] = v.y; if (v.y > hi[1]) hi[1] = v.y;
+        if (v.z < lo[2]) lo[2] = v.z; if (v.z > hi[2]) hi[2] = v.z;
+      }
+    }
+    if (!(lo[0] <= hi[0])) return;
+    const mid = new T3.Vector3((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2);
     for (const o of ms) {
       const pos = o.geometry.attributes.position;
       for (let i = 0; i < pos.count; i += step) {

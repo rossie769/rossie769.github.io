@@ -2007,7 +2007,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   const URLS = (n) => ['models/' + n, 'models/' + n + '.txt',
                        'https://rossie769.github.io/models/' + n].map(u => u + '?v=' + MV);
   const TRIES = 3;
-  const WIRE_COL = 0x000460;   /* Maya's object wire, sampled from her viewport */
+  const WIRE_COL = 0x1d1d22;
   const WIRE_A = 1.0;
   /* a miss can come back as the host's own html page with a 200 on it */
   function usable(r) {
@@ -2452,11 +2452,42 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
           if (t > 1e-6) for (let c = 0; c < 4; c++) sw[i * 4 + c] /= t;
         }
 
+        /* the dump carries a few edges the model does not have — 62 on her
+           face, which drew as spikes through the lashes. Keep an edge only
+           if the mesh's own triangles contain it. */
+        let edges = idx;
+        if (src.geometry.index) {
+          const can = new Int32Array(pa.count);
+          for (let i = 0; i < pa.count; i++) {
+            const c = at.get(pkey(pa.getX(i), pa.getY(i), pa.getZ(i)));
+            can[i] = c === undefined ? -1 : c;
+          }
+          const ek = (a, b) => (a < b ? a * 8388608 + b : b * 8388608 + a);
+          const real = new Set();
+          const ti = src.geometry.index;
+          for (let t = 0; t + 2 < ti.count; t += 3) {
+            const a = can[ti.getX(t)], b = can[ti.getX(t + 1)], c = can[ti.getX(t + 2)];
+            if (a < 0 || b < 0 || c < 0) continue;
+            real.add(ek(a, b)); real.add(ek(b, c)); real.add(ek(c, a));
+          }
+          if (real.size) {
+            const keep = [];
+            for (let e = 0; e < ne; e++) {
+              const u = row[idx[2 * e]], v = row[idx[2 * e + 1]];
+              if (u === undefined || v === undefined || !real.has(ek(u, v))) continue;
+              keep.push(idx[2 * e], idx[2 * e + 1]);
+            }
+            const cut = ne - keep.length / 2;
+            if (cut) console.log('[c3] dropped', cut, 'stray edges on', blk.name);
+            edges = new Uint32Array(keep);
+          }
+        }
+
         const g = new T3.BufferGeometry();
         g.setAttribute('position', new T3.BufferAttribute(pos, 3));
         g.setAttribute('skinIndex', new T3.BufferAttribute(si, 4));
         g.setAttribute('skinWeight', new T3.BufferAttribute(sw, 4));
-        g.setIndex(new T3.BufferAttribute(idx, 1));
+        g.setIndex(new T3.BufferAttribute(edges, 1));
         if (wmorph) {
           g.morphAttributes.position = wmorph;
           g.morphTargetsRelative = src.geometry.morphTargetsRelative;
@@ -2496,10 +2527,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
 
   function paint() {
     for (const o of meshes) {
-      /* the mesh view is her Maya viewport: the wire sits on the textured
-         model, not on flat grey, which is what makes lashes read as lashes
-         and a fringe tip read as hair rather than a grey spike */
-      o.material = mode === 'matte' ? MATTE : o.userData.m0;
+      o.material = mode === 'wire' ? SOLID : mode === 'matte' ? MATTE : o.userData.m0;
     }
     for (const l of lines) l.visible = (mode === 'wire');
     stage.classList.toggle('dark', mode === 'matte');

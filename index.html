@@ -2008,6 +2008,9 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
                        'https://rossie769.github.io/models/' + n].map(u => u + '?v=' + MV);
   const TRIES = 3;
   const WIRE_COL = 0x1d1d22;
+  /* her hair is dense enough that opaque edges stack into a black blob at
+     full height; letting them build up instead keeps the head a head */
+  const WIRE_A = 0.55;
   /* a miss can come back as the host's own html page with a 200 on it */
   function usable(r) {
     if (!r || !r.ok) return false;
@@ -2074,7 +2077,8 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       /* double-sided: her hair and skirt are open sheets, and with back faces
          culled every edge behind them came through and the head read as a
          black cage instead of a head */
-      LINE = new T3.LineBasicMaterial({ color: WIRE_COL });
+      LINE = new T3.LineBasicMaterial({ color: WIRE_COL, transparent: true,
+        opacity: WIRE_A, depthWrite: false });
       SOLID = new T3.MeshLambertMaterial({ color: 0xdcdce0, side: T3.DoubleSide,
         polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 });
       MATTE = new T3.MeshBasicMaterial({ color: 0xffffff, side: T3.DoubleSide });
@@ -2323,7 +2327,8 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     }`;
   const WIRE_FS = `
     uniform vec3 col;
-    void main() { gl_FragColor = vec4( col, 1.0 ); }`;
+    uniform float alpha;
+    void main() { gl_FragColor = vec4( col, alpha ); }`;
 
   async function buildWire() {
     try {
@@ -2377,8 +2382,10 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
         g.setIndex(new T3.BufferAttribute(idx, 1));
 
         const mat = new T3.ShaderMaterial({
-          uniforms: { col: { value: new T3.Color(WIRE_COL) } },
-          vertexShader: WIRE_VS, fragmentShader: WIRE_FS
+          uniforms: { col: { value: new T3.Color(WIRE_COL) },
+                      alpha: { value: WIRE_A } },
+          vertexShader: WIRE_VS, fragmentShader: WIRE_FS,
+          transparent: true, depthWrite: false
         });
         mat.defines = { USE_SKINNING: '' };
 
@@ -2396,6 +2403,9 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
         lines.push(ls);
       }
       console.log('[c3] wire meshes', lines.length);
+      /* the wire is built after the model lands, so anyone who reached for
+         the mesh button in the meantime got a blank shaded figure */
+      paint();
     } catch (e) { console.error('[c3] wire', e); }
   }
 

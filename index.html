@@ -1757,6 +1757,12 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       cv.addEventListener('wheel', () => { touched = true; }, { passive: true });
       const draco = new dr.DRACOLoader();
       draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/draco/');
+      /* some sandboxes refuse to compile wasm; the js decoder is slower but
+         it is the difference between a model and an error message */
+      let wasmOk = false;
+      try { wasmOk = !!new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); }
+      catch (e) { wasmOk = false; }
+      draco.setDecoderConfig({ type: wasmOk ? 'wasm' : 'js' });
       loader = new gl.GLTFLoader();
       loader.setDRACOLoader(draco);
       resize();

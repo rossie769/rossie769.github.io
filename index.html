@@ -2084,7 +2084,11 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       });
       wrap = fit(inner);
       scene.add(wrap);
-      frame(wrap);
+      /* the bones have to be where they will be drawn before anything is
+         measured off them, which takes one render */
+      wrap.updateMatrixWorld(true);
+      renderer.render(scene, camera);
+      look('body');
       msg.hidden = true;
       wireUpMorphs();
       await Promise.all([buildSprings(), buildWire()]);

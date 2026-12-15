@@ -2010,7 +2010,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   const WIRE_COL = 0x1d1d22;
   /* her hair is dense enough that opaque edges stack into a black blob at
      full height; letting them build up instead keeps the head a head */
-  const WIRE_A = 0.55;
+  const WIRE_A = 0.72;
   /* a miss can come back as the host's own html page with a 200 on it */
   function usable(r) {
     if (!r || !r.ok) return false;
@@ -2080,7 +2080,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       LINE = new T3.LineBasicMaterial({ color: WIRE_COL, transparent: true,
         opacity: WIRE_A, depthWrite: false });
       SOLID = new T3.MeshLambertMaterial({ color: 0xdcdce0, side: T3.DoubleSide,
-        polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 });
+        polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 4 });
       MATTE = new T3.MeshBasicMaterial({ color: 0xffffff, side: T3.DoubleSide });
 
       loadEnv(rg.RGBELoader, [hemi, k1, k2], [0.5, 0.6, 0.25]);
@@ -2347,17 +2347,22 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
         const pos = new Float32Array(buf.slice(o, o + nv * 12)); o += nv * 12;
         /* the wire dump is in the authoring file's units, the glb in metres;
            read the ratio off the mesh itself rather than hard-coding it */
-        src.geometry.computeBoundingBox();
-        const bb = src.geometry.boundingBox;
-        let wlo = [Infinity, Infinity, Infinity], whi = [-Infinity, -Infinity, -Infinity];
-        for (let i = 0; i < nv; i++)
-          for (let a = 0; a < 3; a++) {
-            const v = pos[i * 3 + a];
-            if (v < wlo[a]) wlo[a] = v;
-            if (v > whi[a]) whi[a] = v;
-          }
-        const gSpan = Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z);
-        const wSpan = Math.max(whi[0] - wlo[0], whi[1] - wlo[1], whi[2] - wlo[2]);
+        const span = (get, n) => {
+          const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+          for (let i = 0; i < n; i++)
+            for (let a = 0; a < 3; a++) {
+              const v = get(i, a);
+              if (v < lo[a]) lo[a] = v;
+              if (v > hi[a]) hi[a] = v;
+            }
+          return Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
+        };
+        /* measure the base vertices, never geometry.boundingBox: on her face
+           that box is stretched by the blend shapes, and a ratio off by half
+           a percent sinks the whole wire inside her head */
+        const pa = src.geometry.attributes.position;
+        const gSpan = span((i, a) => pa.array[i * pa.itemSize + a], pa.count);
+        const wSpan = span((i, a) => pos[i * 3 + a], nv);
         if (wSpan > 1e-9 && gSpan > 1e-9) {
           const k = gSpan / wSpan;
           if (Math.abs(k - 1) > 1e-3) for (let i = 0; i < pos.length; i++) pos[i] *= k;

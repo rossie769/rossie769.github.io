@@ -1772,9 +1772,8 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   function loadEnv(RGBELoader, lights, dim) {
     let at = 0;
     const next = () => {
-      if (at >= BASES.length) return;
-      const url = BASES[at++] + 'env.hdr?v=' + MV;
-      new RGBELoader().load(url, (tex) => {
+      if (at >= TRIES) return;
+      new RGBELoader().load(URLS('env.hdr')[at++], (tex) => {
         try {
           tex.mapping = T3.EquirectangularReflectionMapping;
           const pm = new T3.PMREMGenerator(renderer);
@@ -1803,16 +1802,26 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
 
   /* relative first; the artifact preview sits on another origin, so fall
      back to the published site, which sends CORS headers */
-  const BASES = ['models/', 'https://rossie769.github.io/models/'];
+  /* the published preview cannot serve .glb or .bin, and cannot reach the
+     live site either, so the same bytes also sit there under a .txt name */
   const MV = '5';   /* bump whenever a model is re-exported, or caches keep the old one */
+  const URLS = (n) => ['models/' + n, 'models/' + n + '.txt',
+                       'https://rossie769.github.io/models/' + n].map(u => u + '?v=' + MV);
+  const TRIES = 3;
+  /* a miss can come back as the host's own html page with a 200 on it */
+  function usable(r) {
+    if (!r || !r.ok) return false;
+    const t = (r.headers.get('content-type') || '').toLowerCase();
+    return !t.startsWith('text/html');
+  }
 
   function load(k, at) {
     key = k;
     at = at || 0;
     if (cache[k]) { show(k); return; }
-    if (at >= BASES.length) { fail(); return; }
+    if (at >= TRIES) { fail(); return; }
     say('g3.load', '読み込み中…');
-    loader.load(BASES[at] + k + '.glb?v=' + MV, (res) => {
+    loader.load(URLS(k + '.glb')[at], (res) => {
       inner[k] = res.scene;
       const wrap = fit(res.scene);
       wrap.traverse(o => { if (o.isMesh) o.userData.m0 = o.material; });
@@ -1902,10 +1911,10 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       return;
     }
     wires[k] = null;
-    for (const b of BASES) {
+    for (const u of URLS(k + '_wire.bin')) {
       try {
-        const r = await fetch(b + k + '_wire.bin?v=' + MV);
-        if (!r.ok) continue;
+        const r = await fetch(u);
+        if (!usable(r)) continue;
         const buf = await r.arrayBuffer();
         const head = new Uint32Array(buf, 0, 2);
         const nv = head[0], ne = head[1];
@@ -1981,14 +1990,23 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   const T = (k, f) => { try { return (window.__i18n && window.__i18n.t(k)) || f; } catch (e) { return f; } };
   const say = (k, f) => { msg.dataset.i = k; msg.textContent = T(k, f); msg.hidden = false; };
 
-  const BASES = ['models/', 'https://rossie769.github.io/models/'];
   const MV = '5';
+  const URLS = (n) => ['models/' + n, 'models/' + n + '.txt',
+                       'https://rossie769.github.io/models/' + n].map(u => u + '?v=' + MV);
+  const TRIES = 3;
+  /* a miss can come back as the host's own html page with a 200 on it */
+  function usable(r) {
+    if (!r || !r.ok) return false;
+    const t = (r.headers.get('content-type') || '').toLowerCase();
+    return !t.startsWith('text/html');
+  }
   const AIM = [0.45, 0.12, 0.88];        /* front three-quarter, near eye level */
 
   let T3, renderer, scene, camera, controls, DIR;
   let raf = 0, live = false, booted = false, dead = false, touched = false;
   let wrap = null, inner = null, skel = null, meshes = [], morphMesh = null;
   let camWhich = 'body';
+  let settle = 0;
   let LINE, SOLID, MATTE;
   let springs = [], lines = [], mode = 'tex', lastAz = null;
 
@@ -2000,11 +2018,11 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   }
 
   async function grab(name) {
-    for (const b of BASES) {
+    for (const u of URLS(name)) {
       try {
-        const r = await fetch(b + name + '?v=' + MV);
-        if (r.ok) return r;
-      } catch (e) { /* next base */ }
+        const r = await fetch(u);
+        if (usable(r)) return r;
+      } catch (e) { /* next */ }
     }
     return null;
   }
@@ -2050,8 +2068,8 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       const res = await new Promise((ok, no) => {
         let at = 0;
         const go = () => {
-          if (at >= BASES.length) return no(new Error('glb not found'));
-          new gl.GLTFLoader().load(BASES[at++] + 'char.glb?v=' + MV, ok, undefined, go);
+          if (at >= TRIES) return no(new Error('glb not found'));
+          new gl.GLTFLoader().load(URLS('char.glb')[at++], ok, undefined, go);
         };
         go();
       });
@@ -2099,8 +2117,8 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   function loadEnv(RGBELoader, lights, dim) {
     let at = 0;
     const next = () => {
-      if (at >= BASES.length) return;
-      new RGBELoader().load(BASES[at++] + 'env.hdr?v=' + MV, (tex) => {
+      if (at >= TRIES) return;
+      new RGBELoader().load(URLS('env.hdr')[at++], (tex) => {
         try {
           tex.mapping = T3.EquirectangularReflectionMapping;
           const pm = new T3.PMREMGenerator(renderer);
@@ -2384,6 +2402,9 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
 
   function tick() {
     raf = requestAnimationFrame(tick);
+    /* the skeleton settles over the first frames; keep re-fitting until it
+       has, or the viewer opens on her shoes */
+    if (wrap && !touched && settle < 4) { settle++; look(camWhich); }
     controls.update();
     const az = controls.getAzimuthalAngle ? controls.getAzimuthalAngle() : 0;
     let d = 0;

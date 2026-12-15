@@ -2386,9 +2386,16 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     if (!wrap) return;
     if (which === 'face') {
       const hp = headParts();
-      if (hp.length) { frame(wrap, 1.16, hp); return; }
+      if (hp.length) { frame(wrap, 1.16, hp); dbg('face', hp); return; }
     }
-    frame(wrap, 1.03);
+    frame(wrap, 1.03); dbg('body', null);
+  }
+  function dbg(tag, hp) {
+    window.__c3 = { tag, parts: (hp || []).map(o => o.name),
+      all: meshes.map(o => o.name),
+      cam: camera.position.toArray().map(n => +n.toFixed(3)),
+      tgt: controls.target.toArray().map(n => +n.toFixed(3)),
+      d: +camera.position.distanceTo(controls.target).toFixed(3) };
   }
 
   root.addEventListener('click', (e) => {

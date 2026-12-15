@@ -2224,10 +2224,13 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     dist = Math.max(dist, 1e-4) * (margin || 1.03);
     controls.target.copy(mid);
     camera.position.copy(mid).addScaledVector(DIR, dist);
-    camera.near = dist / 200; camera.far = dist * 20;
+    /* she is layered sheets — sleeve over arm, hair over scalp — and a
+       4000:1 near/far left so little depth precision between them that the
+       edges on the far side passed the test and the sleeve read as a net */
+    camera.near = dist / 25; camera.far = dist * 5;
     camera.updateProjectionMatrix();
-    controls.minDistance = dist * 0.15;
-    controls.maxDistance = dist * 4;
+    controls.minDistance = dist * 0.18;
+    controls.maxDistance = dist * 3;
     controls.update();
   }
 
@@ -2407,7 +2410,6 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
         lines.push(ls);
       }
       console.log('[c3] wire meshes', lines.length);
-      window.__c3o = { meshes, lines, SOLID, MATTE, scene, camera, renderer, T3 };
       /* the wire is built after the model lands, so anyone who reached for
          the mesh button in the meantime got a blank shaded figure */
       paint();

@@ -2240,19 +2240,42 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   }
 
   /* ---- expressions ---- */
+  function setMorph(k, v) {
+    for (const o of meshes) {
+      if (o.morphTargetDictionary && o.morphTargetDictionary[k] !== undefined) {
+        o.morphTargetInfluences[o.morphTargetDictionary[k]] = v;
+      }
+    }
+  }
+
+  /* the shapes that can be held together: both-eye blink and both-side smile
+     each stand alone, while the single-side pair of either may be mixed with
+     its own opposite side and nothing else */
+  function morphGroup(k) {
+    if (/BLINK_L_N_R/.test(k)) return 'blink';
+    if (/smile_L_N_R/.test(k)) return 'smile';
+    if (/BLINK_/.test(k)) return 'eye';
+    return 'lip';
+  }
+
   function wireUpMorphs() {
     if (!panel) return;
-    for (const inp of panel.querySelectorAll('input[type=range]')) {
+    const inputs = [...panel.querySelectorAll('input[type=range]')];
+    for (const inp of inputs) {
       const key = inp.dataset.k;
       const i = morphMesh && morphMesh.morphTargetDictionary
         ? morphMesh.morphTargetDictionary[key] : undefined;
       if (i === undefined) { inp.closest('.c3row').hidden = true; continue; }
       inp.addEventListener('input', () => {
         const v = inp.value / 100;
-        for (const o of meshes) {
-          if (o.morphTargetDictionary && o.morphTargetDictionary[key] !== undefined) {
-            o.morphTargetInfluences[o.morphTargetDictionary[key]] = v;
-          }
+        setMorph(key, v);
+        if (v <= 0) return;
+        const mine = morphGroup(key);
+        for (const other of inputs) {
+          if (other === inp || morphGroup(other.dataset.k) === mine) continue;
+          if (+other.value === 0) continue;
+          other.value = 0;
+          setMorph(other.dataset.k, 0);
         }
       });
     }

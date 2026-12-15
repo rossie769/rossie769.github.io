@@ -2008,9 +2008,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
                        'https://rossie769.github.io/models/' + n].map(u => u + '?v=' + MV);
   const TRIES = 3;
   const WIRE_COL = 0x1d1d22;
-  /* her hair is dense enough that opaque edges stack into a black blob at
-     full height; letting them build up instead keeps the head a head */
-  const WIRE_A = 0.72;
+  const WIRE_A = 1.0;
   /* a miss can come back as the host's own html page with a 200 on it */
   function usable(r) {
     if (!r || !r.ok) return false;
@@ -2077,10 +2075,12 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       /* double-sided: her hair and skirt are open sheets, and with back faces
          culled every edge behind them came through and the head read as a
          black cage instead of a head */
-      LINE = new T3.LineBasicMaterial({ color: WIRE_COL, transparent: true,
-        opacity: WIRE_A, depthWrite: false });
+      LINE = new T3.LineBasicMaterial({ color: WIRE_COL });
+      /* the bias has to be nearly all constant: the slope term explodes on a
+         silhouette, which shoved the front of an arm behind the edges on its
+         far side and left the sleeve looking like a net */
       SOLID = new T3.MeshLambertMaterial({ color: 0xdcdce0, side: T3.DoubleSide,
-        polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 4 });
+        polygonOffset: true, polygonOffsetFactor: 0.6, polygonOffsetUnits: 8 });
       MATTE = new T3.MeshBasicMaterial({ color: 0xffffff, side: T3.DoubleSide });
 
       loadEnv(rg.RGBELoader, [hemi, k1, k2], [0.5, 0.6, 0.25]);
@@ -2389,8 +2389,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
         const mat = new T3.ShaderMaterial({
           uniforms: { col: { value: new T3.Color(WIRE_COL) },
                       alpha: { value: WIRE_A } },
-          vertexShader: WIRE_VS, fragmentShader: WIRE_FS,
-          transparent: true, depthWrite: false
+          vertexShader: WIRE_VS, fragmentShader: WIRE_FS
         });
         mat.defines = { USE_SKINNING: '' };
 
@@ -2408,6 +2407,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
         lines.push(ls);
       }
       console.log('[c3] wire meshes', lines.length);
+      window.__c3o = { meshes, lines, SOLID, MATTE, scene, camera, renderer, T3 };
       /* the wire is built after the model lands, so anyone who reached for
          the mesh button in the meantime got a blank shaded figure */
       paint();

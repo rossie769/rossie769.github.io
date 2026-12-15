@@ -2007,6 +2007,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   const URLS = (n) => ['models/' + n, 'models/' + n + '.txt',
                        'https://rossie769.github.io/models/' + n].map(u => u + '?v=' + MV);
   const TRIES = 3;
+  const WIRE_COL = 0x1d1d22;
   /* a miss can come back as the host's own html page with a 200 on it */
   function usable(r) {
     if (!r || !r.ok) return false;
@@ -2070,11 +2071,11 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       controls.enablePan = false;
       cv.addEventListener('pointerdown', () => { touched = true; }, { once: true });
 
-      LINE = new T3.LineBasicMaterial({ color: 0x24242a });
-      /* double-sided like Maya's viewport: her hair and skirt are open
-         sheets, and with back faces culled every edge behind them showed
-         through and the head turned into a black cage */
-      SOLID = new T3.MeshLambertMaterial({ color: 0xd8d8dd, side: T3.DoubleSide,
+      /* double-sided: her hair and skirt are open sheets, and with back faces
+         culled every edge behind them came through and the head read as a
+         black cage instead of a head */
+      LINE = new T3.LineBasicMaterial({ color: WIRE_COL });
+      SOLID = new T3.MeshLambertMaterial({ color: 0xdcdce0, side: T3.DoubleSide,
         polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 });
       MATTE = new T3.MeshBasicMaterial({ color: 0xffffff, side: T3.DoubleSide });
 
@@ -2376,7 +2377,7 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
         g.setIndex(new T3.BufferAttribute(idx, 1));
 
         const mat = new T3.ShaderMaterial({
-          uniforms: { col: { value: new T3.Color(0x24242a) } },
+          uniforms: { col: { value: new T3.Color(WIRE_COL) } },
           vertexShader: WIRE_VS, fragmentShader: WIRE_FS
         });
         mat.defines = { USE_SKINNING: '' };

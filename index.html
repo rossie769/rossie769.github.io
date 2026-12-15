@@ -1708,10 +1708,11 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   const wires = Object.create(null);
   let cur = null, key = 'car', mode = 'tex', booted = false, dead = false;
 
-  function fail() {
+  function fail(e) {
     dead = true;
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     say('g3.err', '3Dビューアを読み込めませんでした');
+    if (e) console.error('[g3]', e);
   }
 
   async function boot() {
@@ -1814,6 +1815,11 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   const URLS = (n) => ['models/' + n, 'models/' + n + '.txt',
                        'https://rossie769.github.io/models/' + n].map(u => u + '?v=' + MV);
   const TRIES = 3;
+  /* the preview's sandbox will not run Draco, so an uncompressed twin of each
+     model sits beside it there; the live site keeps the small one */
+  const GLB = (k) => ['models/' + k + '.glb', 'models/' + k + '_nd.glb.txt',
+                      'https://rossie769.github.io/models/' + k + '.glb'
+                     ].map(u => u + '?v=' + MV);
   /* a miss can come back as the host's own html page with a 200 on it */
   function usable(r) {
     if (!r || !r.ok) return false;
@@ -1821,19 +1827,20 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
     return !t.startsWith('text/html');
   }
 
+  let lastErr = null;
   function load(k, at) {
     key = k;
     at = at || 0;
     if (cache[k]) { show(k); return; }
-    if (at >= TRIES) { fail(); return; }
+    if (at >= TRIES) { fail(lastErr); return; }
     say('g3.load', '読み込み中…');
-    loader.load(URLS(k + '.glb')[at], (res) => {
+    loader.load(GLB(k)[at], (res) => {
       inner[k] = res.scene;
       const wrap = fit(res.scene);
       wrap.traverse(o => { if (o.isMesh) o.userData.m0 = o.material; });
       cache[k] = wrap;
       if (key === k) show(k);
-    }, undefined, () => { if (key === k) load(k, at + 1); });
+    }, undefined, (err) => { lastErr = err; if (key === k) load(k, at + 1); });
   }
 
   /* Maya's F: fit the projected bounding box at the default angle rather
@@ -2064,9 +2071,12 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
       cv.addEventListener('pointerdown', () => { touched = true; }, { once: true });
 
       LINE = new T3.LineBasicMaterial({ color: 0x24242a });
-      SOLID = new T3.MeshLambertMaterial({ color: 0xe2e2e6, polygonOffset: true,
-        polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-      MATTE = new T3.MeshBasicMaterial({ color: 0xffffff });
+      /* double-sided like Maya's viewport: her hair and skirt are open
+         sheets, and with back faces culled every edge behind them showed
+         through and the head turned into a black cage */
+      SOLID = new T3.MeshLambertMaterial({ color: 0xd8d8dd, side: T3.DoubleSide,
+        polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 });
+      MATTE = new T3.MeshBasicMaterial({ color: 0xffffff, side: T3.DoubleSide });
 
       loadEnv(rg.RGBELoader, [hemi, k1, k2], [0.5, 0.6, 0.25]);
       resize();

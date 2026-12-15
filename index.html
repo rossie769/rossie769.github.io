@@ -2257,6 +2257,23 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
         const nv = blk.nv, ne = blk.ne;
         let o = blk.off;
         const pos = new Float32Array(buf.slice(o, o + nv * 12)); o += nv * 12;
+        /* the wire dump is in the authoring file's units, the glb in metres;
+           read the ratio off the mesh itself rather than hard-coding it */
+        src.geometry.computeBoundingBox();
+        const bb = src.geometry.boundingBox;
+        let wlo = [Infinity, Infinity, Infinity], whi = [-Infinity, -Infinity, -Infinity];
+        for (let i = 0; i < nv; i++)
+          for (let a = 0; a < 3; a++) {
+            const v = pos[i * 3 + a];
+            if (v < wlo[a]) wlo[a] = v;
+            if (v > whi[a]) whi[a] = v;
+          }
+        const gSpan = Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z);
+        const wSpan = Math.max(whi[0] - wlo[0], whi[1] - wlo[1], whi[2] - wlo[2]);
+        if (wSpan > 1e-9 && gSpan > 1e-9) {
+          const k = gSpan / wSpan;
+          if (Math.abs(k - 1) > 1e-3) for (let i = 0; i < pos.length; i++) pos[i] *= k;
+        }
         const bi = wide ? new Uint16Array(buf.slice(o, o + nv * 8)) : new Uint8Array(buf.slice(o, o + nv * 4));
         o += wide ? nv * 8 : nv * 4;
         const bw = new Uint8Array(buf.slice(o, o + nv * 4)); o += nv * 4;

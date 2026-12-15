@@ -2076,11 +2076,16 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
          culled every edge behind them came through and the head read as a
          black cage instead of a head */
       LINE = new T3.LineBasicMaterial({ color: WIRE_COL });
-      /* the bias has to be nearly all constant: the slope term explodes on a
-         silhouette, which shoved the front of an arm behind the edges on its
-         far side and left the sleeve looking like a net */
-      SOLID = new T3.MeshLambertMaterial({ color: 0xdcdce0, side: T3.DoubleSide,
-        polygonOffset: true, polygonOffsetFactor: 0.6, polygonOffsetUnits: 8 });
+      LINE.onBeforeCompile = (sh) => {
+        sh.vertexShader = sh.vertexShader.replace(
+          '#include <project_vertex>',
+          'vec4 mvPosition = vec4( transformed, 1.0 );\n' +
+          '#ifdef USE_INSTANCING\n  mvPosition = instanceMatrix * mvPosition;\n#endif\n' +
+          'mvPosition = modelViewMatrix * mvPosition;\n' +
+          'mvPosition.xyz *= 1.0 - ' + LIFT.toFixed(5) + ';\n' +
+          'gl_Position = projectionMatrix * mvPosition;');
+      };
+      SOLID = new T3.MeshLambertMaterial({ color: 0xdcdce0, side: T3.DoubleSide });
       MATTE = new T3.MeshBasicMaterial({ color: 0xffffff, side: T3.DoubleSide });
 
       loadEnv(rg.RGBELoader, [hemi, k1, k2], [0.5, 0.6, 0.25]);
@@ -2319,14 +2324,23 @@ if(document.readyState!=='loading'){try{window.__i18n.set(window.__i18n.lang)}ca
   }
 
   /* ---- quad wireframe that follows the skin ---- */
+  const LIFT = 0.0012;   /* fraction of view distance */
   const WIRE_VS = `
     #include <common>
+    #define LIFT 0.0012
+
     #include <skinning_pars_vertex>
     void main() {
       #include <skinbase_vertex>
       vec3 transformed = vec3( position );
       #include <skinning_vertex>
-      gl_Position = projectionMatrix * modelViewMatrix * vec4( transformed, 1.0 );
+      vec4 mv = modelViewMatrix * vec4( transformed, 1.0 );
+      /* the wire shares its vertices with the surface exactly, so the two are
+         coplanar and the depth test decides edge by edge which one wins.
+         Pulling the line a hair along the view ray settles it everywhere:
+         scaling all three keeps the screen position identical. */
+      mv.xyz *= 1.0 - LIFT;
+      gl_Position = projectionMatrix * mv;
     }`;
   const WIRE_FS = `
     uniform vec3 col;

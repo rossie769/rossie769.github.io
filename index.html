@@ -154,6 +154,14 @@ nav.topnav a.lk:hover{color:var(--ink)}
       <span class="veil"></span>
       <figcaption><b data-i="w2.t">ロト</b><span data-i="w2.r">人物の切り抜き・3D合成</span></figcaption>
     </a>
+    <button class="step prev" type="button" id="prev" data-i-aria="aria.pw" aria-label="前の作品"><svg aria-hidden="true"><use href="#arw"/></svg></button>
+    <button class="step next" type="button" id="next" data-i-aria="aria.nw" aria-label="次の作品"><svg aria-hidden="true"><use href="#arw"/></svg></button>
+    <div class="bars" id="bars">
+      <button class="bar" type="button" data-i-aria="w1.t" aria-label="踊らせてみた"><i><b></b></i></button>
+      <button class="bar" type="button" data-i-aria="w4.t" aria-label="消し込み"><i><b></b></i></button>
+      <button class="bar" type="button" data-i-aria="w3.t" aria-label="3Dマットペイント"><i><b></b></i></button>
+      <button class="bar" type="button" data-i-aria="w2.t" aria-label="ロト"><i><b></b></i></button>
+    </div>
   </div>
   </div>
 
@@ -341,16 +349,16 @@ footer .wrap{max-width:none}
   const vid=(i)=>slides[i].querySelector('video');
   const span=(i)=>{const v=vid(i);return v&&isFinite(v.duration)&&v.duration>0?v.duration:FALLBACK};
   const fillTo=(i,sec)=>{
-    const f=fills[i];
+    const f=fills[i]; if(!f)return;
     f.style.transition='none';f.style.width='0';
     void f.offsetWidth;
     if(still.matches)return;
     f.style.transition='width '+sec.toFixed(2)+'s linear';
     f.style.width='100%';
   };
-  const freeze=(i)=>{const f=fills[i];const w=f.getBoundingClientRect().width;f.style.transition='none';f.style.width=w+'px'};
-  const thaw=(i,sec)=>{const f=fills[i];void f.offsetWidth;f.style.transition='width '+sec.toFixed(2)+'s linear';f.style.width='100%'};
-  const clear=(i)=>{const f=fills[i];f.style.transition='none';f.style.width='0'};
+  const freeze=(i)=>{const f=fills[i]; if(!f)return;const w=f.getBoundingClientRect().width;f.style.transition='none';f.style.width=w+'px'};
+  const thaw=(i,sec)=>{const f=fills[i]; if(!f)return;void f.offsetWidth;f.style.transition='width '+sec.toFixed(2)+'s linear';f.style.width='100%'};
+  const clear=(i)=>{const f=fills[i]; if(!f)return;f.style.transition='none';f.style.width='0'};
   const arm=(sec)=>{clearTimeout(timer);if(still.matches||held)return;timer=setTimeout(()=>go(at+1),sec*1000+250)};
   const go=(n)=>{
     at=(n+slides.length)%slides.length;
@@ -368,8 +376,9 @@ footer .wrap{max-width:none}
   };
   for(const b of bars)b.addEventListener('click',()=>go(bars.indexOf(b)));
   const step=(d)=>go(at+d);
-  document.getElementById('prev').addEventListener('click',()=>step(-1));
-  document.getElementById('next').addEventListener('click',()=>step(1));
+  /* the arrows are optional: a missing one must never stop the carousel */
+  const arrow=(id,d)=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>step(d))};
+  arrow('prev',-1); arrow('next',1);
   document.addEventListener('keydown',(e)=>{
     if(e.key==='ArrowLeft')step(-1);
     if(e.key==='ArrowRight')step(1);

@@ -122,15 +122,14 @@ nav.topnav a.lk:hover{color:var(--ink)}
 .step.prev{left:max(2vw,10px)}
 .step.next{right:max(2vw,10px)}
 .step:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.tag{max-width:none;margin:0 auto;padding:clamp(44px,5.6vw,78px) max(5vw,18px) 0;font-family:var(--pix);-webkit-font-smoothing:none;letter-spacing:0;font-size:15px;color:var(--mut);text-align:center;line-height:1.8}
-.tag b{color:var(--ink);font-weight:400}
-.reel{max-width:1080px;margin:0 auto;padding:clamp(34px,4.4vw,62px) max(5vw,18px) 0}
+.reel{max-width:1080px;margin:0 auto;padding:clamp(40px,5.2vw,74px) max(5vw,18px) 0}
 .reeld{border:1px solid var(--ink);background:var(--bg);box-shadow:4px 4px 0 var(--ink)}
-.reelbar{display:flex;align-items:center;justify-content:center;padding:12px 18px;
+.reelbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 18px;
  border-bottom:1px solid var(--ink);font-family:var(--pix);-webkit-font-smoothing:none;
  font-size:14px;letter-spacing:.04em;color:var(--ink)}
 .reeld .ytwrap{border:0}
-.tag>*{display:inline-block}
+.pxar{width:6px;height:11px;flex:none;fill:currentColor;shape-rendering:crispEdges}
+.pxar.flip{transform:scaleX(-1)}
 @media(min-width:1180px){.tag{white-space:nowrap;font-size:16px}html[lang=en] .tag{white-space:normal}}
 @media(min-width:1500px){.tag{font-size:18px}html[lang=en] .tag{white-space:nowrap;font-size:16px}}
 </style>
@@ -165,11 +164,10 @@ nav.topnav a.lk:hover{color:var(--ink)}
       <button class="bar" type="button" data-i-aria="w4.t" aria-label="消し込み"><i><b></b></i></button>
     </div>
   </div>
-  <p class="tag"><b data-i="tag.a">モデリングからリギング、モーションのリターゲットまで。</b> <span data-i="tag.b">マットペイント、ロト、消し込みで仕上げます。</span></p>
 
   <section class="reel">
     <div class="reeld">
-      <div class="reelbar"><span data-i="reel.h">ショーリールを見る</span></div>
+      <div class="reelbar"><svg class="pxar" viewBox="0 0 5 9" aria-hidden="true"><rect x="0" y="0" width="1" height="9"/><rect x="1" y="1" width="1" height="7"/><rect x="2" y="2" width="1" height="5"/><rect x="3" y="3" width="1" height="3"/><rect x="4" y="4" width="1" height="1"/></svg><span data-i="reel.h">ショーリールを見る</span><svg class="pxar flip" viewBox="0 0 5 9" aria-hidden="true"><rect x="0" y="0" width="1" height="9"/><rect x="1" y="1" width="1" height="7"/><rect x="2" y="2" width="1" height="5"/><rect x="3" y="3" width="1" height="3"/><rect x="4" y="4" width="1" height="1"/></svg></div>
       <div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/ltLU6bKhvV0" title="Showreel" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     </div>
   </section>

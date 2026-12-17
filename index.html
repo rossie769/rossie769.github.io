@@ -819,6 +819,20 @@ img.big{height:auto;object-fit:cover}
     (function f(){ drawWire(); if(performance.now()-t0<420) requestAnimationFrame(f); })();
   }
   function sel(){ return nodes.filter(function(n){return n.classList.contains('sel')}); }
+  /* a column where the picked nodes already are: their own mean x, and their
+     own top-to-bottom order and span, so nothing else on the graph moves */
+  function stack(s){
+    var gx=function(n){ return parseFloat(n.style.getPropertyValue('--x'))||0; };
+    var gy=function(n){ return parseFloat(n.style.getPropertyValue('--y'))||0; };
+    var mx=(s.reduce(function(a,n){return a+gx(n)},0)/s.length).toFixed(1);
+    var ord=s.slice().sort(function(a,b){ return gy(a)-gy(b); });
+    var y0=gy(ord[0]), y1=gy(ord[ord.length-1]);
+    if(y1-y0<14) y1=y0+14*(ord.length-1);
+    var step=(y1-y0)/Math.max(1,ord.length-1);
+    ord.forEach(function(n,i){
+      n.style.setProperty('--x',mx);
+      n.style.setProperty('--y',(y0+i*step).toFixed(1)); });
+  }
 
   var A={
     r:function(){
@@ -845,14 +859,17 @@ img.big{height:auto;object-fit:cover}
       msg('Viewer A/B Compare — '+(on?'wipe on — drag the centre, the arc square sets B opacity':'off'));
     },
     l:function(){
-      vert=!vert;
-      if(vert) home=nodes.map(function(n){return [n.style.getPropertyValue('--x'),n.style.getPropertyValue('--y')]});
-      nodes.forEach(function(n,i){
-        if(vert){ n.style.setProperty('--x',46); n.style.setProperty('--y',(10+i*(80/Math.max(1,nodes.length-1))).toFixed(1)); }
-        else { n.style.setProperty('--x',home[i][0]); n.style.setProperty('--y',home[i][1]); }
-      });
-      animWire();
-      msg('Vertical Layout — '+(vert?'aligned':'reset'));
+      if(vert){
+        nodes.forEach(function(n,i){ if(home[i]){
+          n.style.setProperty('--x',home[i][0]); n.style.setProperty('--y',home[i][1]); } });
+        vert=false; animWire(); msg('Vertical Layout — reset'); return;
+      }
+      var s=sel();
+      if(s.length<2){ msg('Vertical Layout — '+(s.length===1
+        ?(T('nk.sel1')||'select one more node'):(T('nk.sel2')||'select two nodes'))); return; }
+      home=nodes.map(function(n){return [n.style.getPropertyValue('--x'),n.style.getPropertyValue('--y')]});
+      stack(s);
+      vert=true; animWire(); msg('Vertical Layout — '+s.length+' nodes aligned');
     },
     s:function(){
       if(rndr && mode==='s' && !document.getElementById('nkProp').hidden){
@@ -1103,11 +1120,25 @@ img.big{height:auto;object-fit:cover}
       pos.forEach(function(p,i){ h+=chip(p[0],p[1],nm[i],ks[i]); }); st.innerHTML=h;
       var ns=[].slice.call(st.querySelectorAll('.nk-node')), v=false;
       if(window.__nkDrag) ns.forEach(function(n){ window.__nkDrag(n, ns, st, null); });
-      btn.onclick=function(){ v=!v; ns.forEach(function(n,i){
-          n.style.setProperty('--x', v?50:pos[i][0]); n.style.setProperty('--y', v?10+i*20:pos[i][1]); });
-        out.textContent='vertical layout '+(v?'on':'off'); };
+      var gx=function(n){ return parseFloat(n.style.getPropertyValue('--x'))||0; };
+      var gy=function(n){ return parseFloat(n.style.getPropertyValue('--y'))||0; };
+      btn.onclick=function(){
+        if(v){ ns.forEach(function(n,i){
+            n.style.setProperty('--x',pos[i][0]); n.style.setProperty('--y',pos[i][1]); });
+          v=false; out.textContent=MSG(2); return; }
+        var s=ns.filter(function(n){ return n.classList.contains('sel'); });
+        if(s.length<2){ out.textContent=s.length===1?MSG(1):MSG(2); return; }
+        var mx=(s.reduce(function(a,n){return a+gx(n)},0)/s.length).toFixed(1);
+        var ord=s.slice().sort(function(a,b){ return gy(a)-gy(b); });
+        var y0=gy(ord[0]), y1=gy(ord[ord.length-1]);
+        if(y1-y0<14) y1=y0+14*(ord.length-1);
+        var step=(y1-y0)/Math.max(1,ord.length-1);
+        ord.forEach(function(n,i){ n.style.setProperty('--x',mx);
+          n.style.setProperty('--y',(y0+i*step).toFixed(1)); });
+        v=true; out.textContent=s.length+' nodes aligned'; };
       reset=function(){ v=false; ns.forEach(function(n,i){ n.classList.remove('sel');
-        n.style.setProperty('--x',pos[i][0]); n.style.setProperty('--y',pos[i][1]); }); out.textContent=''; };
+        n.style.setProperty('--x',pos[i][0]); n.style.setProperty('--y',pos[i][1]); }); out.textContent=MSG(2); };
+      out.textContent=MSG(2);
     } else if(kind==='s'){
       st.innerHTML=SPL;
       var sv=st.querySelector('.nk-spl'), on=false;

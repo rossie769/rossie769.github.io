@@ -1,0 +1,210 @@
+{
+ "bones": [
+  "DeformationSystem",
+  "Root_M",
+  "RootPart1_M",
+  "Spine1_M",
+  "Spine1Part1_M",
+  "Chest_M",
+  "Neck_M",
+  "NeckPart1_M",
+  "NeckPart2_M",
+  "Head_M",
+  "HeadEnd_M",
+  "Eye_R",
+  "EyeEnd_R",
+  "Jaw_M",
+  "JawEnd_M",
+  "Eye_L",
+  "EyeEnd_L",
+  "Scapula_R",
+  "Shoulder_R",
+  "Elbow_R",
+  "Wrist_R",
+  "MiddleFinger1_R",
+  "MiddleFinger2_R",
+  "MiddleFinger3_R",
+  "MiddleFinger4_R",
+  "ThumbFinger1_R",
+  "ThumbFinger2_R",
+  "ThumbFinger3_R",
+  "ThumbFinger4_R",
+  "IndexFinger1_R",
+  "IndexFinger2_R",
+  "IndexFinger3_R",
+  "IndexFinger4_R",
+  "Cup_R",
+  "PinkyFinger1_R",
+  "PinkyFinger2_R",
+  "PinkyFinger3_R",
+  "PinkyFinger4_R",
+  "RingFinger1_R",
+  "RingFinger2_R",
+  "RingFinger3_R",
+  "RingFinger4_R",
+  "Scapula_L",
+  "Hip_R",
+  "Knee_R",
+  "Ankle_R",
+  "Toes_R",
+  "ToesEnd_R",
+  "Hip_L",
+  "Knee_L",
+  "Ankle_L",
+  "Toes_L",
+  "ToesEnd_L",
+  "Shoulder_L",
+  "Elbow_L",
+  "Wrist_L",
+  "MiddleFinger1_L",
+  "MiddleFinger2_L",
+  "MiddleFinger3_L",
+  "MiddleFinger4_L",
+  "ThumbFinger1_L",
+  "ThumbFinger2_L",
+  "ThumbFinger3_L",
+  "ThumbFinger4_L",
+  "IndexFinger1_L",
+  "IndexFinger2_L",
+  "IndexFinger3_L",
+  "IndexFinger4_L",
+  "Cup_L",
+  "PinkyFinger1_L",
+  "PinkyFinger2_L",
+  "PinkyFinger3_L",
+  "PinkyFinger4_L",
+  "RingFinger1_L",
+  "RingFinger2_L",
+  "RingFinger3_L",
+  "RingFinger4_L"
+ ],
+ "bidx": 8,
+ "meshes": [
+  {
+   "name": "bangle",
+   "nv": 320,
+   "ne": 640,
+   "off": 0,
+   "parent": "Group"
+  },
+  {
+   "name": "upper",
+   "nv": 1210,
+   "ne": 2352,
+   "off": 11520,
+   "parent": "Group"
+  },
+  {
+   "name": "ribbon02",
+   "nv": 266,
+   "ne": 530,
+   "off": 54536,
+   "parent": "Group"
+  },
+  {
+   "name": "bandaid",
+   "nv": 360,
+   "ne": 668,
+   "off": 64096,
+   "parent": "Group"
+  },
+  {
+   "name": "others02",
+   "nv": 598,
+   "ne": 1172,
+   "off": 76640,
+   "parent": "Group"
+  },
+  {
+   "name": "underwear0",
+   "nv": 223,
+   "ne": 420,
+   "off": 97976,
+   "parent": "Group"
+  },
+  {
+   "name": "others01",
+   "nv": 1440,
+   "ne": 2784,
+   "off": 105796,
+   "parent": "Group"
+  },
+  {
+   "name": "goggle_glass",
+   "nv": 138,
+   "ne": 256,
+   "off": 156868,
+   "parent": "Group"
+  },
+  {
+   "name": "skirt0",
+   "nv": 1112,
+   "ne": 2150,
+   "off": 161676,
+   "parent": "Group"
+  },
+  {
+   "name": "hair_g",
+   "nv": 1218,
+   "ne": 2506,
+   "off": 201116,
+   "parent": "Group"
+  },
+  {
+   "name": "helmet",
+   "nv": 433,
+   "ne": 848,
+   "off": 245524,
+   "parent": "Group"
+  },
+  {
+   "name": "strap0",
+   "nv": 728,
+   "ne": 1456,
+   "off": 260968,
+   "parent": "Group"
+  },
+  {
+   "name": "ribbon01",
+   "nv": 282,
+   "ne": 560,
+   "off": 287176,
+   "parent": "Group"
+  },
+  {
+   "name": "body_g",
+   "nv": 4165,
+   "ne": 8305,
+   "off": 297296,
+   "parent": "Group"
+  },
+  {
+   "name": "face_g",
+   "nv": 1719,
+   "ne": 3274,
+   "off": 447036,
+   "parent": "Group"
+  },
+  {
+   "name": "metal",
+   "nv": 9196,
+   "ne": 18262,
+   "off": 507608,
+   "parent": "Group"
+  },
+  {
+   "name": "sandals",
+   "nv": 2664,
+   "ne": 5164,
+   "off": 837624,
+   "parent": "Group"
+  },
+  {
+   "name": "goggle_body",
+   "nv": 326,
+   "ne": 656,
+   "off": 932216,
+   "parent": "Group"
+  }
+ ]
+}

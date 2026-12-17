@@ -1,0 +1,77 @@
+{
+ "spring": [],
+ "tex": {
+  "bandaid": [
+   "C:/new123//sourceimages/costumeUV.psd"
+  ],
+  "bangle": [
+   "C:/new123//sourceimages/costumeUV.psd"
+  ],
+  "body_g": [
+   "C:/new123//sourceimages/bodyUV.psd"
+  ],
+  "face_g": [
+   "C:/new123//sourceimages/faceUV.psd"
+  ],
+  "goggle_body": [
+   "C:/new123//sourceimages/goggleUV.psd"
+  ],
+  "goggle_glass": [
+   "C:/new123//sourceimages/glass_s_2D_View.png"
+  ],
+  "hair_g": [
+   "C:/new123//sourceimages/hairUV.psd"
+  ],
+  "helmet": [
+   "C:/new123//sourceimages/goggleUV.psd"
+  ],
+  "metal": [
+   "C:/new123//sourceimages/goggleUV.psd"
+  ],
+  "others01": [
+   "C:/new123//sourceimages/goggleUV.psd"
+  ],
+  "others02": [],
+  "ribbon01": [
+   "C:/new123//sourceimages/costumeUV.psd"
+  ],
+  "ribbon02": [
+   "C:/new123//sourceimages/costumeUV.psd"
+  ],
+  "sandals": [
+   "C:/new123//sourceimages/costumeUV.psd"
+  ],
+  "skirt0": [
+   "C:/new123//sourceimages/costumeUV.psd"
+  ],
+  "strap0": [
+   "C:/new123//sourceimages/goggleUV.psd"
+  ],
+  "underwear0": [
+   "C:/new123//sourceimages/costumeUV.psd"
+  ],
+  "upper": [
+   "C:/new123//sourceimages/costumeUV.psd"
+  ]
+ },
+ "meshes": [
+  "bandaid",
+  "bangle",
+  "body_g",
+  "face_g",
+  "goggle_body",
+  "goggle_glass",
+  "hair_g",
+  "helmet",
+  "metal",
+  "others01",
+  "others02",
+  "ribbon01",
+  "ribbon02",
+  "sandals",
+  "skirt0",
+  "strap0",
+  "underwear0",
+  "upper"
+ ]
+}

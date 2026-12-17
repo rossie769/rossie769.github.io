@@ -608,7 +608,7 @@ img.big{height:auto;object-fit:cover}
 .nk-spl{position:absolute;inset:0;width:100%;height:100%}
 .nk-spl{position:absolute;inset:0;width:100%;height:100%}
 .nk-spl>path{fill:none;stroke:#ff2b2b;stroke-width:1;vector-effect:non-scaling-stroke}
-.nk-spl.rndr>path{stroke:var(--psc,var(--sc,#2dff6a));stroke-width:var(--psw,var(--sw,2))}
+.nk-spl.rndr>path.on{stroke:var(--psc,var(--sc,#2dff6a));stroke-width:var(--psw,var(--sw,2))}
 .nk-wipehint{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);z-index:2;padding:2px 7px;background:rgba(0,0,0,.6);color:#cfcfcf;font-size:11px}
 .nk-view{cursor:inherit}
 .nk-badge{position:absolute;left:8px;top:7px;z-index:2;padding:2px 7px;background:rgba(0,0,0,.66);color:#ffd400}
@@ -691,12 +691,14 @@ img.big{height:auto;object-fit:cover}
         <div class="nk-body">
           <div class="nk-dag" id="nkDag">
             <svg class="nk-wire" id="nkWire" aria-hidden="true"></svg>
-            <button class="nk-node" type="button" data-k="read" data-w="2048" data-h="1080" data-pa="1.00" style="--x:22;--y:16">Read1</button>
-            <button class="nk-node" type="button" data-k="read" data-w="1920" data-h="1080" data-pa="1.00" style="--x:74;--y:14">Read2</button>
-            <button class="nk-node" type="button" data-k="" data-w="2560" data-h="1080" data-pa="1.00" style="--x:70;--y:36">Reformat1</button>
-            <button class="nk-node" type="button" data-k="roto" data-w="2048" data-h="1080" data-pa="1.00" style="--x:26;--y:52">Roto1</button>
-            <button class="nk-node" type="button" data-k="mrg" data-w="2560" data-h="1080" data-pa="1.00" style="--x:64;--y:68">Merge1</button>
-            <button class="nk-node" type="button" data-k="wrt" data-w="2048" data-h="1080" data-pa="1.00" style="--x:30;--y:86">Write1</button>
+            <button class="nk-node" type="button" data-k="read" data-w="2048" data-h="1080" data-pa="1.00" style="--x:20;--y:12">Read1</button>
+            <button class="nk-node" type="button" data-k="read" data-w="1920" data-h="1080" data-pa="1.00" style="--x:74;--y:12">Read2</button>
+            <button class="nk-node" type="button" data-k="" data-w="2560" data-h="1080" data-pa="1.00" style="--x:74;--y:30">Reformat1</button>
+            <button class="nk-node" type="button" data-k="roto" data-sh="0" data-w="2048" data-h="1080" data-pa="1.00" style="--x:20;--y:28">Roto1</button>
+            <button class="nk-node" type="button" data-k="roto" data-sh="1" data-w="2048" data-h="1080" data-pa="1.00" style="--x:20;--y:45">Roto2</button>
+            <button class="nk-node" type="button" data-k="roto" data-sh="2" data-w="2048" data-h="1080" data-pa="1.00" style="--x:20;--y:62">Roto3</button>
+            <button class="nk-node" type="button" data-k="mrg" data-w="2560" data-h="1080" data-pa="1.00" style="--x:62;--y:73">Merge1</button>
+            <button class="nk-node" type="button" data-k="wrt" data-w="2048" data-h="1080" data-pa="1.00" style="--x:40;--y:87">Write1</button>
           </div>
           <div class="nk-view" id="nkView">
             <svg class="nk-spl" id="nkSpl" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -704,7 +706,7 @@ img.big{height:auto;object-fit:cover}
               <image id="nkImA" href="videos/roto_original.jpg" x="0" y="0" width="160" height="90" preserveAspectRatio="xMidYMid meet"/>
               <image id="nkImB" href="videos/roto_final.jpg" x="0" y="0" width="160" height="90" preserveAspectRatio="xMidYMid meet" clip-path="url(#nkCR)" style="display:none"/>
               <g id="nkDiv" style="display:none"><g id="nkDh"><g stroke="rgba(0,0,0,.6)" stroke-width="2.6" fill="none"><path d="M0 -20A20 20 0 0 1 20 0"/></g><g stroke="#fff" stroke-width=".9" fill="none"><path d="M0 -20A20 20 0 0 1 20 0"/></g><g stroke="rgba(0,0,0,.6)" stroke-width="2.6" fill="none"><line x1="-20" y1="0" x2="20" y2="0"/><line x1="0" y1="-20" x2="0" y2="20"/></g><g stroke="#fff" stroke-width=".9" fill="none"><line x1="-20" y1="0" x2="20" y2="0"/><line x1="0" y1="-20" x2="0" y2="20"/></g><g id="nkDr"><line x1="0" y1="0" x2="0" y2="-20" stroke="rgba(0,0,0,.6)" stroke-width="2.6"/><line x1="0" y1="0" x2="0" y2="-20" stroke="#fff" stroke-width=".9"/><rect x="-1.7" y="-21.7" width="3.4" height="3.4" fill="#fff" stroke="rgba(0,0,0,.6)" stroke-width=".8"/></g><rect x="-1.7" y="-1.7" width="3.4" height="3.4" fill="#fff" stroke="rgba(0,0,0,.6)" stroke-width=".8"/></g></g></g></g>
-              <path d="M44 86.5c9-2.5 26-2.5 35 0 2.6.7 2.6 2 0 2.7-10.6 2.2-24.4 2.2-35 0-2.6-.7-2.6-2 0-2.7z"/><path transform="translate(-4.4,1.5)" d="M72.6 33c0-2.1 1.5-3.6 3.4-3.6s3.4 1.5 3.4 3.6c0 1.5-.5 2.6-1.1 3.2 2.5 1.1 3.9 3.8 3.9 7v17c0 1.5-.3 2.6-.6 3.4l.5 19c0 .9-.6 1.4-1.6 1.4h-1.5c-1 0-1.5-.5-1.6-1.4l-1.2-14-1.2 14c-.1.9-.6 1.4-1.6 1.4h-1.5c-1 0-1.6-.5-1.6-1.4l.5-19c-.3-.8-.6-1.9-.6-3.4v-17c0-3.2 1.4-5.9 3.9-7-.6-.6-1.1-1.7-1.1-3.2z"/>
+              <path d="M44 86.5c9-2.5 26-2.5 35 0 2.6.7 2.6 2 0 2.7-10.6 2.2-24.4 2.2-35 0-2.6-.7-2.6-2 0-2.7z"/><path transform="translate(-4.4,1.5)" d="M72.6 33c0-2.1 1.5-3.6 3.4-3.6s3.4 1.5 3.4 3.6c0 1.5-.5 2.6-1.1 3.2 2.5 1.1 3.9 3.8 3.9 7v17c0 1.5-.3 2.6-.6 3.4l.5 19c0 .9-.6 1.4-1.6 1.4h-1.5c-1 0-1.5-.5-1.6-1.4l-1.2-14-1.2 14c-.1.9-.6 1.4-1.6 1.4h-1.5c-1 0-1.6-.5-1.6-1.4l.5-19c-.3-.8-.6-1.9-.6-3.4v-17c0-3.2 1.4-5.9 3.9-7-.6-.6-1.1-1.7-1.1-3.2z"/><path d="M96 80c7-2 20-2 27 0 2 .6 2 1.6 0 2.1-8.2 1.7-18.8 1.7-27 0-2-.5-2-1.5 0-2.1z"/>
             </svg>
             <span class="nk-badge" id="nkBadge">A</span>
             <span class="nk-badge" id="nkBadge2" style="left:auto;right:8px;display:none">B</span>
@@ -797,10 +799,10 @@ img.big{height:auto;object-fit:cover}
   var tag=document.getElementById('nkTag'), log=document.getElementById('nkLog');
   var pop=document.getElementById('nkPop'), popB=document.getElementById('nkPopB');
   var cust=document.getElementById('nkCust'), menu=document.getElementById('nkMenu');
-  var links=[[0,3],[3,4],[1,2],[2,4],[4,5]];
+  var links=[[0,3],[3,4],[4,5],[5,6],[1,2],[2,6],[6,7]];
   var home=nodes.map(function(n){return [n.style.getPropertyValue('--x'),n.style.getPropertyValue('--y')]});
   var home0=home.slice();
-  var vert=false, ab='A', rndr=false, sw=2;
+  var vert=false, ab='A', rndr=false, sw=2, shown=null;
 
   function msg(t){ log.textContent=t; }
   function drawWire(){
@@ -869,21 +871,27 @@ img.big{height:auto;object-fit:cover}
     },
     s:function(){
       if(rndr && mode==='s' && !document.getElementById('nkProp').hidden){
-        rndr=false; spl.classList.remove('rndr'); tag.hidden=true;
+        rndr=false; spl.classList.remove('rndr'); shown=null; mark(null); tag.hidden=true;
         document.getElementById('nkProp').hidden=true; msg('Custom RenderSplines — removed'); return; }
+      /* the shortcut acts on the picked roto, as it would in Nuke */
+      var r=sel().filter(function(n){ return n.dataset.k==='roto'; });
+      if(!r.length){ msg('Custom RenderSplines — '+(T('nk.selroto')||'select a roto node')); return; }
+      shown=r.map(function(n){ return +n.dataset.sh; });
+      mark(shown);
       mode='s'; rndr=true; spl.classList.add('rndr'); tag.hidden=false;
       setMode(); document.getElementById('nkProp').hidden=false; paint();
-      msg('Custom RenderSplines — node created on the selected roto');
+      msg('Custom RenderSplines — '+r.map(function(n){return n.textContent}).join(' / ')
+        +' → '+shown.length+' shape'+(shown.length>1?'s':'')+' rendered');
     },
     t:function(){
       if(mode==='t' && !document.getElementById('nkProp').hidden){
         document.getElementById('nkProp').hidden=true; msg('Set RenderSplines Thickness _Color — closed'); return; }
-      mode='t'; rndr=true; spl.classList.add('rndr'); tag.hidden=false;
+      mode='t'; rndr=true; spl.classList.add('rndr'); mark(null); tag.hidden=false;
       setMode(); document.getElementById('nkProp').hidden=false; paint();
       msg('Set RenderSplines Thickness _Color — '+paths.length+' nodes selected');
     }
   };
-  function T(k){ var e=document.getElementById(k==='nk.sel1'?'nkSel1':'nkSel2'); return e?e.textContent:null; }
+  function T(k){ var e=document.getElementById(k==='nk.sel1'?'nkSel1':k==='nk.selroto'?'nkSelRoto':'nkSel2'); return e?e.textContent:null; }
   function run(a){ if(A[a]) A[a](); }
 
   function drag(n, list, box, after){
@@ -946,7 +954,7 @@ img.big{height:auto;object-fit:cover}
     document.getElementById('nkBadge2').style.display='none';
     document.getElementById('nkWh').style.display='none';
     if(window.__nkWipeReset) window.__nkWipeReset();
-    rndr=false; spl.classList.remove('rndr'); tag.hidden=true;
+    rndr=false; spl.classList.remove('rndr'); shown=null; mark(null); tag.hidden=true;
     document.getElementById('nkProp').hidden=true; pop.hidden=true;
     mode='s'; document.getElementById('nkColor').value='#2dff6a';
     document.getElementById('nkTh').value=2;
@@ -958,15 +966,18 @@ img.big{height:auto;object-fit:cover}
   io.observe(dag);
   window.addEventListener('resize',drawWire);
   drawWire(); setTimeout(drawWire,300);
-  var mode='s', paths=[].slice.call(spl.querySelectorAll('path'));
+  var mode='s', paths=[].slice.call(spl.querySelectorAll(':scope>path'));
   var tint=['#2dff6a','#2d9bff','#ffb02d'];
+  /* null marks every shape, a list marks just those — one per roto node */
+  function mark(list){ paths.forEach(function(p,i){
+    p.classList.toggle('on', !list || list.indexOf(i)>=0); }); }
   paths.forEach(function(p,i){ p.style.setProperty('--psc',tint[i%3]); p.style.setProperty('--psw','2'); });
   function setMode(){
     var one = mode==='s';
     document.getElementById('nkPropN').textContent = one?'CustomRenderSplines':'Set RenderSplines Thickness _Color';
     document.getElementById('nkPropT').textContent = one?'RenderSplines':'Bulk';
     document.getElementById('nkShL').textContent = one?'shapes':'nodes';
-    document.getElementById('nkShapes').textContent = one?'1':String(paths.length);
+    document.getElementById('nkShapes').textContent = one?String(shown?shown.length:1):String(paths.length);
   }
   function paint(){
     var c=document.getElementById('nkColor').value, t=document.getElementById('nkTh').value;
@@ -975,7 +986,8 @@ img.big{height:auto;object-fit:cover}
     document.getElementById('nkCg').value=g.toFixed(2).replace(/0$/,'');
     document.getElementById('nkCb').value=b.toFixed(2).replace(/0$/,'');
     document.getElementById('nkThN').value=t;
-    (mode==='t' ? paths : [paths[0]]).forEach(function(p){
+    (mode==='t' ? paths : paths.filter(function(p,i){
+      return !shown || shown.indexOf(i)>=0; })).forEach(function(p){
       p.style.setProperty('--psc',c); p.style.setProperty('--psw',t); });
     sw=+t;
   }
@@ -1040,7 +1052,7 @@ img.big{height:auto;object-fit:cover}
     return n===1?'select one more node':n==='roto'?'select the roto node':'select two nodes'; }
   var SPL='<svg class="nk-spl" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
     '<image href="videos/roto_original.jpg" x="0" y="0" width="160" height="90" preserveAspectRatio="xMidYMid meet"/>'+
-    '<path transform="translate(-4.4,1.5)" d="M72.6 33c0-2.1 1.5-3.6 3.4-3.6s3.4 1.5 3.4 3.6c0 1.5-.5 2.6-1.1 3.2 2.5 1.1 3.9 3.8 3.9 7v17c0 1.5-.3 2.6-.6 3.4l.5 19c0 .9-.6 1.4-1.6 1.4h-1.5c-1 0-1.5-.5-1.6-1.4l-1.2-14-1.2 14c-.1.9-.6 1.4-1.6 1.4h-1.5c-1 0-1.6-.5-1.6-1.4l.5-19c-.3-.8-.6-1.9-.6-3.4v-17c0-3.2 1.4-5.9 3.9-7-.6-.6-1.1-1.7-1.1-3.2z"/><path d="M44 86.5c9-2.5 26-2.5 35 0 2.6.7 2.6 2 0 2.7-10.6 2.2-24.4 2.2-35 0-2.6-.7-2.6-2 0-2.7z"/><path d="M96 80c7-2 20-2 27 0 2 .6 2 1.6 0 2.1-8.2 1.7-18.8 1.7-27 0-2-.5-2-1.5 0-2.1z"/></svg>';
+    '<path d="M44 86.5c9-2.5 26-2.5 35 0 2.6.7 2.6 2 0 2.7-10.6 2.2-24.4 2.2-35 0-2.6-.7-2.6-2 0-2.7z"/><path transform="translate(-4.4,1.5)" d="M72.6 33c0-2.1 1.5-3.6 3.4-3.6s3.4 1.5 3.4 3.6c0 1.5-.5 2.6-1.1 3.2 2.5 1.1 3.9 3.8 3.9 7v17c0 1.5-.3 2.6-.6 3.4l.5 19c0 .9-.6 1.4-1.6 1.4h-1.5c-1 0-1.5-.5-1.6-1.4l-1.2-14-1.2 14c-.1.9-.6 1.4-1.6 1.4h-1.5c-1 0-1.6-.5-1.6-1.4l.5-19c-.3-.8-.6-1.9-.6-3.4v-17c0-3.2 1.4-5.9 3.9-7-.6-.6-1.1-1.7-1.1-3.2z"/><path d="M96 80c7-2 20-2 27 0 2 .6 2 1.6 0 2.1-8.2 1.7-18.8 1.7-27 0-2-.5-2-1.5 0-2.1z"/></svg>';
   function chip(x,y,t,k){ return '<button class="nk-node" type="button" data-k="'+k+'" style="--x:'+x+';--y:'+y+'">'+t+'</button>'; }
   ds.forEach(function(d,id){
     var kind=d.dataset.demo, st=d.querySelector('.stage'), out=d.querySelector('.out'), btn=d.querySelector('.run'), S={};
@@ -1143,11 +1155,15 @@ img.big{height:auto;object-fit:cover}
          what the shortcut acts on, as it would in Nuke */
       st.classList.remove('pic');
       st.style.cssText='height:176px;display:grid;grid-template-columns:150px minmax(0,1fr);background:#333';
-      st.innerHTML='<div class="bnodes"><button class="bn" type="button">'+
-        '<i style="background:#6aa88c"></i>Roto1</button></div>'+
-        '<div style="position:relative;background:#111">'+SPL+'</div>';
+      st.innerHTML='<div class="bnodes">'+
+        ['Roto1','Roto2','Roto3'].map(function(nm,k){
+          return '<button class="bn" type="button" data-k="'+k+'">'+
+                 '<i style="background:#6aa88c"></i>'+nm+'</button>'; }).join('')+
+        '</div><div style="position:relative;background:#111">'+SPL+'</div>';
       var sv=st.querySelector('.nk-spl'), colmn=st.querySelector('.bnodes'),
-          rt=colmn.querySelector('.bn'), rs=null, on=false;
+          rts=[].slice.call(colmn.querySelectorAll('.bn')),
+          sps=[].slice.call(sv.querySelectorAll(':scope>path')), rs=null, on=false;
+      var picked=function(){ return rts.filter(function(b){ return b.classList.contains('on'); }); };
       var ui=document.createElement('span');
       ui.className='ctl'; ui.dataset.off='1';
       ui.innerHTML='<input type="color" value="#2dff6a" style="width:22px;height:19px;padding:0;border:1px solid #111;background:#2b2b2b" aria-label="color">'+
@@ -1159,24 +1175,33 @@ img.big{height:auto;object-fit:cover}
         out.textContent='color '+col.value; };
       rg.oninput=function(){ sv.style.setProperty('--sw',rg.value);
         out.textContent='thickness '+rg.value+' px'; };
-      rt.onclick=function(){ rt.classList.toggle('on');
-        out.textContent = rt.classList.contains('on') ? 'Roto1 selected' : MSG('roto'); };
+      rts.forEach(function(b){ b.onclick=function(){ b.classList.toggle('on');
+        var ps=picked();
+        out.textContent = ps.length
+          ? ps.map(function(x){ return x.textContent; }).join(' / ')+' selected'
+          : MSG('roto'); }; });
       btn.onclick=function(){
         if(on){ on=false; sv.classList.remove('rndr');
+          sps.forEach(function(x){ x.classList.remove('on'); });
           sv.style.removeProperty('--sc'); sv.style.removeProperty('--sw');
           if(rs){ rs.remove(); rs=null; } ui.dataset.off='1';
           out.textContent='RenderSplines1 removed'; return; }
-        if(!rt.classList.contains('on')){ out.textContent=MSG('roto'); return; }
+        var ps=picked();
+        if(!ps.length){ out.textContent=MSG('roto'); return; }
         on=true; sv.classList.add('rndr');
+        sps.forEach(function(x){ x.classList.remove('on'); });
+        ps.forEach(function(b){ sps[+b.dataset.k].classList.add('on'); });
         sv.style.setProperty('--sc',col.value); sv.style.setProperty('--sw',rg.value);
         rs=document.createElement('button');
         rs.className='bn'; rs.type='button';
         rs.innerHTML='<i style="background:'+col.value+'"></i>RenderSplines1';
         colmn.appendChild(rs); ui.dataset.off='0';
-        out.textContent='RenderSplines1 created — 2 shapes rendered'; };
+        out.textContent='RenderSplines1 created — '+ps.length+' shape'+(ps.length>1?'s':'')+' rendered'; };
       reset=function(){ on=false; sv.classList.remove('rndr');
+        sps.forEach(function(x){ x.classList.remove('on'); });
         sv.style.removeProperty('--sc'); sv.style.removeProperty('--sw');
-        rt.classList.remove('on'); if(rs){ rs.remove(); rs=null; }
+        rts.forEach(function(b){ b.classList.remove('on'); });
+        if(rs){ rs.remove(); rs=null; }
         col.value='#2dff6a'; rg.value=2; ui.dataset.off='1'; out.textContent=MSG('roto'); };
       out.textContent=MSG('roto');
     } else if(kind==='t'){
@@ -1188,8 +1213,9 @@ img.big{height:auto;object-fit:cover}
       col+='</div>';
       st.innerHTML=col+'<div style="position:relative;background:#111">'+SPL+'</div>';
       var sv2=st.querySelector('.nk-spl'); sv2.classList.add('rndr');
-      var ps=[].slice.call(sv2.querySelectorAll('path'));
-      ps.forEach(function(p,k){ p.style.setProperty('--psc',tnt[k%3]); p.style.setProperty('--psw','2'); });
+      var ps=[].slice.call(sv2.querySelectorAll(':scope>path'));
+      ps.forEach(function(p,k){ p.classList.add('on');
+        p.style.setProperty('--psc',tnt[k%3]); p.style.setProperty('--psw','2'); });
       var chips=[].slice.call(st.querySelectorAll('.bn'));
       var ui2=document.createElement('span');
       ui2.className='ctl'; ui2.dataset.off='1';

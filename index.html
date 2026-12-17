@@ -125,8 +125,11 @@ nav.topnav a.lk:hover{color:var(--ink)}
 .tag{max-width:none;margin:0 auto;padding:clamp(44px,5.6vw,78px) max(5vw,18px) 0;font-family:var(--pix);-webkit-font-smoothing:none;letter-spacing:0;font-size:15px;color:var(--mut);text-align:center;line-height:1.8}
 .tag b{color:var(--ink);font-weight:400}
 .reel{max-width:1080px;margin:0 auto;padding:clamp(34px,4.4vw,62px) max(5vw,18px) 0}
-.reelh{margin:0 0 clamp(10px,1.4vw,16px);font-family:var(--pix);-webkit-font-smoothing:none;
- font-weight:400;font-size:13px;letter-spacing:.06em;color:var(--mut);text-align:center}
+.reeld{border:1px solid var(--ink);background:var(--bg);box-shadow:4px 4px 0 var(--ink)}
+.reelbar{display:flex;align-items:center;justify-content:center;padding:12px 18px;
+ border-bottom:1px solid var(--ink);font-family:var(--pix);-webkit-font-smoothing:none;
+ font-size:14px;letter-spacing:.04em;color:var(--ink)}
+.reeld .ytwrap{border:0}
 .tag>*{display:inline-block}
 @media(min-width:1180px){.tag{white-space:nowrap;font-size:16px}html[lang=en] .tag{white-space:normal}}
 @media(min-width:1500px){.tag{font-size:18px}html[lang=en] .tag{white-space:nowrap;font-size:16px}}
@@ -165,8 +168,10 @@ nav.topnav a.lk:hover{color:var(--ink)}
   <p class="tag"><b data-i="tag.a">モデリングからリギング、モーションのリターゲットまで。</b> <span data-i="tag.b">マットペイント、ロト、消し込みで実写プレートを仕上げます。</span></p>
 
   <section class="reel">
-    <h2 class="reelh" data-i="reel.h">ショーリール</h2>
-    <div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/ltLU6bKhvV0" title="Showreel" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="reeld">
+      <div class="reelbar"><span data-i="reel.h">ショーリール</span></div>
+      <div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/ltLU6bKhvV0" title="Showreel" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    </div>
   </section>
 </header>
 

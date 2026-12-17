@@ -856,7 +856,7 @@ img.big{height:auto;object-fit:cover}
       document.getElementById('nkBadge2').style.display = on?'':'none';
       document.getElementById('nkWh').style.display = on?'':'none';
       if(on && window.__nkWipeReset) window.__nkWipeReset();
-      msg('Viewer A/B Compare — '+(on?'wipe on — drag the centre, the arc square sets B opacity':'off'));
+      msg('Viewer A/B Compare — '+(on?'wipe on — drag the centre':'off'));
     },
     l:function(){
       if(vert){
@@ -908,9 +908,9 @@ img.big{height:auto;object-fit:cover}
         n.releasePointerCapture(ev.pointerId); n.classList.remove('drag');
         n.removeEventListener('pointermove',mv); n.removeEventListener('pointerup',up);
         n.removeEventListener('pointercancel',up);
-        if(!moved){ n.classList.toggle('sel');
-          var s=list.filter(function(k){return k.classList.contains('sel')});
-          if(s.length>2) s[0].classList.remove('sel'); }
+        /* no cap: Vertical Layout wants as many as you pick, and the tools
+           that need exactly two say so themselves */
+        if(!moved){ n.classList.toggle('sel'); }
         else if(after) after();
       }
       n.addEventListener('pointermove',mv); n.addEventListener('pointerup',up);

@@ -249,7 +249,11 @@ h2.sec{font-size:15px;color:var(--mut);margin-bottom:18px}
 
 <style>
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
-.about{border-top:1px solid var(--line);padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
+/* separators drawn as pixel blocks, like the scroll bar */
+.about,.other,footer,.toollist li,.wtitle{
+  background-image:repeating-linear-gradient(90deg,var(--mut) 0 4px,transparent 4px 8px);
+  background-repeat:no-repeat;background-size:100% 2px;background-position:left top;opacity:1}
+.about{padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
 .about .wrap{max-width:none}
 .prof{display:grid;grid-template-columns:minmax(36ch,1fr) auto;gap:clamp(32px,5vw,110px);align-items:start}
 .bio .who{font-family:Galmuri11,var(--pix);font-weight:700;-webkit-font-smoothing:none;font-size:clamp(28px,4.4vw,42px);line-height:1.25;margin:0 0 22px;-webkit-text-stroke:0.6px currentColor;paint-order:stroke fill}
@@ -271,7 +275,7 @@ h2.sec{font-size:15px;color:var(--mut);margin-bottom:18px}
 .tools .tool span{border:0;background:none;padding:0;box-shadow:none;font:inherit}
 .ic{width:15px;height:15px;flex:none;display:block;border-radius:3px;object-fit:contain}
 @media(max-width:1200px){.prof{grid-template-columns:minmax(0,1fr);gap:40px}.skills{justify-self:start;max-width:none}.skills dl{grid-template-columns:minmax(0,1fr);gap:6px 0}.skills dt{margin-top:12px}}
-footer{padding:26px max(3vw,16px) 46px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer{padding:26px max(3vw,16px) 46px;color:var(--mut);font-size:13px}
 footer .wrap{max-width:none}
 @media(prefers-reduced-motion:no-preference){
 .rv{opacity:0;transform:translateY(18px);transition:opacity .62s cubic-bezier(.2,.6,.2,1),transform .62s cubic-bezier(.2,.6,.2,1)}
@@ -279,7 +283,7 @@ footer .wrap{max-width:none}
 }
 </style>
 <style>
-.other{border-top:1px solid var(--line);padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
+.other{padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
 .other .wrap{max-width:1500px}
 .otherlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,34px)}
 .ocard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);padding:clamp(22px,2.6vw,32px);transition:transform .18s steps(3),box-shadow .18s steps(3)}
@@ -474,7 +478,7 @@ img.big{height:auto;object-fit:cover}
 .plate span{font-size:13px;color:#ffffffa6;padding:0 16px;text-align:center}
 .shotimg{display:block;width:100%;max-width:640px;image-rendering:pixelated;border:1px solid var(--line);background:#2b2b2b;margin:0 0 18px}
 .toollist{list-style:none;margin:0;padding:0;display:grid;gap:clamp(22px,3vw,34px);max-width:52em}
-.toollist li{border-top:1px solid var(--line);padding-top:clamp(16px,2vw,22px)}
+.toollist li{padding-top:clamp(16px,2vw,22px)}
 .toollist h3{font-size:17px;display:flex;gap:12px;align-items:baseline}
 .toollist h3 em{font-style:normal;color:var(--mut);font-size:14px}
 .key{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px}
@@ -713,8 +717,8 @@ img.big{height:auto;object-fit:cover}
 .aintro{margin:clamp(16px,2vw,22px) 0 clamp(18px,2.4vw,26px);color:var(--mut)}
 .avid{position:relative;aspect-ratio:4/3;max-width:900px;margin:0 auto;border:1px solid var(--line);background:#000}
 .sbh{margin:clamp(30px,4vw,48px) 0 14px}
-.wtitle{margin:clamp(40px,5.4vw,64px) 0 clamp(14px,1.8vw,22px);padding-top:clamp(22px,2.8vw,34px);border-top:1px solid var(--line);font-size:clamp(20px,2.4vw,27px)}
-.wtitle.first{margin-top:clamp(12px,1.6vw,18px);padding-top:0;border-top:0}
+.wtitle{margin:clamp(40px,5.4vw,64px) 0 clamp(14px,1.8vw,22px);padding-top:clamp(22px,2.8vw,34px);font-size:clamp(20px,2.4vw,27px)}
+.wtitle.first{margin-top:clamp(12px,1.6vw,18px);padding-top:0;background-image:none}
 .sbgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
 .bmain{display:block;width:100%;max-width:760px;margin:0 auto;padding:0;border:1px solid var(--line);background:var(--bg);cursor:zoom-in;font:inherit}
 .bmain img{display:block;width:100%;height:auto}

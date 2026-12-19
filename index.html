@@ -779,6 +779,7 @@ img.big{height:auto;object-fit:cover}
 .nk-node.drag{transition:none;z-index:5;filter:brightness(1.12)}
 .nk-node[data-k=read]{background:#7fa86a}.nk-node[data-k=roto]{background:#6aa88c}
 .nk-node[data-k=mrg]{background:#6a86a8}.nk-node[data-k=wrt]{background:#c9b84e}
+.nk-node[data-k=rs]{background:#8a7fb0}
 .nk-view{position:relative;background:#111;display:grid;place-items:center;overflow:hidden}
 .nk-im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nk-spl{position:absolute;inset:0;width:100%;height:100%}
@@ -979,13 +980,20 @@ img.big{height:auto;object-fit:cover}
   var home=nodes.map(function(n){return [n.style.getPropertyValue('--x'),n.style.getPropertyValue('--y')]});
   var home0=home.slice();
   var vert=false, ab='A', rndr=false, sw=2, shown=null;
+  var made=[], cur=null, N0=nodes.length, L0=links.length;
 
   function msg(t){ log.textContent=t; }
   function drawWire(){
     var r=dag.getBoundingClientRect(), p='';
     links.forEach(function(l){
       var a=nodes[l[0]].getBoundingClientRect(), b=nodes[l[1]].getBoundingClientRect();
-      p+='M'+(a.left-r.left+a.width/2)+' '+(a.bottom-r.top)+'L'+(b.left-r.left+b.width/2)+' '+(b.top-r.top);
+      if(b.top>a.bottom-2){
+        p+='M'+(a.left-r.left+a.width/2)+' '+(a.bottom-r.top)+'L'+(b.left-r.left+b.width/2)+' '+(b.top-r.top);
+      }else{ /* side by side: run the wire out of the edge that faces the other node */
+        var right=b.left>=a.left;
+        p+='M'+((right?a.right:a.left)-r.left)+' '+(a.top-r.top+a.height/2)+
+           'L'+((right?b.left:b.right)-r.left)+' '+(b.top-r.top+b.height/2);
+      }
     });
     wire.innerHTML='<path d="'+p+'" fill="none" stroke="#6f6f6f" stroke-width="1.5"/>';
   }
@@ -1046,19 +1054,15 @@ img.big{height:auto;object-fit:cover}
       vert=true; animWire(); msg('Vertical Layout — '+s.length+' nodes aligned');
     },
     s:function(){
-      if(rndr && mode==='s' && !document.getElementById('nkProp').hidden){
-        rndr=false; spl.classList.remove('rndr'); shown=null; mark(null); tag.hidden=true;
-        document.getElementById('nkProp').hidden=true; msg('Custom RenderSplines — removed'); return; }
-      /* the shortcut acts on the picked roto, as it would in Nuke */
+      /* the shortcut acts on the picked roto, as it would in Nuke:
+         each roto gets a RenderSplines node of its own */
       var r=sel().filter(function(n){ return n.dataset.k==='roto'; });
       if(r.length!==1){ msg('Custom RenderSplines — '+(r.length
         ?(T('nk.selroto1')||'select a single roto node')
         :(T('nk.selroto')||'select a roto node'))); return; }
-      shown=[+r[0].dataset.sh];
-      mark(shown);
-      mode='s'; rndr=true; spl.classList.add('rndr'); tag.hidden=false;
-      setMode(); document.getElementById('nkProp').hidden=false; paint();
-      msg('Custom RenderSplines — '+r[0].textContent+' → 1 shape rendered');
+      var roto=r[0], had=byRoto(roto);
+      if(had){ dropNode(had); msg('Custom RenderSplines — '+had.name+' removed'); return; }
+      mode='s'; addNode(roto);
     },
     t:function(){
       if(mode==='t' && !document.getElementById('nkProp').hidden){
@@ -1068,6 +1072,55 @@ img.big{height:auto;object-fit:cover}
       msg('Set RenderSplines Thickness _Color — '+paths.length+' nodes selected');
     }
   };
+  function byRoto(x){ return made.filter(function(m){return m.roto===x})[0]; }
+  function freeN(){ var i=1; while(made.some(function(m){return m.i===i})) i++; return i; }
+  function syncRS(){
+    shown=made.map(function(m){return m.sh});
+    rndr=made.length>0;
+    spl.classList.toggle('rndr',rndr);
+    tag.hidden=!rndr;
+    mark(rndr?shown:null);
+  }
+  function addNode(roto){
+    var i=freeN(), x=(parseFloat(roto.style.getPropertyValue('--x'))||0)+24,
+        y=roto.style.getPropertyValue('--y');
+    var el=document.createElement('button');
+    el.className='nk-node'; el.type='button';
+    el.dataset.k='rs'; el.dataset.sh=roto.dataset.sh;
+    el.dataset.w=roto.dataset.w; el.dataset.h=roto.dataset.h; el.dataset.pa=roto.dataset.pa;
+    el.textContent='RenderSplines'+i;
+    el.style.setProperty('--x',x); el.style.setProperty('--y',y);
+    dag.appendChild(el);
+    nodes.push(el); home.push([String(x),y]); home0.push([String(x),y]);
+    links.push([nodes.indexOf(roto),nodes.length-1]);
+    drag(el,nodes,dag,drawWire);
+    var m={roto:roto,el:el,sh:+roto.dataset.sh,i:i,name:'RenderSplines'+i,
+           col:document.getElementById('nkColor').value,th:document.getElementById('nkTh').value};
+    made.push(m); cur=m;
+    el.addEventListener('click',function(){ cur=m;
+      document.getElementById('nkColor').value=m.col;
+      document.getElementById('nkTh').value=m.th;
+      mode='s'; setMode(); document.getElementById('nkProp').hidden=false; paint();
+      msg('Custom RenderSplines — '+m.name+' selected'); });
+    syncRS(); animWire();
+    setMode(); document.getElementById('nkProp').hidden=false; paint();
+    msg('Custom RenderSplines — '+m.name+' on '+roto.textContent+' ('+made.length+
+        ' shape'+(made.length>1?'s':'')+' rendered)');
+  }
+  function dropNode(m){
+    var k=nodes.indexOf(m.el);
+    m.el.remove();
+    nodes.splice(k,1); home.splice(k,1); home0.splice(k,1);
+    links=links.filter(function(l){return l[0]!==k&&l[1]!==k})
+               .map(function(l){return [l[0]>k?l[0]-1:l[0], l[1]>k?l[1]-1:l[1]]});
+    made=made.filter(function(x){return x!==m});
+    m.el.style.removeProperty('--psc');
+    paths[m.sh].style.setProperty('--psc',tint[m.sh%3]);
+    paths[m.sh].style.setProperty('--psw','2');
+    if(cur===m) cur=made[made.length-1]||null;
+    if(!made.length) document.getElementById('nkProp').hidden=true;
+    syncRS(); animWire(); setMode();
+  }
   var TID={'nk.sel1':'nkSel1','nk.sel2':'nkSel2','nk.selroto':'nkSelRoto','nk.selroto1':'nkSelRoto1'};
   function T(k){ var e=document.getElementById(TID[k]||'nkSel2'); return e?e.textContent:null; }
   function run(a){ if(A[a]) A[a](); }
@@ -1132,6 +1185,9 @@ img.big{height:auto;object-fit:cover}
     document.getElementById('nkBadge2').style.display='none';
     document.getElementById('nkWh').style.display='none';
     if(window.__nkWipeReset) window.__nkWipeReset();
+    made.slice().forEach(function(m){ m.el.remove(); });
+    made=[]; cur=null;
+    nodes.length=N0; home0.length=N0; links.length=L0; home=home0.slice();
     rndr=false; spl.classList.remove('rndr'); shown=null; mark(null); tag.hidden=true;
     document.getElementById('nkProp').hidden=true; pop.hidden=true;
     mode='s'; document.getElementById('nkColor').value='#2dff6a';
@@ -1155,7 +1211,8 @@ img.big{height:auto;object-fit:cover}
     document.getElementById('nkPropN').textContent = one?'CustomRenderSplines':'Set RenderSplines Thickness _Color';
     document.getElementById('nkPropT').textContent = one?'RenderSplines':'Bulk';
     document.getElementById('nkShL').textContent = one?'shapes':'nodes';
-    document.getElementById('nkShapes').textContent = one?String(shown?shown.length:1):String(paths.length);
+    document.getElementById('nkShapes').textContent = one?'1':String(paths.length);
+    if(one&&cur) document.getElementById('nkPropN').textContent=cur.name;
   }
   function paint(){
     var c=document.getElementById('nkColor').value, t=document.getElementById('nkTh').value;
@@ -1164,9 +1221,10 @@ img.big{height:auto;object-fit:cover}
     document.getElementById('nkCg').value=g.toFixed(2).replace(/0$/,'');
     document.getElementById('nkCb').value=b.toFixed(2).replace(/0$/,'');
     document.getElementById('nkThN').value=t;
-    (mode==='t' ? paths : paths.filter(function(p,i){
-      return !shown || shown.indexOf(i)>=0; })).forEach(function(p){
+    (mode==='t' ? paths : (cur?[paths[cur.sh]]:[])).forEach(function(p){
       p.style.setProperty('--psc',c); p.style.setProperty('--psw',t); });
+    if(mode==='s'&&cur){ cur.col=c; cur.th=t;
+      var dot=cur.el; dot.style.setProperty('--rsc',c); }
     sw=+t;
   }
   document.getElementById('nkColor').addEventListener('input',function(){ paint(); msg((mode==='t'?paths.length+' nodes':'1 node')+' — color '+this.value); });
@@ -1340,7 +1398,10 @@ img.big{height:auto;object-fit:cover}
         '</div><div style="position:relative;background:#111">'+SPL+'</div>';
       var sv=st.querySelector('.nk-spl'), colmn=st.querySelector('.bnodes'),
           rts=[].slice.call(colmn.querySelectorAll('.bn')),
-          sps=[].slice.call(sv.querySelectorAll(':scope>path')), rs=null, on=false;
+          sps=[].slice.call(sv.querySelectorAll(':scope>path'));
+      var made=[], cur=null;
+      var byRoto=function(b){ return made.filter(function(m){return m.roto===b})[0]; };
+      var freeN=function(){ var i=1; while(made.some(function(m){return m.i===i})) i++; return i; };
       var picked=function(){ return rts.filter(function(b){ return b.classList.contains('on'); }); };
       var ui=document.createElement('span');
       ui.className='ctl'; ui.dataset.off='1';
@@ -1348,38 +1409,50 @@ img.big{height:auto;object-fit:cover}
         '<input type="range" min="0" max="20" step="1" value="2" style="width:100px;accent-color:#ffd400" aria-label="thickness">';
       d.querySelector('.bottom').appendChild(ui);
       var col=ui.querySelector('input[type=color]'), rg=ui.querySelector('input[type=range]');
-      col.oninput=function(){ sv.style.setProperty('--sc',col.value);
-        if(rs) rs.querySelector('i').style.background=col.value;
-        out.textContent='color '+col.value; };
-      rg.oninput=function(){ sv.style.setProperty('--sw',rg.value);
-        out.textContent='thickness '+rg.value+' px'; };
+      col.oninput=function(){ if(!cur)return; cur.col=col.value;
+        cur.path.style.setProperty('--psc',col.value);
+        cur.chip.querySelector('i').style.background=col.value;
+        out.textContent=cur.name+' — color '+col.value; };
+      rg.oninput=function(){ if(!cur)return; cur.th=rg.value;
+        cur.path.style.setProperty('--psw',rg.value);
+        out.textContent=cur.name+' — thickness '+rg.value+' px'; };
       rts.forEach(function(b){ b.onclick=function(){
         var was=b.classList.contains('on');
         rts.forEach(function(x){ x.classList.remove('on'); });
         b.classList.toggle('on',!was);
         out.textContent = was ? MSG('roto') : b.textContent+' selected'; }; });
+      var drop=function(m){
+        m.chip.remove(); m.path.classList.remove('on');
+        m.path.style.removeProperty('--psc'); m.path.style.removeProperty('--psw');
+        made=made.filter(function(x){return x!==m});
+        if(cur===m)cur=made[made.length-1]||null;
+        if(cur){ col.value=cur.col; rg.value=cur.th; }
+        if(!made.length){ sv.classList.remove('rndr'); ui.dataset.off='1'; }
+        out.textContent=m.name+' removed';
+      };
       btn.onclick=function(){
-        if(on){ on=false; sv.classList.remove('rndr');
-          sps.forEach(function(x){ x.classList.remove('on'); });
-          sv.style.removeProperty('--sc'); sv.style.removeProperty('--sw');
-          if(rs){ rs.remove(); rs=null; } ui.dataset.off='1';
-          out.textContent='RenderSplines1 removed'; return; }
         var ps=picked();
         if(!ps.length){ out.textContent=MSG('roto'); return; }
-        on=true; sv.classList.add('rndr');
-        sps.forEach(function(x){ x.classList.remove('on'); });
-        sps[+ps[0].dataset.k].classList.add('on');
-        sv.style.setProperty('--sc',col.value); sv.style.setProperty('--sw',rg.value);
-        rs=document.createElement('button');
-        rs.className='bn'; rs.type='button';
-        rs.innerHTML='<i style="background:'+col.value+'"></i>RenderSplines1';
-        colmn.appendChild(rs); ui.dataset.off='0';
-        out.textContent='RenderSplines1 created — 1 shape rendered'; };
-      reset=function(){ on=false; sv.classList.remove('rndr');
-        sps.forEach(function(x){ x.classList.remove('on'); });
-        sv.style.removeProperty('--sc'); sv.style.removeProperty('--sw');
+        var b=ps[0], had=byRoto(b);
+        if(had){ drop(had); return; }
+        var i=freeN(), m={roto:b,path:sps[+b.dataset.k],i:i,name:'RenderSplines'+i,
+                          col:col.value,th:rg.value};
+        m.chip=document.createElement('button');
+        m.chip.className='bn'; m.chip.type='button';
+        m.chip.innerHTML='<i style="background:'+m.col+'"></i>'+m.name;
+        m.chip.onclick=function(){ cur=m; col.value=m.col; rg.value=m.th;
+          out.textContent=m.name+' selected'; };
+        colmn.appendChild(m.chip);
+        m.path.classList.add('on');
+        m.path.style.setProperty('--psc',m.col); m.path.style.setProperty('--psw',m.th);
+        sv.classList.add('rndr'); ui.dataset.off='0';
+        made.push(m); cur=m;
+        out.textContent=m.name+' created — '+made.length+' shape'+(made.length>1?'s':'')+' rendered'; };
+      reset=function(){ sv.classList.remove('rndr');
+        made.forEach(function(m){ m.chip.remove(); m.path.classList.remove('on');
+          m.path.style.removeProperty('--psc'); m.path.style.removeProperty('--psw'); });
+        made=[]; cur=null;
         rts.forEach(function(b){ b.classList.remove('on'); });
-        if(rs){ rs.remove(); rs=null; }
         col.value='#2dff6a'; rg.value=2; ui.dataset.off='1'; out.textContent=MSG('roto'); };
       out.textContent=MSG('roto');
     } else if(kind==='t'){

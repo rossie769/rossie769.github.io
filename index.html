@@ -387,7 +387,7 @@ footer .wrap{max-width:none}
       const v=el.querySelector('video');
       if(!v)return;
       if(i===at){try{v.currentTime=0}catch(e){}if(!held&&!still.matches)v.play().catch(()=>{})}
-      else{v.pause();try{v.currentTime=0}catch(e){}}
+      else{v.pause()}
     });
     fills.forEach((f,i)=>{if(i!==at)clear(i)});
     planned=span(at);rest=planned;startedAt=performance.now();

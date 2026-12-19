@@ -2850,4 +2850,337 @@ const mountC3 = (root, NAME) => {
       const names = meta.bones || [];
       const wide = meta.bidx === 16;
       for (const blk of (meta.meshes || [])) {
-      [Truncated]
+        const src = meshes.find(m => m.name === blk.name);
+        if (!src) continue;
+        const nv = blk.nv, ne = blk.ne;
+        let o = blk.off;
+        const pos = new Float32Array(buf.slice(o, o + nv * 12)); o += nv * 12;
+        /* the wire dump is in the authoring file's units, the glb in metres;
+           read the ratio off the mesh itself rather than hard-coding it */
+        const span = (get, n) => {
+          const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+          for (let i = 0; i < n; i++)
+            for (let a = 0; a < 3; a++) {
+              const v = get(i, a);
+              if (v < lo[a]) lo[a] = v;
+              if (v > hi[a]) hi[a] = v;
+            }
+          return Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
+        };
+        /* measure the base vertices, never geometry.boundingBox: on her face
+           that box is stretched by the blend shapes, and a ratio off by half
+           a percent sinks the whole wire inside her head */
+        const pa = src.geometry.attributes.position;
+        const gSpan = span((i, a) => pa.array[i * pa.itemSize + a], pa.count);
+        const wSpan = span((i, a) => pos[i * 3 + a], nv);
+        if (wSpan > 1e-9 && gSpan > 1e-9) {
+          const k = gSpan / wSpan;
+          if (Math.abs(k - 1) > 1e-3) for (let i = 0; i < pos.length; i++) pos[i] *= k;
+        }
+        const bi = wide ? new Uint16Array(buf.slice(o, o + nv * 8)) : new Uint8Array(buf.slice(o, o + nv * 4));
+        o += wide ? nv * 8 : nv * 4;
+        const bw = new Uint8Array(buf.slice(o, o + nv * 4)); o += nv * 4;
+        const idx = new Uint32Array(buf.slice(o, o + ne * 8));
+
+        /* my bone order is the armature's; the loaded skin may differ */
+        const remap = names.map(n => {
+          const i = src.skeleton ? src.skeleton.bones.findIndex(b => b.name === n) : -1;
+          return i < 0 ? 0 : i;
+        });
+        const si = new Uint16Array(nv * 4);
+        const sw = new Float32Array(nv * 4);
+        for (let i = 0; i < nv * 4; i++) si[i] = remap[bi[i]] || 0;
+        for (let i = 0; i < nv * 4; i++) sw[i] = bw[i] / 255;
+
+        /* every wire vertex is a model vertex, so take that vertex's own skin
+           rather than the copy in the dump: eight-bit weights sum to 254 or
+           256 as often as 255, and a vertex a third of a percent light sinks
+           under the surface and its edges vanish. */
+        /* match each wire vertex to its model vertex by nearest point inside a
+           millimetre, not by an exact key: the two came through different
+           float paths, so a key lookup missed whichever landed the wrong side
+           of a rounding boundary — two to four per cent of them, and those
+           were the ones that ignored the blend shapes and stuck out. */
+        const Q = 1000;
+        const bkey = (x, y, z) =>
+          (Math.floor(x * Q) + ',' + Math.floor(y * Q) + ',' + Math.floor(z * Q));
+        const bucket = new Map();
+        for (let i = 0; i < pa.count; i++) {
+          const k = bkey(pa.getX(i), pa.getY(i), pa.getZ(i));
+          const b = bucket.get(k);
+          if (b) b.push(i); else bucket.set(k, [i]);
+        }
+        const row = new Array(nv);
+        let hit = 0;
+        for (let i = 0; i < nv; i++) {
+          const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
+          const bx = Math.floor(x * Q), by = Math.floor(y * Q), bz = Math.floor(z * Q);
+          let best = 1e-4, found;
+          for (let dx = -1; dx <= 1; dx++)
+            for (let dy = -1; dy <= 1; dy++)
+              for (let dz = -1; dz <= 1; dz++) {
+                const b = bucket.get((bx + dx) + ',' + (by + dy) + ',' + (bz + dz));
+                if (!b) continue;
+                for (const j of b) {
+                  const d = Math.hypot(pa.getX(j) - x, pa.getY(j) - y, pa.getZ(j) - z);
+                  if (d < best) { best = d; found = j; }
+                }
+              }
+          row[i] = found;
+          if (found !== undefined) hit++;
+        }
+        if (hit < nv) console.warn('[c3] wire vertices', blk.name, hit + '/' + nv);
+
+        const gi = src.geometry.attributes.skinIndex, gw = src.geometry.attributes.skinWeight;
+        if (gi && gw) {
+          for (let i = 0; i < nv; i++) {
+            const j = row[i];
+            if (j === undefined) continue;
+            for (let c = 0; c < 4; c++) {
+              si[i * 4 + c] = gi.getComponent(j, c);
+              sw[i * 4 + c] = gw.getComponent(j, c);
+            }
+          }
+        }
+        /* and the same blend shapes, or the wire keeps the neutral face while
+           the surface under it smiles */
+        const gmorph = src.geometry.morphAttributes && src.geometry.morphAttributes.position;
+        let wmorph = null;
+        if (gmorph && gmorph.length) {
+          wmorph = gmorph.map((att) => {
+            const d = new Float32Array(nv * 3);
+            for (let i = 0; i < nv; i++) {
+              const j = row[i];
+              if (j === undefined) continue;
+              d[i * 3] = att.getX(j); d[i * 3 + 1] = att.getY(j); d[i * 3 + 2] = att.getZ(j);
+            }
+            return new T3.BufferAttribute(d, 3);
+          });
+        }
+
+        /* whatever the source, make each vertex weigh exactly one */
+        for (let i = 0; i < nv; i++) {
+          const t = sw[i * 4] + sw[i * 4 + 1] + sw[i * 4 + 2] + sw[i * 4 + 3];
+          if (t > 1e-6) for (let c = 0; c < 4; c++) sw[i * 4 + c] /= t;
+        }
+
+        const g = new T3.BufferGeometry();
+        g.setAttribute('position', new T3.BufferAttribute(pos, 3));
+        g.setAttribute('skinIndex', new T3.BufferAttribute(si, 4));
+        g.setAttribute('skinWeight', new T3.BufferAttribute(sw, 4));
+        g.setIndex(new T3.BufferAttribute(idx, 1));
+        if (wmorph) {
+          g.morphAttributes.position = wmorph;
+          g.morphTargetsRelative = src.geometry.morphTargetsRelative;
+        }
+
+        const mat = new T3.ShaderMaterial({
+          uniforms: { col: { value: new T3.Color(WIRE_COL) },
+                      alpha: { value: WIRE_A } },
+          vertexShader: WIRE_VS, fragmentShader: WIRE_FS
+        });
+        mat.defines = { USE_SKINNING: '' };
+
+        const ls = new T3.LineSegments(g, src.isSkinnedMesh ? mat : LINE);
+        ls.visible = false;
+        ls.frustumCulled = false;
+        if (wmorph) {
+          /* the same array, so one slider moves the surface and its wire */
+          ls.morphTargetInfluences = src.morphTargetInfluences;
+          ls.morphTargetDictionary = src.morphTargetDictionary;
+        }
+        if (src.isSkinnedMesh) {
+          ls.isSkinnedMesh = true;
+          ls.skeleton = src.skeleton;
+          ls.bindMatrix = src.bindMatrix;
+          ls.bindMatrixInverse = src.bindMatrixInverse;
+          ls.bindMode = src.bindMode;
+        }
+        src.add(ls);
+        lines.push(ls);
+      }
+      console.log('[c3] wire meshes', lines.length);
+      /* the wire is built after the model lands, so anyone who reached for
+         the mesh button in the meantime got a blank shaded figure */
+      paint();
+    } catch (e) { console.error('[c3] wire', e); }
+  }
+
+  function paint() {
+    for (const o of meshes) {
+      o.material = mode === 'wire' ? SOLID : mode === 'matte' ? MATTE : o.userData.m0;
+    }
+    for (const l of lines) l.visible = (mode === 'wire');
+    stage.classList.toggle('dark', mode === 'matte');
+  }
+
+  function resize() {
+    if (!renderer) return;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    if (wrap && !touched) look(camWhich);
+  }
+
+  function tick() {
+    raf = requestAnimationFrame(tick);
+    /* the skeleton settles over the first frames; keep re-fitting until it
+       has, or the viewer opens on her shoes */
+    if (wrap && !touched && settle < 4) { settle++; look(camWhich); }
+    controls.update();
+    const az = controls.getAzimuthalAngle ? controls.getAzimuthalAngle() : 0;
+    let d = 0;
+    if (lastAz !== null) {
+      d = az - lastAz;
+      while (d > Math.PI) d -= 2 * Math.PI;
+      while (d < -Math.PI) d += 2 * Math.PI;
+    }
+    lastAz = az;
+    stepSprings(d);
+    renderer.render(scene, camera);
+  }
+
+  /* the expression sliders are useless if her face is a thumbnail, so the
+     viewer can sit on the head as well as on the whole figure */
+  function headParts() {
+    return meshes.filter(o => /face|hair|eye|neck/i.test(o.name) && o.visible !== false);
+  }
+  function look(which) {
+    camWhich = which === 'face' ? 'face' : 'body';
+    if (!wrap) return;
+    if (which === 'face') {
+      const hp = headParts();
+      if (hp.length) { frame(wrap, 1.16, hp); return; }
+    }
+    frame(wrap, 1.03);
+  }
+
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('.g3b');
+    if (!b || dead) return;
+    if (b.dataset.v) {
+      for (const x of root.querySelectorAll('.g3b[data-v]')) x.classList.toggle('on', x === b);
+      mode = b.dataset.v;
+      paint();
+    } else if (b.dataset.c) {
+      for (const x of root.querySelectorAll('.g3b[data-c]')) x.classList.toggle('on', x === b);
+      look(b.dataset.c);
+    }
+  });
+
+  new ResizeObserver(resize).observe(stage);
+  new IntersectionObserver((es) => {
+    const vis = es.some(x => x.isIntersecting);
+    live = vis;
+    if (vis) { boot(); resize(); if (!raf && wrap) tick(); }
+    else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  }, { rootMargin: '140px' }).observe(root);
+};
+for (const el of document.querySelectorAll('.c3v')) mountC3(el, el.dataset.model || 'char');
+</script>
+<script>
+{
+  const grid=document.querySelector('#work .grid');
+  const bar=document.querySelector('#work .sortbar');
+  if(grid&&bar){
+    /* the markup is newest first; production order is the same list reversed */
+    const newest=[].slice.call(grid.querySelectorAll('.card'));
+    const number=function(list){ list.forEach(function(c,i){
+      const e=c.querySelector('.num'); if(e) e.textContent=('0'+(i+1)).slice(-2); }); };
+    const put=function(list){ list.forEach(function(c){ grid.appendChild(c); }); number(list); };
+    bar.addEventListener('click',function(e){
+      const b=e.target.closest('.sortb'); if(!b) return;
+      [].forEach.call(bar.querySelectorAll('.sortb'),function(x){ x.classList.toggle('on',x===b); });
+      put(b.dataset.sort==='old'?newest.slice().reverse():newest.slice());
+    });
+    number(newest);
+  }
+}
+</script>
+<div id="lbx" hidden>
+  <img data-lb="i" alt="">
+  <button class="lbb lbp" type="button" data-lb="p" aria-label="prev"><svg class="cur" style="transform:scaleX(1)"><use href="#arw"/></svg></button>
+  <button class="lbb lbn" type="button" data-lb="n" aria-label="next"><svg class="cur" style="transform:scaleX(-1)"><use href="#arw"/></svg></button>
+  <button class="lbb lbx" type="button" data-lb="x" aria-label="close">X</button>
+  <span class="lbc"></span>
+</div>
+<script>
+{
+  /* how far down the page you are */
+  const nav=document.querySelector('nav.topnav');
+  if(nav){
+    let tick=0;
+    const upd=()=>{tick=0;
+      const h=document.documentElement.scrollHeight-innerHeight;
+      const pct=h>8?Math.min(100,Math.max(0,scrollY/h*100)):0;
+      nav.style.setProperty('--sp',pct+'%')};
+    const ask=()=>{if(!tick)tick=requestAnimationFrame(upd)};
+    addEventListener('scroll',ask,{passive:true});
+    addEventListener('resize',ask);
+    addEventListener('hashchange',()=>setTimeout(upd,60));
+    upd();
+  }
+}
+</script>
+<script>
+{
+  /* click a board page to read it full size */
+  const box=document.getElementById('lbx');
+  if(box){
+    const img=box.querySelector('img'), cap=box.querySelector('.lbc');
+    let list=[],at=0;
+    const show=(i)=>{at=(i+list.length)%list.length;img.src=list[at];
+      box.classList.toggle('one',list.length<2);
+      cap.textContent=list.length>1?(at+1)+' / '+list.length:''};
+    const close=()=>{box.hidden=true;img.removeAttribute('src');document.documentElement.style.overflow=''};
+    document.addEventListener('click',(e)=>{
+      const t=e.target.closest('.bnum,.bnav');
+      if(t){ /* the pager just swaps the big page */
+        const v=t.closest('.bview'), nums=[...v.querySelectorAll('.bnum')];
+        let i=nums.findIndex(x=>x.classList.contains('on'));
+        if(t.classList.contains('bnav'))i=(i+ +t.dataset.step+nums.length)%nums.length;
+        else i=nums.indexOf(t);
+        nums.forEach((x,k)=>x.classList.toggle('on',k===i));
+        const main=v.querySelector('.bmain');
+        main.dataset.src=nums[i].dataset.src;
+        main.querySelector('img').src=nums[i].dataset.src;
+        return;
+      }
+      const st=e.target.closest('#vstage');
+      if(st){ /* the still on the archive stage, with its siblings */
+        const cur=document.getElementById('vrend').getAttribute('src');
+        const imgs=[...document.querySelectorAll('#vthumbs .thumb img')].map(x=>x.getAttribute('src'));
+        list=imgs.length?imgs:[cur];
+        show(Math.max(0,list.indexOf(cur)));
+        box.hidden=false;document.documentElement.style.overflow='hidden';
+        return;
+      }
+      const sh=e.target.closest('.flow .shot');
+      if(sh&&sh.querySelector('img')){ /* the process stills open the same way */
+        const imgs=[...sh.closest('.flow').querySelectorAll('.shot img')];
+        list=imgs.map(x=>x.getAttribute('src'));
+        show(imgs.indexOf(sh.querySelector('img')));
+        box.hidden=false;document.documentElement.style.overflow='hidden';
+        return;
+      }
+      const b=e.target.closest('.sb');if(!b)return;
+      const set=b.closest('.lbset')||b.closest('.sbgrid');
+      const from=set.querySelectorAll('.bnum').length?set.querySelectorAll('.bnum'):set.querySelectorAll('.sb');
+      list=[...from].map(x=>x.dataset.src);
+      show(list.indexOf(b.dataset.src));
+      box.hidden=false;document.documentElement.style.overflow='hidden'});
+    box.addEventListener('click',(e)=>{const a=e.target.closest('[data-lb]');
+      if(!a){close();return}
+      const k=a.dataset.lb;
+      if(k==='x')close();else if(k==='n')show(at+1);else if(k==='p')show(at-1)});
+    addEventListener('keydown',(e)=>{if(box.hidden)return;
+      if(e.key==='Escape')close();
+      else if(e.key==='ArrowRight')show(at+1);
+      else if(e.key==='ArrowLeft')show(at-1)});
+  }
+}
+</script>
+</body>
+</html>

@@ -1163,6 +1163,12 @@ img.big{height:auto;object-fit:cover}
   }
   nodes.forEach(function(n){ drag(n, nodes, dag, drawWire); });
   window.__nkDrag=drag;
+  /* clicking the graph background clears the selection, as in Nuke */
+  dag.addEventListener('click',function(e){
+    if(e.target!==dag&&e.target!==wire) return;
+    if(!sel().length) return;
+    nodes.forEach(function(x){ x.classList.remove('sel'); }); msg('');
+  });
   nk.addEventListener('keydown',function(e){
     if(!e.ctrlKey||!e.altKey) return;
     var k=(e.key||'').toLowerCase();
@@ -1321,6 +1327,8 @@ img.big{height:auto;object-fit:cover}
         out.textContent=S.pop.hidden?'':'Read1 / Read2'; };
       reset=function(){ rn.forEach(function(n){ n.classList.remove('sel'); });
         S.pop.hidden=true; out.textContent=MSG(2); };
+      st.addEventListener('click',function(e){ if(e.target!==st) return;
+        if(!rsel().length) return; reset(); });
       out.textContent=MSG(2);
     } else if(kind==='b'){
       st.innerHTML='<svg class="nk-spl dsvg" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
@@ -1394,6 +1402,9 @@ img.big{height:auto;object-fit:cover}
         v=true; out.textContent=s.length+' nodes aligned'; };
       reset=function(){ v=false; ns.forEach(function(n,i){ n.classList.remove('sel');
         n.style.setProperty('--x',pos[i][0]); n.style.setProperty('--y',pos[i][1]); }); out.textContent=MSG(2); };
+      st.addEventListener('click',function(e){ if(e.target!==st) return;
+        if(!ns.some(function(n){return n.classList.contains('sel')})) return;
+        ns.forEach(function(n){ n.classList.remove('sel'); }); out.textContent=MSG(2); });
       out.textContent=MSG(2);
     } else if(kind==='s'){
       /* a roto node on the left to pick, the plate on the right: the node is
@@ -1465,6 +1476,9 @@ img.big{height:auto;object-fit:cover}
         made=[]; cur=null;
         rts.forEach(function(b){ b.classList.remove('on'); });
         col.value='#2dff6a'; rg.value=2; ui.dataset.off='1'; out.textContent=MSG('roto'); };
+      st.addEventListener('click',function(e){ if(e.target.closest('.bn')) return;
+        if(!picked().length) return;
+        rts.forEach(function(b){ b.classList.remove('on'); }); out.textContent=MSG('roto'); });
       out.textContent=MSG('roto');
     } else if(kind==='t'){
       st.classList.remove('pic');
@@ -1510,6 +1524,11 @@ img.big{height:auto;object-fit:cover}
         ps.forEach(function(p,k){ p.style.setProperty('--psc',tnt[k%3]); p.style.setProperty('--psw','2'); });
         cl2.value='#2dff6a'; rg.value=2; ui2.dataset.off='1'; live=false;
         out.textContent='select nodes on the left, then Ctrl+Alt+T'; };
+      st.addEventListener('click',function(e){ if(e.target.closest('.bn')) return;
+        if(!sel().length) return;
+        chips.forEach(function(c){ c.classList.remove('on'); });
+        live=false; ui2.dataset.off='1';
+        out.textContent='select nodes on the left, then Ctrl+Alt+T'; });
       out.textContent='select nodes on the left, then Ctrl+Alt+T';
     }
     if(reset){

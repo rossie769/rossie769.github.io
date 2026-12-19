@@ -779,7 +779,10 @@ img.big{height:auto;object-fit:cover}
 .nk-node.drag{transition:none;z-index:5;filter:brightness(1.12)}
 .nk-node[data-k=read]{background:#7fa86a}.nk-node[data-k=roto]{background:#6aa88c}
 .nk-node[data-k=mrg]{background:#6a86a8}.nk-node[data-k=wrt]{background:#c9b84e}
-.nk-node[data-k=rs]{background:#8a7fb0}
+.nk-node[data-k=rs]{background:linear-gradient(#dcc08c,#bb9a5e);border-color:#6b5628;padding:4px 17px 4px 9px;line-height:1.3}
+.nk-node[data-k=rs] b{display:block;font-weight:inherit}
+.nk-node[data-k=rs] em{display:block;font-style:normal;font-size:11px;color:#3c3008}
+.nk-node .gb{position:absolute;right:3px;top:50%;margin-top:-6px;width:12px;height:12px;border-radius:50%;background:#272420;color:#cdc099;font-size:10px;line-height:12px;text-align:center}
 .nk-view{position:relative;background:#111;display:grid;place-items:center;overflow:hidden}
 .nk-im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nk-spl{position:absolute;inset:0;width:100%;height:100%}
@@ -836,6 +839,8 @@ img.big{height:auto;object-fit:cover}
 .tooldemo .bn{display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid #111;background:#8f8f8f;color:#111;font:inherit;text-align:left;cursor:inherit}
 .tooldemo .bn i{width:9px;height:9px;border:1px solid rgba(0,0,0,.5);display:inline-block;flex:none}
 .tooldemo .bn.on{outline:2px solid #ffd400;outline-offset:1px}
+.tooldemo .bn.rs{background:linear-gradient(#dcc08c,#bb9a5e);border-color:#6b5628;line-height:1.25;font-size:11px;white-space:nowrap}
+.tooldemo .bn.rs em{display:block;font-style:normal;color:#3c3008}
 .tooldemo .ctl{display:flex;gap:7px;align-items:center;margin-left:auto}
 .tooldemo .ctl[data-off=1]{opacity:.35;pointer-events:none}
 .tooldemo .out{color:#9fe0a0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -873,7 +878,7 @@ img.big{height:auto;object-fit:cover}
             <button class="nk-node" type="button" data-k="roto" data-sh="0" data-w="2048" data-h="1080" data-pa="1.00" style="--x:20;--y:28">Roto1</button>
             <button class="nk-node" type="button" data-k="roto" data-sh="1" data-w="2048" data-h="1080" data-pa="1.00" style="--x:20;--y:45">Roto2</button>
             <button class="nk-node" type="button" data-k="roto" data-sh="2" data-w="2048" data-h="1080" data-pa="1.00" style="--x:20;--y:62">Roto3</button>
-            <button class="nk-node" type="button" data-k="mrg" data-w="2560" data-h="1080" data-pa="1.00" style="--x:62;--y:73">Merge1</button>
+            <button class="nk-node" type="button" data-k="mrg" data-w="2560" data-h="1080" data-pa="1.00" style="--x:74;--y:76">Merge1</button>
             <button class="nk-node" type="button" data-k="wrt" data-w="2048" data-h="1080" data-pa="1.00" style="--x:40;--y:87">Write1</button>
           </div>
           <div class="nk-view" id="nkView">
@@ -1088,13 +1093,15 @@ img.big{height:auto;object-fit:cover}
     el.className='nk-node'; el.type='button';
     el.dataset.k='rs'; el.dataset.sh=roto.dataset.sh;
     el.dataset.w=roto.dataset.w; el.dataset.h=roto.dataset.h; el.dataset.pa=roto.dataset.pa;
-    el.textContent='RenderSplines'+i;
+    el.innerHTML='<b>CustomRenderSplines</b><em></em><span class="gb">+</span>';
+    el.querySelector('em').textContent=roto.textContent;
     el.style.setProperty('--x',x); el.style.setProperty('--y',y);
     dag.appendChild(el);
     nodes.push(el); home.push([String(x),y]); home0.push([String(x),y]);
     links.push([nodes.indexOf(roto),nodes.length-1]);
     drag(el,nodes,dag,drawWire);
-    var m={roto:roto,el:el,sh:+roto.dataset.sh,i:i,name:'RenderSplines'+i,
+    var m={roto:roto,el:el,sh:+roto.dataset.sh,i:i,
+           name:'CustomRenderSplines ('+roto.textContent+')',
            col:document.getElementById('nkColor').value,th:document.getElementById('nkTh').value};
     made.push(m); cur=m;
     el.addEventListener('click',function(){ cur=m;
@@ -1104,7 +1111,7 @@ img.big{height:auto;object-fit:cover}
       msg('Custom RenderSplines — '+m.name+' selected'); });
     syncRS(); animWire();
     setMode(); document.getElementById('nkProp').hidden=false; paint();
-    msg('Custom RenderSplines — '+m.name+' on '+roto.textContent+' ('+made.length+
+    msg('Custom RenderSplines — '+m.name+' created ('+made.length+
         ' shape'+(made.length>1?'s':'')+' rendered)');
   }
   function dropNode(m){
@@ -1390,7 +1397,7 @@ img.big{height:auto;object-fit:cover}
       /* a roto node on the left to pick, the plate on the right: the node is
          what the shortcut acts on, as it would in Nuke */
       st.classList.remove('pic');
-      st.style.cssText='height:176px;display:grid;grid-template-columns:150px minmax(0,1fr);background:#333';
+      st.style.cssText='height:176px;display:grid;grid-template-columns:186px minmax(0,1fr);background:#333';
       st.innerHTML='<div class="bnodes">'+
         ['Roto1','Roto2','Roto3'].map(function(nm,k){
           return '<button class="bn" type="button" data-k="'+k+'">'+
@@ -1435,11 +1442,13 @@ img.big{height:auto;object-fit:cover}
         if(!ps.length){ out.textContent=MSG('roto'); return; }
         var b=ps[0], had=byRoto(b);
         if(had){ drop(had); return; }
-        var i=freeN(), m={roto:b,path:sps[+b.dataset.k],i:i,name:'RenderSplines'+i,
+        var i=freeN(), m={roto:b,path:sps[+b.dataset.k],i:i,
+                          name:'CustomRenderSplines ('+b.textContent+')',
                           col:col.value,th:rg.value};
         m.chip=document.createElement('button');
-        m.chip.className='bn'; m.chip.type='button';
-        m.chip.innerHTML='<i style="background:'+m.col+'"></i>'+m.name;
+        m.chip.className='bn rs'; m.chip.type='button';
+        m.chip.innerHTML='<i style="background:'+m.col+'"></i><span><b>CustomRenderSplines</b><em></em></span>';
+        m.chip.querySelector('em').textContent=b.textContent;
         m.chip.onclick=function(){ cur=m; col.value=m.col; rg.value=m.th;
           out.textContent=m.name+' selected'; };
         colmn.appendChild(m.chip);
@@ -1457,10 +1466,11 @@ img.big{height:auto;object-fit:cover}
       out.textContent=MSG('roto');
     } else if(kind==='t'){
       st.classList.remove('pic');
-      st.style.cssText='height:176px;display:grid;grid-template-columns:150px minmax(0,1fr);background:#333';
-      var tnt=['#2dff6a','#2d9bff','#ffb02d'], nm=['RenderSplines1','RenderSplines2','RenderSplines3'];
+      st.style.cssText='height:176px;display:grid;grid-template-columns:186px minmax(0,1fr);background:#333';
+      var tnt=['#2dff6a','#2d9bff','#ffb02d'], nm=['Roto1','Roto2','Roto3'];
       var col='<div class="bnodes">';
-      nm.forEach(function(n,k){ col+='<button class="bn" type="button" data-k="'+k+'"><i style="background:'+tnt[k]+'"></i>'+n+'</button>'; });
+      nm.forEach(function(n,k){ col+='<button class="bn rs" type="button" data-k="'+k+'">'+
+        '<i style="background:'+tnt[k]+'"></i><span><b>CustomRenderSplines</b><em>'+n+'</em></span></button>'; });
       col+='</div>';
       st.innerHTML=col+'<div style="position:relative;background:#111">'+SPL+'</div>';
       var sv2=st.querySelector('.nk-spl'); sv2.classList.add('rndr');

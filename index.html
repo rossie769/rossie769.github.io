@@ -3180,7 +3180,12 @@ for (const el of document.querySelectorAll('.c3v')) mountC3(el, el.dataset.model
         const cur=document.getElementById('vrend').getAttribute('src');
         const imgs=[...document.querySelectorAll('#vthumbs .thumb img')].map(x=>x.getAttribute('src'));
         list=imgs.length?imgs:[cur];
-        show(Math.max(0,list.indexOf(cur)));
+        const index=Math.max(0,list.indexOf(cur));
+        const wireImg=document.querySelector('#vwire img');
+        if(Number(document.getElementById('vwipe').value)>=50&&wireImg){
+          list[index]=wireImg.getAttribute('src');
+        }
+        show(index);
         box.hidden=false;document.documentElement.style.overflow='hidden';
         return;
       }

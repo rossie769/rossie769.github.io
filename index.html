@@ -687,7 +687,6 @@ img.big{height:auto;object-fit:cover}
         </div>
         <div class="vmeta">
           <h2 id="vtitle" data-i="a4">スプラットスピナー</h2>
-          <p class="vnote" id="vnote" data-i="arch.nospin">ターンテーブルの連番画像を入れると回せるようになります</p>
           <label class="wiperow">
             <b data-i="arch.wipe">ワイヤーと最終レンダーを見比べる</b>
             <input type="range" id="vwipe" min="0" max="100" value="0" step="1">
@@ -2060,7 +2059,6 @@ img.big{height:auto;object-fit:cover}
   const rend=document.getElementById('vrend');
   const wire=document.getElementById('vwire');
   const title=document.getElementById('vtitle');
-  const note=document.getElementById('vnote');
   const spin=document.getElementById('vspin');
   const wipe=document.getElementById('vwipe');
   const thumbs=[...document.querySelectorAll('.thumb')];
@@ -2096,7 +2094,6 @@ img.big{height:auto;object-fit:cover}
     const it=cur();
     title.dataset.i=it.k;
     title.textContent=window.__i18n.t(it.k)||'';
-    note.hidden=it.rend.length>1;
     thumbs.forEach((t,i)=>t.toggleAttribute('data-on',i===at));
     draw();
   };

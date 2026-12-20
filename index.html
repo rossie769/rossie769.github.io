@@ -487,6 +487,12 @@ img.big{height:auto;object-fit:cover}
 .toolrow .tools{display:flex;flex-wrap:wrap;gap:9px 10px}
 .archive .wrap{max-width:1100px}
 .viewer{display:grid;gap:clamp(18px,2.6vw,28px);margin-top:clamp(24px,3.4vw,36px)}
+.vstageRow{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px)}
+.vstageRow .stageBox{margin:0;min-width:0}
+.vstageRow .step{position:static;transform:none;flex:0 0 clamp(32px,4vw,44px);width:clamp(32px,4vw,44px);height:clamp(32px,4vw,44px);background:var(--ink);color:var(--bg)}
+.vstageRow .step svg{fill:currentColor;margin:0}
+.vstageRow .step:hover{opacity:.7}
+.vstageRow .step:focus-visible{outline:2px solid var(--ink)}
 .stageBox{position:relative;width:min(100%,calc(66svh * var(--ar,16/9)));aspect-ratio:var(--ar,16/9);margin:0 auto;overflow:hidden;background:#0c1620;border:1px solid var(--line);touch-action:none;cursor:ew-resize}
 .stageBox img.rend{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .stageBox .lay{position:absolute;inset:0}
@@ -669,11 +675,15 @@ img.big{height:auto;object-fit:cover}
       <section class="apanel" data-cat="asset">
       <p class="roles"><b data-i="arch.sub">3Dスチル</b> <span data-i="arch.lead">これまでのモデリングとルックの習作です。</span></p>
       <div class="viewer">
+        <div class="vstageRow">
+          <button class="step prev" id="vprev" type="button" data-i-aria="aria.pw" aria-label="前の作品"><svg aria-hidden="true"><use href="#arw"/></svg></button>
         <div class="stageBox" id="vstage" style="--ar:1600/900;--x:0">
           <img class="rend" id="vrend" src="arch/a4.jpg" alt="">
           <div class="lay wire plate" id="vwire"><span data-i="arch.need">ワイヤーフレームの画像をここに入れます</span></div>
           <span class="tagL" data-i="arch.wire">ワイヤー</span><span class="tagR" data-i="arch.render">レンダー</span>
           <span class="spin" id="vspin" data-i="arch.spin">ドラッグで回転</span>
+        </div>
+          <button class="step next" id="vnext" type="button" data-i-aria="aria.nw" aria-label="次の作品"><svg aria-hidden="true"><use href="#arw"/></svg></button>
         </div>
         <div class="vmeta">
           <h2 id="vtitle" data-i="a4">おもちゃ</h2>
@@ -2093,6 +2103,8 @@ img.big{height:auto;object-fit:cover}
     draw();
   };
   thumbs.forEach((t,i)=>t.addEventListener('click',()=>pick(i)));
+  document.getElementById('vprev').addEventListener('click',()=>pick(at-1));
+  document.getElementById('vnext').addEventListener('click',()=>pick(at+1));
   wipe.addEventListener('input',()=>stage.style.setProperty('--x',wipe.value));
   let down=false,x0=0,f0=0;
   stage.addEventListener('pointerdown',(e)=>{

@@ -1434,6 +1434,7 @@ img.big{height:auto;object-fit:cover}
           rts=[].slice.call(colmn.querySelectorAll('.bn')),
           sps=[].slice.call(sv.querySelectorAll(':scope>path'));
       var made=[], cur=null;
+      var tnt=['#2dff6a','#2d9bff','#ffb02d'];
       var byRoto=function(b){ return made.filter(function(m){return m.roto===b})[0]; };
       var freeN=function(){ var i=1; while(made.some(function(m){return m.i===i})) i++; return i; };
       var picked=function(){ return rts.filter(function(b){ return b.classList.contains('on'); }); };
@@ -1471,7 +1472,7 @@ img.big{height:auto;object-fit:cover}
         if(had){ drop(had); return; }
         var i=freeN(), m={roto:b,path:sps[+b.dataset.k],i:i,
                           name:'CustomRenderSplines ('+b.textContent+')',
-                          col:col.value,th:rg.value};
+                          col:tnt[+b.dataset.k],th:rg.value};
         m.chip=document.createElement('button');
         m.chip.className='bn rs'; m.chip.type='button';
         m.chip.innerHTML='<b>CustomRenderSplines</b><em></em>'+
@@ -1483,7 +1484,7 @@ img.big{height:auto;object-fit:cover}
         m.path.classList.add('on');
         m.path.style.setProperty('--psc',m.col); m.path.style.setProperty('--psw',m.th);
         sv.classList.add('rndr'); ui.dataset.off='0';
-        made.push(m); cur=m;
+        made.push(m); cur=m; col.value=m.col;
         out.textContent=m.name+' created — '+made.length+' shape'+(made.length>1?'s':'')+' rendered'; };
       reset=function(){ sv.classList.remove('rndr');
         made.forEach(function(m){ m.chip.remove(); m.path.classList.remove('on');

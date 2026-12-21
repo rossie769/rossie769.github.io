@@ -680,7 +680,7 @@ img.big{height:auto;object-fit:cover}
         <button class="sb" type="button" data-src="board/class_char.jpg"><img src="board/class_char.jpg" alt="" loading="lazy" width="840" height="1200"></button>
         <button class="sb" type="button" data-src="board/class_bg.jpg"><img src="board/class_bg.jpg" alt="" loading="lazy" width="1200" height="840"></button>
       </div>
-      <p class="draft" data-i="sb.hint">クリックで拡大</p>
+      <p class="draft ali" style="--aw:820px" data-i="sb.hint">クリックで拡大</p>
       </div>
 
       <div class="kpane on" data-k="concept">
@@ -694,7 +694,7 @@ img.big{height:auto;object-fit:cover}
         <button class="sb" type="button" data-src="concept/prop_tree.jpg"><img src="concept/prop_tree.jpg" alt="" loading="lazy" width="1228" height="1600"></button>
         <button class="sb" type="button" data-src="concept/prop_ruin.jpg"><img src="concept/prop_ruin.jpg" alt="" loading="lazy" width="1600" height="1205"></button>
       </div>
-      <p class="draft" data-i="sb.hint">クリックで拡大</p>
+      <p class="draft ali" style="--aw:980px" data-i="sb.hint">クリックで拡大</p>
 
       <h2 class="sec sbh" data-i="cn.scene">オブジェクトを配置したシーン</h2>
       <div class="lbset">
@@ -735,7 +735,7 @@ img.big{height:auto;object-fit:cover}
         <button class="sb" type="button" data-src="fusion/rhino.jpg"><img src="fusion/rhino.jpg" alt="" loading="lazy" width="1565" height="1565"></button>
         <button class="sb" type="button" data-src="fusion/hotdog.jpg"><img src="fusion/hotdog.jpg" alt="" loading="lazy" width="1800" height="1800"></button>
       </div>
-      <p class="draft" data-i="sb.hint">クリックで拡大</p>
+      <p class="draft ali" style="--aw:900px" data-i="sb.hint">クリックで拡大</p>
       </div>
       </section>
       <section class="apanel" data-cat="asset">
@@ -815,6 +815,7 @@ img.big{height:auto;object-fit:cover}
 
 .ktools{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0 0 clamp(18px,2.4vw,26px);font-size:13px;color:var(--mut)}
 .ktools b{font-weight:400;color:var(--ink)}
+.draft.ali{max-width:var(--aw,980px);margin-inline:auto}
 .ktools span{border:1px solid var(--line);padding:3px 9px}
 .sbgrid.wide{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-inline:auto}
 @media(max-width:560px){.sbgrid.wide{grid-template-columns:minmax(0,1fr)}}

@@ -2148,14 +2148,14 @@ img.big{height:auto;object-fit:cover}
 <script>
 {
   const ITEMS=[
-    {k:'a4',ar:'1600/900',rend:['arch/a4.jpg'],wire:['arch/final_wire.png']},
-    {k:'a6',ar:'1600/900',rend:['arch/a6.jpg'],wire:['arch/toyroom_wire.png']},
-    {k:'a1',ar:'1600/900',rend:['arch/a1.jpg'],wire:['arch/keyring_wire.png']},
-    {k:'a5',ar:'1600/1064',rend:['arch/a5.jpg'],wire:['arch/plush_wire.png']},
-    {k:'a2',ar:'1600/1600',rend:['arch/a2.jpg'],wire:['arch/wii_wire.png']},
-    {k:'a8',ar:'2000/2500',rend:['arch/garage.jpg'],wire:['arch/garage_wire.jpg']},
-    {k:'a3',ar:'1052/1600',rend:['arch/a3.jpg'],wire:['arch/radio_wire_final.png']},
-    {k:'a7',ar:'3000/2100',rend:['arch/pokemon.jpg'],wire:['arch/pokemon_wire.png']}
+    {k:'a4',ar:'1600/900',rend:['arch/a4.jpg'],wire:['arch/final_wire.png'],wv:['arch/final_wire_v.jpg']},
+    {k:'a6',ar:'1600/900',rend:['arch/a6.jpg'],wire:['arch/toyroom_wire.png'],wv:['arch/toyroom_wire_v.jpg']},
+    {k:'a1',ar:'1600/900',rend:['arch/a1.jpg'],wire:['arch/keyring_wire.png'],wv:['arch/keyring_wire_v.jpg']},
+    {k:'a5',ar:'1600/1064',rend:['arch/a5.jpg'],wire:['arch/plush_wire.png'],wv:['arch/plush_wire_v.jpg']},
+    {k:'a2',ar:'1600/1600',rend:['arch/a2.jpg'],wire:['arch/wii_wire.png'],wv:['arch/wii_wire_v.jpg']},
+    {k:'a8',ar:'2000/2500',rend:['arch/garage.jpg'],wire:['arch/garage_wire.jpg'],wv:['arch/garage_wire_v.jpg']},
+    {k:'a3',ar:'1052/1600',rend:['arch/a3.jpg'],wire:['arch/radio_wire_final.png'],wv:['arch/radio_wire_final_v.jpg']},
+    {k:'a7',ar:'3000/2100',rend:['arch/pokemon.jpg'],wire:['arch/pokemon_wire.png'],wv:['arch/pokemon_wire_v.jpg']}
   ];
   const stage=document.getElementById('vstage');
   const rend=document.getElementById('vrend');
@@ -2176,7 +2176,11 @@ img.big{height:auto;object-fit:cover}
       wire.innerHTML='';
       wire.classList.remove('plate');
       const img=document.createElement('img');
-      img.src=it.wire[Math.min(frame,it.wire.length-1)];
+      const k=Math.min(frame,it.wire.length-1);
+      /* the viewer shows a copy scaled down with a proper filter: at full size the
+         browser's own downscale breaks up the thin wires */
+      img.src=(it.wv&&it.wv[k])||it.wire[k];
+      img.dataset.full=it.wire[k];
       img.alt='';
       wire.appendChild(img);
     }else{
@@ -3283,7 +3287,7 @@ for (const el of document.querySelectorAll('.c3v')) mountC3(el, el.dataset.model
         const index=Math.max(0,list.indexOf(cur));
         const wireImg=document.querySelector('#vwire img');
         if(Number(document.getElementById('vwipe').value)>=50&&wireImg){
-          list[index]=wireImg.getAttribute('src');
+          list[index]=wireImg.dataset.full||wireImg.getAttribute('src');
         }
         show(index);
         box.hidden=false;document.documentElement.style.overflow='hidden';

@@ -733,7 +733,6 @@ img.big{height:auto;object-fit:cover}
         <button class="sb" type="button" data-src="fusion/whale.jpg"><img src="fusion/whale.jpg" alt="" loading="lazy" width="1800" height="1800"></button>
         <button class="sb" type="button" data-src="fusion/rhino.jpg"><img src="fusion/rhino.jpg" alt="" loading="lazy" width="1575" height="1575"></button>
         <button class="sb" type="button" data-src="fusion/hotdog.jpg"><img src="fusion/hotdog.jpg" alt="" loading="lazy" width="1800" height="1800"></button>
-        <button class="sb" type="button" data-src="fusion/crab.jpg"><img src="fusion/crab.jpg" alt="" loading="lazy" width="1181" height="1181"></button>
       </div>
       <p class="draft" data-i="sb.hint">クリックで拡大</p>
       </div>
@@ -814,8 +813,8 @@ img.big{height:auto;object-fit:cover}
 .ktools{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0 0 clamp(18px,2.4vw,26px);font-size:13px;color:var(--mut)}
 .ktools b{font-weight:400;color:var(--ink)}
 .ktools span{border:1px solid var(--line);padding:3px 9px}
-.sbgrid.wide{grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;margin-inline:auto}
-@media(max-width:700px){.sbgrid.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sbgrid.wide{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-inline:auto}
+@media(max-width:560px){.sbgrid.wide{grid-template-columns:minmax(0,1fr)}}
 .cbig{display:block;width:100%;max-width:980px;margin:0 auto;padding:0;border:1px solid var(--line);background:var(--bg);cursor:zoom-in;font:inherit}
 .cbig{background:#fff}
 .cbig img{display:block;width:100%;height:auto}

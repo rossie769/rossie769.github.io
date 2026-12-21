@@ -763,16 +763,16 @@ img.big{height:auto;object-fit:cover}
       </div>
 
       <div class="thumbs" id="vthumbs">
-        <button class="thumb" type="button" data-n="0" data-i-aria="a4" aria-label="スプラットスピナー"><img src="arch/splat.jpg" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" data-n="1" data-i-aria="a6" aria-label="キャンディマシン"><img src="arch/candy.jpg" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" data-n="2" data-i-aria="a1" aria-label="夢の車のキー"><img src="arch/keyring.jpg" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" data-n="3" data-i-aria="a5" aria-label="カカオフレンズ"><img src="arch/plush.jpg" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" data-n="4" data-i-aria="a2" aria-label="任天堂 Wii"><img src="arch/wii.jpg" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" data-n="5" data-i-aria="a9" aria-label="ダイソン スーパーソニック"><img src="arch/dyson.jpg" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" data-n="6" data-i-aria="a8" aria-label="父のガレージ"><img src="arch/garage.jpg" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" data-n="7" data-i-aria="a3" aria-label="ICF-M33RDS"><img src="arch/radio.jpg" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" data-n="8" data-i-aria="a7" aria-label="見つけた"><img src="arch/poke.jpg" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" data-n="9" data-i-aria="a10" aria-label="コカ・コーラ"><img src="arch/cola.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="0" data-i-aria="a4" aria-label="スプラットスピナー"><img src="arch/splat_t.jpg" data-full="arch/splat.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="1" data-i-aria="a6" aria-label="キャンディマシン"><img src="arch/candy_t.jpg" data-full="arch/candy.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="2" data-i-aria="a1" aria-label="夢の車のキー"><img src="arch/keyring_t.jpg" data-full="arch/keyring.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="3" data-i-aria="a5" aria-label="カカオフレンズ"><img src="arch/plush_t.jpg" data-full="arch/plush.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="4" data-i-aria="a2" aria-label="任天堂 Wii"><img src="arch/wii_t.jpg" data-full="arch/wii.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="5" data-i-aria="a9" aria-label="ダイソン スーパーソニック"><img src="arch/dyson_t.jpg" data-full="arch/dyson.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="6" data-i-aria="a8" aria-label="父のガレージ"><img src="arch/garage_t.jpg" data-full="arch/garage.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="7" data-i-aria="a3" aria-label="ICF-M33RDS"><img src="arch/radio_t.jpg" data-full="arch/radio.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="8" data-i-aria="a7" aria-label="見つけた"><img src="arch/poke_t.jpg" data-full="arch/poke.jpg" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" data-n="9" data-i-aria="a10" aria-label="コカ・コーラ"><img src="arch/cola_t.jpg" data-full="arch/cola.jpg" alt="" loading="lazy"></button>
       </div>
       </section>
     </div>
@@ -3287,7 +3287,9 @@ for (const el of document.querySelectorAll('.c3v')) mountC3(el, el.dataset.model
       const st=e.target.closest('#vstage');
       if(st){ /* the still on the archive stage, with its siblings */
         const cur=document.getElementById('vrend').getAttribute('src');
-        const imgs=[...document.querySelectorAll('#vthumbs .thumb img')].map(x=>x.getAttribute('src'));
+        /* the strip holds small crops: the lightbox opens the full render */
+        const imgs=[...document.querySelectorAll('#vthumbs .thumb img')]
+          .map(x=>x.dataset.full||x.getAttribute('src'));
         list=imgs.length?imgs:[cur];
         const index=Math.max(0,list.indexOf(cur));
         const wireImg=document.querySelector('#vwire img');

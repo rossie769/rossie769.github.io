@@ -185,7 +185,7 @@ nav.topnav a.lk:hover{color:var(--ink)}
     </div>
     <div class="reeld">
       <div class="reelbar"><svg class="pxar" viewBox="0 0 9 5" aria-hidden="true"><rect x="0" y="0" width="9" height="1"/><rect x="1" y="1" width="7" height="1"/><rect x="2" y="2" width="5" height="1"/><rect x="3" y="3" width="3" height="1"/><rect x="4" y="4" width="1" height="1"/></svg><span data-i="w1.t">「きゃぴ」踊らせてみた</span><svg class="pxar" viewBox="0 0 9 5" aria-hidden="true"><rect x="0" y="0" width="9" height="1"/><rect x="1" y="1" width="7" height="1"/><rect x="2" y="2" width="5" height="1"/><rect x="3" y="3" width="3" height="1"/><rect x="4" y="4" width="1" height="1"/></svg></div>
-      <div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/V0y6CzePetU" title="きゃぴ" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/fSfWKtvkJT8" title="きゃぴ" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     </div>
     </div>
   </section>
@@ -1659,7 +1659,7 @@ img.big{height:auto;object-fit:cover}
       </div>
       <h1 data-i="w1.t">「きゃぴ」踊らせてみた</h1>
       <p class="roles"><b data-i="pg.role">担当</b> <span data-i="w1.r">モデリング・リギング・リターゲット・3D+2D合成</span></p>
-      <div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/V0y6CzePetU" title="「きゃぴ」踊らせてみた" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/fSfWKtvkJT8" title="「きゃぴ」踊らせてみた" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
       <p class="credline" data-i="w1.cred">楽曲：宝鐘マリン「きゃぴ」</p>
       <p class="lead" data-i="w1.b">自分でデザインしたキャラクターをモデリングし、リギングまで仕上げたうえで、ダンスモーションをリターゲットしました。3DCGと2Dの素材を一枚の絵にまとめています。
 楽曲は宝鐘マリン「きゃぴ」。</p>
@@ -2171,31 +2171,46 @@ img.big{height:auto;object-fit:cover}
   const thumbs=[...document.querySelectorAll('.thumb')];
   let at=0,frame=0;
   const cur=()=>ITEMS[at];
+  /* hold the piece on screen until its replacement has decoded, then swap both
+     halves and the frame's shape together: setting src alone left the old render
+     stretched into the new one's aspect ratio while it loaded */
+  const ready=(src)=>new Promise(go=>{
+    if(!src) return go();
+    const i=new Image(); i.onload=i.onerror=go; i.src=src;
+    if(i.complete) go();
+  });
+  let turn=0;
   const draw=()=>{
     const it=cur();
     const n=it.rend.length;
     frame=((frame%n)+n)%n;
-    rend.src=it.rend[frame];
-    stage.style.setProperty('--ar',it.ar);
-    if(it.wire.length){
-      wire.innerHTML='';
-      wire.classList.remove('plate');
-      const img=document.createElement('img');
-      const k=Math.min(frame,it.wire.length-1);
-      /* the viewer shows a copy scaled down with a proper filter: at full size the
-         browser's own downscale breaks up the thin wires */
-      img.src=(it.wv&&it.wv[k])||it.wire[k];
-      img.dataset.full=it.wire[k];
-      img.alt='';
-      wire.appendChild(img);
-    }else{
-      const placeholder=document.createElement('span');
-      placeholder.dataset.i='arch.need';
-      placeholder.textContent=window.__i18n.t('arch.need')||'';
-      wire.replaceChildren(placeholder);
-      wire.classList.add('plate');
-    }
+    const mine=++turn;
+    const k=Math.min(frame,Math.max(0,it.wire.length-1));
+    const rsrc=it.rend[frame];
+    const wsrc=it.wire.length?((it.wv&&it.wv[k])||it.wire[k]):null;
     spin.hidden=n<2;
+    Promise.all([ready(rsrc),ready(wsrc)]).then(()=>{
+      if(mine!==turn) return;          /* a later click already won */
+      stage.style.setProperty('--ar',it.ar);
+      rend.src=rsrc;
+      if(wsrc){
+        wire.classList.remove('plate');
+        const img=document.createElement('img');
+        img.src=wsrc; img.dataset.full=it.wire[k]; img.alt='';
+        wire.replaceChildren(img);
+      }else{
+        const placeholder=document.createElement('span');
+        placeholder.dataset.i='arch.need';
+        placeholder.textContent=window.__i18n.t('arch.need')||'';
+        wire.replaceChildren(placeholder);
+        wire.classList.add('plate');
+      }
+      /* the neighbours are one click away: fetch them while the user looks */
+      for(const d of [1,-1]){
+        const nb=ITEMS[(at+d+ITEMS.length)%ITEMS.length];
+        ready(nb.rend[0]); ready((nb.wv&&nb.wv[0])||nb.wire[0]);
+      }
+    });
   };
   const pick=(n)=>{
     at=(n+ITEMS.length)%ITEMS.length;

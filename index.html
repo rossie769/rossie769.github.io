@@ -344,19 +344,19 @@ footer .wrap{max-width:none}
     t(k){return DICT[lang][k]},
     apply
   };
-  const set=(l)=>{
+  const set=(l,keep)=>{
     if(!DICT[l])return;
     lang=l;
     document.documentElement.lang=l;
     apply(document);
     for(const b of document.querySelectorAll('#langs button'))b.setAttribute('aria-pressed',String(b.dataset.lang===l));
-    try{localStorage.setItem('lang',l)}catch(e){}
+    if(keep){try{localStorage.setItem('pick',l)}catch(e){}}
   };
   window.__i18n.set=set;
-  for(const b of document.querySelectorAll('#langs button'))b.addEventListener('click',()=>set(b.dataset.lang));
+  for(const b of document.querySelectorAll('#langs button'))b.addEventListener('click',()=>set(b.dataset.lang,true));
   let saved=null;
-  try{saved=localStorage.getItem('lang')}catch(e){}
-  set(saved&&DICT[saved]?saved:'ko');
+  try{saved=localStorage.getItem('pick')}catch(e){}
+  set(saved&&DICT[saved]?saved:'ja');
 }
 </script>
 

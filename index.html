@@ -573,19 +573,28 @@ img.big{height:auto;object-fit:cover}
         <p class="aintro" data-i="arch.lead2">卒業制作と課題、これまでのモデリングとルックの習作をまとめました。</p>
         <div class="otherlist">
           <a class="ocard" href="#archive/asset">
-            <b data-i="arch.c3">アセット作品</b>
-            <p data-i="arch.lead">これまでのモデリングとルックの習作です。</p>
-            <span class="more"><span data-i="other.more">見る</span><svg class="cur"><use href="#arw"/></svg></span>
+            <div class="still"><img src="cards/asset.jpg" alt="" width="928" height="522" loading="lazy"><span class="scan"></span></div>
+            <div class="otxt">
+              <b data-i="arch.c3">アセット作品</b>
+              <p data-i="arch.lead">これまでのモデリングとルックの習作です。</p>
+              <span class="more"><span data-i="other.more">見る</span><svg class="cur"><use href="#arw"/></svg></span>
+            </div>
           </a>
           <a class="ocard" href="#archive/grad">
-            <b data-i="arch.c1">卒業制作</b>
-            <p data-i="arch.g1">卒業制作でつくった3Dキャラクターです。</p>
-            <span class="more"><span data-i="other.more">見る</span><svg class="cur"><use href="#arw"/></svg></span>
+            <div class="still"><img src="cards/grad.jpg" alt="" width="928" height="522" loading="lazy"><span class="scan"></span></div>
+            <div class="otxt">
+              <b data-i="arch.c1">卒業制作</b>
+              <p data-i="arch.g1">卒業制作でつくった3Dキャラクターです。</p>
+              <span class="more"><span data-i="other.more">見る</span><svg class="cur"><use href="#arw"/></svg></span>
+            </div>
           </a>
           <a class="ocard" href="#archive/class">
-            <b data-i="arch.c2">課題作品</b>
-            <p data-i="arch.k0">大学の課題として制作した作品です。</p>
-            <span class="more"><span data-i="other.more">見る</span><svg class="cur"><use href="#arw"/></svg></span>
+            <div class="still"><img src="cards/class.jpg" alt="" width="928" height="522" loading="lazy"><span class="scan"></span></div>
+            <div class="otxt">
+              <b data-i="arch.c2">課題作品</b>
+              <p data-i="arch.k0">大学の課題として制作した作品です。</p>
+              <span class="more"><span data-i="other.more">見る</span><svg class="cur"><use href="#arw"/></svg></span>
+            </div>
           </a>
         </div>
       </section>
@@ -791,6 +800,9 @@ img.big{height:auto;object-fit:cover}
 .acat:hover{color:var(--ink)}
 .acat.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .aindex .otherlist{grid-template-columns:repeat(3,minmax(0,1fr))}
+.aindex .ocard{padding:0;overflow:hidden}
+.aindex .ocard .still{box-shadow:none;border-bottom:1px solid var(--line);background:#ececed}
+.aindex .otxt{padding:clamp(20px,2.4vw,28px)}
 @media(max-width:860px){.aindex .otherlist{grid-template-columns:minmax(0,1fr)}}
 .aintro{margin:clamp(16px,2vw,22px) 0 clamp(18px,2.4vw,26px);color:var(--mut)}
 .avid{position:relative;aspect-ratio:4/3;max-width:900px;margin:0 auto;border:1px solid var(--line);background:#000}

@@ -47,10 +47,11 @@ html[lang=ko]{word-break:keep-all;overflow-wrap:break-word}
 .c3uv .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 7px;background:var(--case);border-bottom:1px solid var(--line);font-family:var(--pix);-webkit-font-smoothing:none;font-size:12px;line-height:1.25}
 .c3uv .nm{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink)}
 .c3uv .tg{flex:none;padding:0 4px;border:1px solid var(--line);font-size:11px;color:var(--mut)}
+.c3uv .sh{position:relative}
 .c3uv img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.c3uv .ft{padding:4px 7px;border-top:1px solid var(--line);font-family:var(--pix);-webkit-font-smoothing:none;font-size:11px;line-height:1.25;color:var(--mut);text-align:right}
-.c3uv .ft:empty{display:none}
-@media(hover:none){.c3uv{width:clamp(104px,24%,170px)}}
+.c3uv .sh .scan{opacity:.55}
+.c3uv .ft{display:flex;justify-content:space-between;gap:6px;padding:4px 7px;border-top:1px solid var(--line);font-family:var(--pix);-webkit-font-smoothing:none;font-size:11px;line-height:1.25;color:var(--mut)}
+@media(hover:none){.c3uv{width:clamp(104px,24%,170px)}.c3uv .ft{font-size:10px;padding:3px 5px}}
 .g3stage canvas{display:block;width:100%;height:100%;touch-action:none}
 .g3msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;font-family:var(--pix);-webkit-font-smoothing:none;letter-spacing:0;font-size:13px;color:var(--mut);pointer-events:none}
 .g3msg[hidden]{display:none}
@@ -3251,12 +3252,15 @@ const mountC3 = (root, NAME) => {
   const uvBox = document.createElement('div');
   uvBox.className = 'c3uv';
   uvBox.innerHTML = '<div class="hd"><span class="nm"></span><span class="tg">UV</span></div>' +
-                    '<img alt=""><div class="ft"></div>';
+                    '<div class="sh"><img alt=""><span class="scan"></span></div>' +
+                    '<div class="ft"><span class="rs"></span><span class="tc"></span></div>';
   stage.appendChild(uvBox);
   const uvImg = uvBox.querySelector('img');
   const uvLab = uvBox.querySelector('.nm');
-  const uvFt = uvBox.querySelector('.ft');
+  const uvRes = uvBox.querySelector('.rs');
+  const uvTri = uvBox.querySelector('.tc');
   const tris = new Map();
+  let TEXW = null;
   const maps = new Map();
   const UVV = '2';   /* bump when the maps under models/uv are re-exported */
   const ptr = { x: 0, y: 0 };
@@ -3299,7 +3303,9 @@ const mountC3 = (root, NAME) => {
       uvImg.src = im.src;
       uvLab.textContent = pretty(o) || 'texture';
       const n = tris.get(key) || 0;
-      uvFt.textContent = n ? n.toLocaleString('en-US') + ' tris' : '';
+      const d = TEXW && TEXW[key];
+      uvRes.textContent = d ? d[0] + ' \u00d7 ' + d[1] : '';
+      uvTri.textContent = n ? n.toLocaleString('en-US') + ' tris' : '';
     }
     uvBox.classList.add('on');
   }
@@ -3316,7 +3322,13 @@ const mountC3 = (root, NAME) => {
         if (k) tris.set(k, (tris.get(k) || 0) + Math.floor(n / 3));
         if (n > bestN) { bestN = n; best = o; }
       }
-      /* draw one sheet now so the first hover has nothing to wait for */
+      /* the size of the map she actually painted, not of the copy shown here */
+      fetch('models/uv/maps.json?v=' + UVV).then(r => r.json()).then(j => {
+        TEXW = j;
+        uvKey = null;                       /* so the next hover fills the size in */
+        if (ptrIn && lastHit) showUV(lastHit);
+      }).catch(() => {});
+      /* fetch one map now so the first hover has nothing to wait for */
       if (best) { lastHit = best; showUV(best); uvBox.classList.remove('on'); }
     } catch (e) { console.error('[c3] uv', e); }
   }

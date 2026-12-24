@@ -3236,20 +3236,17 @@ const mountC3 = (root, NAME) => {
     frame(wrap, 1.03);
   }
 
-  /* ---- UV layout on hover --------------------------------------------
-     Every texture set is painted on its own 0..1 square, so the sheet to
-     show depends on which part the cursor is over. Picking goes against the
-     skinned meshes themselves, which costs about a millisecond a frame here
-     and is the only thing that stays right once the spring bones move the
-     hair. The layout is read straight off the mesh's own uv attribute, so
-     there is no picture to keep in step with the model. */
+  /* ---- texture map on hover -------------------------------------------
+     Each part is painted on its own sheet, so which map to show depends on
+     what the cursor is over. Picking goes against the skinned meshes
+     themselves, which costs about a millisecond a frame here and is the
+     only thing that stays right once the spring bones move the hair. */
   const uvBox = document.createElement('div');
   uvBox.className = 'c3uv';
   uvBox.innerHTML = '<canvas width="512" height="512"></canvas><b></b>';
   stage.appendChild(uvBox);
   const uvCv = uvBox.querySelector('canvas');
   const uvLab = uvBox.querySelector('b');
-  const sheets = new Map();
   const maps = new Map();
   const ptr = { x: 0, y: 0 };
   let ray = null, uvKey = null, ptrIn = false, pickWanted = false, lastHit = null;
@@ -3262,10 +3259,7 @@ const mountC3 = (root, NAME) => {
     if (maps.has(key)) return maps.get(key);
     const im = new Image();
     maps.set(key, im);
-    im.onload = () => {
-      sheets.delete(key);
-      if (uvKey === key && lastHit) { uvKey = null; showUV(lastHit); }
-    };
+    im.onload = () => { if (lastHit) showUV(lastHit); };
     im.onerror = () => { maps.set(key, null); };
     im.src = 'models/uv/' + encodeURIComponent(key) + '.webp?v=' + MV;
     return im;
@@ -3278,72 +3272,20 @@ const mountC3 = (root, NAME) => {
     return (!t || /^(default|lambert|material)/i.test(t)) ? '' : t;
   };
 
-  function drawSheet(key) {
-    let c = sheets.get(key);
-    if (c) return c;
-    const S = 512;
-    c = document.createElement('canvas'); c.width = S; c.height = S;
-    const g = c.getContext('2d');
-    g.lineJoin = 'round';
-
-    /* the painted map goes under the layout, the way the UV editor shows it.
-       glTF puts uv (0,0) at the top left and the loader leaves the image
-       unflipped, so the map and the wire both run with y downwards. */
-    let want = false, inked = false;
-    const im = mapFor(key);
-    if (im) {
-      want = true;
-      if (im.complete && im.naturalWidth) {
-        try { g.drawImage(im, 0, 0, S, S); inked = true; } catch (e) { /* wires only */ }
-      }
-    }
-
-    /* over a painted map a plain dark line disappears into the dark patches,
-       so it gets a pale one underneath it */
-    const ink = (pp) => {
-      if (inked) {
-        g.lineWidth = 2.2; g.strokeStyle = 'rgba(255,255,255,.45)'; g.stroke(pp);
-        g.lineWidth = 1.0; g.strokeStyle = 'rgba(22,22,28,.8)';
-      } else {
-        g.lineWidth = 1.4; g.strokeStyle = '#7b7b88';
-      }
-      g.stroke(pp);
-    };
-
-    let n = 0, path = new Path2D();
-    for (const o of meshes) {
-      if (o.userData.mkey !== key) continue;
-      const uv = o.geometry && o.geometry.attributes.uv;
-      if (!uv) continue;
-      const ix = o.geometry.index;
-      const cnt = ix ? ix.count : uv.count;
-      for (let i = 0; i + 2 < cnt; i += 3) {
-        const a = ix ? ix.getX(i) : i;
-        const b = ix ? ix.getX(i + 1) : i + 1;
-        const d = ix ? ix.getX(i + 2) : i + 2;
-        path.moveTo(uv.getX(a) * S, uv.getY(a) * S);
-        path.lineTo(uv.getX(b) * S, uv.getY(b) * S);
-        path.lineTo(uv.getX(d) * S, uv.getY(d) * S);
-        path.closePath();
-        /* one path of fifty thousand triangles brings the rasteriser to a
-           halt, so lay them down in batches */
-        if (++n % 1200 === 0) { ink(path); path = new Path2D(); }
-      }
-    }
-    ink(path);
-    /* a map that had not finished decoding is worth drawing again */
-    if (!want || inked) sheets.set(key, c);
-    return c;
-  }
-
   function showUV(o) {
     const key = o && o.userData && o.userData.mkey;
     if (!key) return;
-    if (key !== uvKey || !sheets.has(key)) {
+    const im = mapFor(key);
+    /* a set with no map leaves whatever is up alone rather than blanking */
+    if (!im || !im.complete || !im.naturalWidth) {
+      if (uvKey) uvBox.classList.add('on');
+      return;
+    }
+    if (key !== uvKey) {
       uvKey = key;
       const g = uvCv.getContext('2d');
       g.clearRect(0, 0, 512, 512);
-      g.drawImage(drawSheet(key), 0, 0);
+      g.drawImage(im, 0, 0, 512, 512);
       const t = pretty(o);
       uvLab.textContent = t ? 'UV \u00b7 ' + t : 'UV';
     }

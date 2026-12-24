@@ -42,10 +42,14 @@ html[lang=ko]{word-break:keep-all;overflow-wrap:break-word}
 .g3b.on{background:var(--ink);border-color:var(--ink);color:light-dark(#fff,#111)}
 .g3stage{position:relative;aspect-ratio:16/10;background:light-dark(#e6e6ea,#202024);overflow:hidden}
 .g3stage.dark{background:#000}
-.c3uv{position:absolute;top:10px;right:10px;width:clamp(140px,31%,268px);z-index:2;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s}
+.c3uv{position:absolute;top:10px;right:10px;width:clamp(140px,31%,268px);z-index:2;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;background:var(--card);border:1px solid light-dark(rgba(0,0,0,.22),rgba(255,255,255,.24));box-shadow:0 8px 20px light-dark(rgba(0,0,0,.13),rgba(0,0,0,.55))}
 .c3uv.on{opacity:1;transform:none}
-.c3uv img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:light-dark(rgba(255,255,255,.93),rgba(22,22,26,.93));border:1px solid light-dark(rgba(0,0,0,.18),rgba(255,255,255,.22))}
-.c3uv b{display:block;margin-top:6px;font-family:var(--pix);-webkit-font-smoothing:none;font-weight:400;font-size:12px;line-height:1.2;text-align:center;letter-spacing:0;color:light-dark(#43434d,#c9c9d2);text-shadow:0 1px 2px light-dark(rgba(255,255,255,.8),rgba(0,0,0,.6))}
+.c3uv .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 7px;background:var(--case);border-bottom:1px solid var(--line);font-family:var(--pix);-webkit-font-smoothing:none;font-size:12px;line-height:1.25}
+.c3uv .nm{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink)}
+.c3uv .tg{flex:none;padding:0 4px;border:1px solid var(--line);font-size:11px;color:var(--mut)}
+.c3uv img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.c3uv .ft{padding:4px 7px;border-top:1px solid var(--line);font-family:var(--pix);-webkit-font-smoothing:none;font-size:11px;line-height:1.25;color:var(--mut);text-align:right}
+.c3uv .ft:empty{display:none}
 @media(hover:none){.c3uv{width:clamp(104px,24%,170px)}}
 .g3stage canvas{display:block;width:100%;height:100%;touch-action:none}
 .g3msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;font-family:var(--pix);-webkit-font-smoothing:none;letter-spacing:0;font-size:13px;color:var(--mut);pointer-events:none}
@@ -3246,10 +3250,13 @@ const mountC3 = (root, NAME) => {
      only thing that stays right once the spring bones move the hair. */
   const uvBox = document.createElement('div');
   uvBox.className = 'c3uv';
-  uvBox.innerHTML = '<img alt=""><b></b>';
+  uvBox.innerHTML = '<div class="hd"><span class="nm"></span><span class="tg">UV</span></div>' +
+                    '<img alt=""><div class="ft"></div>';
   stage.appendChild(uvBox);
   const uvImg = uvBox.querySelector('img');
-  const uvLab = uvBox.querySelector('b');
+  const uvLab = uvBox.querySelector('.nm');
+  const uvFt = uvBox.querySelector('.ft');
+  const tris = new Map();
   const maps = new Map();
   const UVV = '2';   /* bump when the maps under models/uv are re-exported */
   const ptr = { x: 0, y: 0 };
@@ -3290,8 +3297,9 @@ const mountC3 = (root, NAME) => {
       /* the browser scales the file better than any canvas size we could
          pick, and it is already in cache from the preload above */
       uvImg.src = im.src;
-      const t = pretty(o);
-      uvLab.textContent = t ? 'UV \u00b7 ' + t : 'UV';
+      uvLab.textContent = pretty(o) || 'texture';
+      const n = tris.get(key) || 0;
+      uvFt.textContent = n ? n.toLocaleString('en-US') + ' tris' : '';
     }
     uvBox.classList.add('on');
   }
@@ -3304,6 +3312,8 @@ const mountC3 = (root, NAME) => {
         if (!o.geometry || !o.geometry.attributes.uv) continue;
         const ix = o.geometry.index;
         const n = ix ? ix.count : o.geometry.attributes.position.count;
+        const k = o.userData.mkey;
+        if (k) tris.set(k, (tris.get(k) || 0) + Math.floor(n / 3));
         if (n > bestN) { bestN = n; best = o; }
       }
       /* draw one sheet now so the first hover has nothing to wait for */

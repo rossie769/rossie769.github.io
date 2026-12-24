@@ -3259,7 +3259,7 @@ const mountC3 = (root, NAME) => {
     if (maps.has(key)) return maps.get(key);
     const im = new Image();
     maps.set(key, im);
-    im.onload = () => { if (lastHit) showUV(lastHit); };
+    im.onload = () => { if (ptrIn && lastHit) showUV(lastHit); };
     im.onerror = () => { maps.set(key, null); };
     im.src = 'models/uv/' + encodeURIComponent(key) + '.webp?v=' + MV;
     return im;
@@ -3274,11 +3274,11 @@ const mountC3 = (root, NAME) => {
 
   function showUV(o) {
     const key = o && o.userData && o.userData.mkey;
-    if (!key) return;
-    const im = mapFor(key);
-    /* a set with no map leaves whatever is up alone rather than blanking */
+    const im = key && mapFor(key);
+    /* nothing under the cursor, or its map has yet to arrive: show nothing
+       rather than the part the cursor was on a moment ago */
     if (!im || !im.complete || !im.naturalWidth) {
-      if (uvKey) uvBox.classList.add('on');
+      uvBox.classList.remove('on');
       return;
     }
     if (key !== uvKey) {
@@ -3314,8 +3314,8 @@ const mountC3 = (root, NAME) => {
       ray.setFromCamera(ptr, camera);
       const hit = ray.intersectObjects(meshes, false)[0];
       /* off the model the last sheet stays up rather than flickering away */
-      if (hit) { lastHit = hit.object; showUV(hit.object); }
-      else uvBox.classList.add('on');
+      lastHit = hit ? hit.object : null;
+      showUV(lastHit);
     } catch (e) { /* leave the panel as it stands */ }
   }
 

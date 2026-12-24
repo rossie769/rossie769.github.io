@@ -42,7 +42,7 @@ html[lang=ko]{word-break:keep-all;overflow-wrap:break-word}
 .g3b.on{background:var(--ink);border-color:var(--ink);color:light-dark(#fff,#111)}
 .g3stage{position:relative;aspect-ratio:16/10;background:light-dark(#e6e6ea,#202024);overflow:hidden}
 .g3stage.dark{background:#000}
-.c3uv{position:absolute;top:10px;right:10px;width:clamp(104px,23%,180px);z-index:2;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s}
+.c3uv{position:absolute;top:10px;right:10px;width:clamp(118px,26%,212px);z-index:2;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s}
 .c3uv.on{opacity:1;transform:none}
 .c3uv canvas{display:block;width:100%;height:auto;aspect-ratio:1;background:light-dark(rgba(255,255,255,.93),rgba(22,22,26,.93));border:1px solid light-dark(rgba(0,0,0,.18),rgba(255,255,255,.22))}
 .c3uv b{display:block;margin-top:5px;font-weight:400;font-size:11px;line-height:1.2;text-align:center;letter-spacing:.02em;color:light-dark(#43434d,#c9c9d2);text-shadow:0 1px 2px light-dark(rgba(255,255,255,.8),rgba(0,0,0,.6))}
@@ -3266,11 +3266,36 @@ const mountC3 = (root, NAME) => {
     const S = 512;
     c = document.createElement('canvas'); c.width = S; c.height = S;
     const g = c.getContext('2d');
-    g.strokeStyle = '#7b7b88';
-    g.lineWidth = 1.4;
     g.lineJoin = 'round';
-    let n = 0;
-    g.beginPath();
+
+    /* the painted map goes under the layout, the way the UV editor shows it.
+       glTF puts uv (0,0) at the top left and the loader leaves the image
+       unflipped, so the map and the wire both run with y downwards. */
+    let want = false, inked = false;
+    for (const o of meshes) {
+      if (o.userData.mkey !== key) continue;
+      const m = o.userData.m0 && o.userData.m0.map;
+      const im = m && m.image;
+      if (!im) continue;
+      want = true;
+      if (!(im.width || im.naturalWidth)) break;
+      try { g.drawImage(im, 0, 0, S, S); inked = true; } catch (e) { /* no map */ }
+      break;
+    }
+
+    /* over a painted map a plain dark line disappears into the dark patches,
+       so it gets a pale one underneath it */
+    const ink = (pp) => {
+      if (inked) {
+        g.lineWidth = 2.2; g.strokeStyle = 'rgba(255,255,255,.45)'; g.stroke(pp);
+        g.lineWidth = 1.0; g.strokeStyle = 'rgba(22,22,28,.8)';
+      } else {
+        g.lineWidth = 1.4; g.strokeStyle = '#7b7b88';
+      }
+      g.stroke(pp);
+    };
+
+    let n = 0, path = new Path2D();
     for (const o of meshes) {
       if (o.userData.mkey !== key) continue;
       const uv = o.geometry && o.geometry.attributes.uv;
@@ -3281,24 +3306,25 @@ const mountC3 = (root, NAME) => {
         const a = ix ? ix.getX(i) : i;
         const b = ix ? ix.getX(i + 1) : i + 1;
         const d = ix ? ix.getX(i + 2) : i + 2;
-        g.moveTo(uv.getX(a) * S, (1 - uv.getY(a)) * S);
-        g.lineTo(uv.getX(b) * S, (1 - uv.getY(b)) * S);
-        g.lineTo(uv.getX(d) * S, (1 - uv.getY(d)) * S);
-        g.closePath();
+        path.moveTo(uv.getX(a) * S, uv.getY(a) * S);
+        path.lineTo(uv.getX(b) * S, uv.getY(b) * S);
+        path.lineTo(uv.getX(d) * S, uv.getY(d) * S);
+        path.closePath();
         /* one path of fifty thousand triangles brings the rasteriser to a
            halt, so lay them down in batches */
-        if (++n % 1200 === 0) { g.stroke(); g.beginPath(); }
+        if (++n % 1200 === 0) { ink(path); path = new Path2D(); }
       }
     }
-    g.stroke();
-    sheets.set(key, c);
+    ink(path);
+    /* a map that had not finished decoding is worth drawing again */
+    if (!want || inked) sheets.set(key, c);
     return c;
   }
 
   function showUV(o) {
     const key = o && o.userData && o.userData.mkey;
     if (!key) return;
-    if (key !== uvKey) {
+    if (key !== uvKey || !sheets.has(key)) {
       uvKey = key;
       const g = uvCv.getContext('2d');
       g.clearRect(0, 0, 512, 512);

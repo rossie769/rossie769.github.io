@@ -3238,10 +3238,10 @@ const mountC3 = (root, NAME) => {
 
   /* ---- UV layout on hover --------------------------------------------
      Every texture set is painted on its own 0..1 square, so the sheet to
-     show depends on which part the cursor is over. The pose never changes
-     here, so a plain copy of each mesh's geometry sits exactly where the
-     skinned surface is drawn and can be raycast without the skinning cost.
-     The layout itself is read straight off the mesh's own uv attribute —
+     show depends on which part the cursor is over. Picking goes against the
+     skinned meshes themselves, which costs about a millisecond a frame here
+     and is the only thing that stays right once the spring bones move the
+     hair. The layout is read straight off the mesh's own uv attribute, so
      there is no picture to keep in step with the model. */
   const uvBox = document.createElement('div');
   uvBox.className = 'c3uv';
@@ -3250,9 +3250,8 @@ const mountC3 = (root, NAME) => {
   const uvCv = uvBox.querySelector('canvas');
   const uvLab = uvBox.querySelector('b');
   const sheets = new Map();
-  const picks = [];
   const ptr = { x: 0, y: 0 };
-  let ray = null, uvKey = null, ptrIn = false, pickWanted = false, dbg = 0;
+  let ray = null, uvKey = null, ptrIn = false, pickWanted = false;
 
   const pretty = (o) => {
     const n = (o && o.userData && o.userData.mname) || '';
@@ -3313,15 +3312,9 @@ const mountC3 = (root, NAME) => {
   function buildUV() {
     try {
       ray = new T3.Raycaster();
-      const PM = new T3.MeshBasicMaterial({ side: T3.DoubleSide });
       let best = null, bestN = -1;
       for (const o of meshes) {
         if (!o.geometry || !o.geometry.attributes.uv) continue;
-        const p = new T3.Mesh(o.geometry, PM);
-        p.userData.src = o;
-        p.matrixAutoUpdate = false;
-        p.matrixWorld.copy(o.matrixWorld);
-        picks.push(p);
         const ix = o.geometry.index;
         const n = ix ? ix.count : o.geometry.attributes.position.count;
         if (n > bestN) { bestN = n; best = o; }
@@ -3333,19 +3326,12 @@ const mountC3 = (root, NAME) => {
 
   function pick() {
     pickWanted = false;
-    if (!ray || !picks.length) return;
+    if (!ray || !meshes.length) return;
     try {
-      for (const p of picks) p.matrixWorld.copy(p.userData.src.matrixWorld);
       ray.setFromCamera(ptr, camera);
-      let hit = ray.intersectObjects(picks, false)[0];
-      let via = 'proxy';
-      /* the plain copies miss if the drawn surface ever leaves the bind pose;
-         the skinned meshes themselves always answer, just more slowly */
-      if (!hit) { hit = ray.intersectObjects(meshes, false)[0]; via = 'mesh'; }
-      if (dbg < 4) { dbg++; console.log('[c3] pick', picks.length, via,
-        hit ? hit.object.name : 'none', ptr.x.toFixed(2), ptr.y.toFixed(2)); }
+      const hit = ray.intersectObjects(meshes, false)[0];
       /* off the model the last sheet stays up rather than flickering away */
-      if (hit) showUV(hit.object.userData.src || hit.object);
+      if (hit) showUV(hit.object);
       else uvBox.classList.add('on');
     } catch (e) { /* leave the panel as it stands */ }
   }

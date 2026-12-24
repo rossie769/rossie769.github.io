@@ -3252,7 +3252,7 @@ const mountC3 = (root, NAME) => {
   const sheets = new Map();
   const picks = [];
   const ptr = { x: 0, y: 0 };
-  let ray = null, uvKey = null, ptrIn = false, pickWanted = false;
+  let ray = null, uvKey = null, ptrIn = false, pickWanted = false, dbg = 0;
 
   const pretty = (o) => {
     const n = (o && o.userData && o.userData.mname) || '';
@@ -3313,7 +3313,7 @@ const mountC3 = (root, NAME) => {
   function buildUV() {
     try {
       ray = new T3.Raycaster();
-      const PM = new T3.MeshBasicMaterial();
+      const PM = new T3.MeshBasicMaterial({ side: T3.DoubleSide });
       let best = null, bestN = -1;
       for (const o of meshes) {
         if (!o.geometry || !o.geometry.attributes.uv) continue;
@@ -3337,9 +3337,15 @@ const mountC3 = (root, NAME) => {
     try {
       for (const p of picks) p.matrixWorld.copy(p.userData.src.matrixWorld);
       ray.setFromCamera(ptr, camera);
-      const hit = ray.intersectObjects(picks, false)[0];
+      let hit = ray.intersectObjects(picks, false)[0];
+      let via = 'proxy';
+      /* the plain copies miss if the drawn surface ever leaves the bind pose;
+         the skinned meshes themselves always answer, just more slowly */
+      if (!hit) { hit = ray.intersectObjects(meshes, false)[0]; via = 'mesh'; }
+      if (dbg < 4) { dbg++; console.log('[c3] pick', picks.length, via,
+        hit ? hit.object.name : 'none', ptr.x.toFixed(2), ptr.y.toFixed(2)); }
       /* off the model the last sheet stays up rather than flickering away */
-      if (hit) showUV(hit.object.userData.src);
+      if (hit) showUV(hit.object.userData.src || hit.object);
       else uvBox.classList.add('on');
     } catch (e) { /* leave the panel as it stands */ }
   }

@@ -3250,8 +3250,26 @@ const mountC3 = (root, NAME) => {
   const uvCv = uvBox.querySelector('canvas');
   const uvLab = uvBox.querySelector('b');
   const sheets = new Map();
+  const maps = new Map();
   const ptr = { x: 0, y: 0 };
-  let ray = null, uvKey = null, ptrIn = false, pickWanted = false;
+  let ray = null, uvKey = null, ptrIn = false, pickWanted = false, lastHit = null;
+
+  /* the painted map, as a file of its own. The texture the renderer holds
+     cannot be drawn to a canvas — three releases the decoded bitmap once it
+     is on the gpu — so each texture set carries a small copy beside the
+     model, fetched the first time that set is hovered. */
+  function mapFor(key) {
+    if (maps.has(key)) return maps.get(key);
+    const im = new Image();
+    maps.set(key, im);
+    im.onload = () => {
+      sheets.delete(key);
+      if (uvKey === key && lastHit) { uvKey = null; showUV(lastHit); }
+    };
+    im.onerror = () => { maps.set(key, null); };
+    im.src = 'models/uv/' + encodeURIComponent(key) + '.webp?v=' + MV;
+    return im;
+  }
 
   const pretty = (o) => {
     const n = (o && o.userData && o.userData.mname) || '';
@@ -3272,15 +3290,12 @@ const mountC3 = (root, NAME) => {
        glTF puts uv (0,0) at the top left and the loader leaves the image
        unflipped, so the map and the wire both run with y downwards. */
     let want = false, inked = false;
-    for (const o of meshes) {
-      if (o.userData.mkey !== key) continue;
-      const m = o.userData.m0 && o.userData.m0.map;
-      const im = m && m.image;
-      if (!im) continue;
+    const im = mapFor(key);
+    if (im) {
       want = true;
-      if (!(im.width || im.naturalWidth)) break;
-      try { g.drawImage(im, 0, 0, S, S); inked = true; } catch (e) { /* no map */ }
-      break;
+      if (im.complete && im.naturalWidth) {
+        try { g.drawImage(im, 0, 0, S, S); inked = true; } catch (e) { /* wires only */ }
+      }
     }
 
     /* over a painted map a plain dark line disappears into the dark patches,
@@ -3346,7 +3361,7 @@ const mountC3 = (root, NAME) => {
         if (n > bestN) { bestN = n; best = o; }
       }
       /* draw one sheet now so the first hover has nothing to wait for */
-      if (best) { showUV(best); uvBox.classList.remove('on'); }
+      if (best) { lastHit = best; showUV(best); uvBox.classList.remove('on'); }
     } catch (e) { console.error('[c3] uv', e); }
   }
 
@@ -3357,7 +3372,7 @@ const mountC3 = (root, NAME) => {
       ray.setFromCamera(ptr, camera);
       const hit = ray.intersectObjects(meshes, false)[0];
       /* off the model the last sheet stays up rather than flickering away */
-      if (hit) showUV(hit.object);
+      if (hit) { lastHit = hit.object; showUV(hit.object); }
       else uvBox.classList.add('on');
     } catch (e) { /* leave the panel as it stands */ }
   }

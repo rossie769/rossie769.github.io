@@ -1169,27 +1169,40 @@ Ctrl+Alt+L — 向きと間隔を設定
   /* the script keeps the last direction and gap in a json beside itself, so
      the mockup keeps them too */
   var lmode='vertical', lgap=14;
-  function arrange(s,mode,gap){
+  function arrange(s,mode,gap){ layout(s,mode,gap,dag); }
+
+  /* positions are percentages of the graph, so a run started from the
+     left-most node can reach past the right edge; it gets pulled back, and
+     the step tightens when even that is not enough. Nuke scrolls its graph,
+     a box on a page cannot. */
+  function layout(s,mode,gap,box){
     var gx=function(n){ return parseFloat(n.style.getPropertyValue('--x'))||0; };
     var gy=function(n){ return parseFloat(n.style.getPropertyValue('--y'))||0; };
+    var W=box.clientWidth||1, H=box.clientHeight||1, n=s.length;
+    var wp=Math.max.apply(null,s.map(function(x){ return x.offsetWidth/W*100; }));
+    var hp=Math.max.apply(null,s.map(function(x){ return x.offsetHeight/H*100; }));
+    var fit=function(v,size){ return Math.max(1,Math.min(v,100-size-1)); };
     var ord=s.slice().sort(function(a,b){ return gx(a)-gx(b)||gy(a)-gy(b); });
     if(mode==='horizontal'){
-      var my=(s.reduce(function(a,n){return a+gy(n)},0)/s.length).toFixed(1);
-      var x0=Math.min.apply(null,s.map(gx));
-      var stepx=Math.max(gap+4,10);
-      ord.forEach(function(n,i){
-        n.style.setProperty('--y',my);
-        n.style.setProperty('--x',(x0+i*stepx).toFixed(1)); });
+      var room=Math.max(100-wp-2,1), step=Math.max(gap+4,10);
+      if((n-1)*step>room) step=room/(n-1);
+      var x0=fit(Math.min.apply(null,s.map(gx)),wp+(n-1)*step);
+      var my=fit(s.reduce(function(a,x){return a+gy(x)},0)/n,hp).toFixed(1);
+      ord.forEach(function(x,i){
+        x.style.setProperty('--y',my);
+        x.style.setProperty('--x',(x0+i*step).toFixed(1)); });
       return;
     }
-    var mx=(s.reduce(function(a,n){return a+gx(n)},0)/s.length).toFixed(1);
-    var y0=Math.min.apply(null,s.map(gy));
-    var stepy=Math.max(gap,6);
+    var roomy=Math.max(100-hp-2,1), stepy=Math.max(gap,6);
+    if((n-1)*stepy>roomy) stepy=roomy/(n-1);
+    var y0=fit(Math.min.apply(null,s.map(gy)),hp+(n-1)*stepy);
+    var mx=fit(s.reduce(function(a,x){return a+gx(x)},0)/n,wp).toFixed(1);
     ord.sort(function(a,b){ return gy(a)-gy(b); });
-    ord.forEach(function(n,i){
-      n.style.setProperty('--x',mx);
-      n.style.setProperty('--y',(y0+i*stepy).toFixed(1)); });
+    ord.forEach(function(x,i){
+      x.style.setProperty('--x',mx);
+      x.style.setProperty('--y',(y0+i*stepy).toFixed(1)); });
   }
+  window.__nkLayout=layout;
 
   function keepHome(){
     if(vert) return;
@@ -1609,19 +1622,9 @@ Ctrl+Alt+L — 向きと間隔を設定
       var gy=function(n){ return parseFloat(n.style.getPropertyValue('--y'))||0; };
       var picked=function(){ return ns.filter(function(n){ return n.classList.contains('sel'); }); };
       function lay(s2){
-        var ord=s2.slice().sort(function(a,b){ return gx(a)-gx(b)||gy(a)-gy(b); });
-        if(lm==='horizontal'){
-          var my=(s2.reduce(function(a,n){return a+gy(n)},0)/s2.length).toFixed(1);
-          var x0=Math.min.apply(null,s2.map(gx)), sx=Math.max(lg+4,10);
-          ord.forEach(function(n,i){ n.style.setProperty('--y',my);
-            n.style.setProperty('--x',(x0+i*sx).toFixed(1)); });
-        }else{
-          var mx=(s2.reduce(function(a,n){return a+gx(n)},0)/s2.length).toFixed(1);
-          var y0=Math.min.apply(null,s2.map(gy)), sy=Math.max(lg,6);
-          ord.sort(function(a,b){ return gy(a)-gy(b); });
-          ord.forEach(function(n,i){ n.style.setProperty('--x',mx);
-            n.style.setProperty('--y',(y0+i*sy).toFixed(1)); });
-        }
+        /* the same pull-back as the big mockup, so repeating Shift+L cannot
+           walk the row off the edge */
+        if(window.__nkLayout) window.__nkLayout(s2,lm,lg,st);
         v=true; out.textContent=s2.length+' nodes, '+lm;
       }
       function apply(){ var s2=picked(); if(s2.length>=2) lay(s2); }

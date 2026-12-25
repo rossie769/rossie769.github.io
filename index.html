@@ -80,6 +80,21 @@ nav.topnav .wrap{max-width:none;display:flex;align-items:center;gap:6px 22px;pad
 .me{display:flex;align-items:center;margin-right:auto;font-family:Galmuri11,var(--pix);font-weight:700;font-size:16px;text-decoration:none;-webkit-font-smoothing:none;}
 nav.topnav a.lk{color:var(--mut);text-decoration:none;display:inline-flex;align-items:center}
 nav.topnav a.lk:hover{color:var(--ink)}
+.navbr{display:none}
+/* on a phone the four links take a line of their own, under the name and the
+   language switch, rather than breaking wherever they run out of room */
+@media(max-width:720px){
+  nav.topnav .wrap{gap:9px 10px;justify-content:space-between;font-size:13px;padding:11px max(3vw,14px)}
+  .me{order:1;font-size:15px;margin-right:0}
+  .langs{order:2}
+  .navbr{display:block;order:3;flex-basis:100%;height:0;margin:0}
+  nav.topnav .navdrop,nav.topnav .wrap>a.lk{order:4}
+  .langs button{padding:4px 9px;font-size:12px}
+}
+@media(max-width:380px){
+  nav.topnav .wrap{font-size:12px;gap:8px 6px}
+  .me{font-size:14px}
+}
 .langs{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px}
 .langs button{appearance:none;border:0;background:none;font:inherit;font-size:13px;color:var(--mut);padding:5px 11px;border-radius:999px;line-height:1.2}
 .langs button:hover{color:var(--ink)}
@@ -119,6 +134,7 @@ nav.topnav a.lk:hover{color:var(--ink)}
     <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
+  <span class="navbr" aria-hidden="true"></span>
 </div></nav>
 
 <style>

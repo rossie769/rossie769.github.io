@@ -1188,11 +1188,14 @@ Ctrl+Alt+L — 向きと間隔を設定
     var hp=Math.max.apply(null,s.map(function(x){ return x.offsetHeight/H*100; }));
     var fit=function(v,size){ return Math.max(1,Math.min(v,100-size-1)); };
     var ord=s.slice().sort(function(a,b){ return gx(a)-gx(b)||gy(a)-gy(b); });
+    /* the run is laid around the middle of what was picked, so flipping the
+       direction turns it on the spot instead of walking it sideways */
+    var cx=s.reduce(function(a,x){return a+gx(x)},0)/n;
+    var cy=s.reduce(function(a,x){return a+gy(x)},0)/n;
     if(mode==='horizontal'){
       var room=Math.max(100-wp-2,1), step=Math.max(gap+4,10);
       if((n-1)*step>room) step=room/(n-1);
-      var x0=fit(Math.min.apply(null,s.map(gx)),wp+(n-1)*step);
-      var my=fit(s.reduce(function(a,x){return a+gy(x)},0)/n,hp).toFixed(1);
+      var span=(n-1)*step, x0=fit(cx-span/2,wp+span), my=fit(cy,hp).toFixed(1);
       ord.forEach(function(x,i){
         x.style.setProperty('--y',my);
         x.style.setProperty('--x',(x0+i*step).toFixed(1)); });
@@ -1200,8 +1203,7 @@ Ctrl+Alt+L — 向きと間隔を設定
     }
     var roomy=Math.max(100-hp-2,1), stepy=Math.max(gap,6);
     if((n-1)*stepy>roomy) stepy=roomy/(n-1);
-    var y0=fit(Math.min.apply(null,s.map(gy)),hp+(n-1)*stepy);
-    var mx=fit(s.reduce(function(a,x){return a+gx(x)},0)/n,wp).toFixed(1);
+    var spany=(n-1)*stepy, y0=fit(cy-spany/2,hp+spany), mx=fit(cx,wp).toFixed(1);
     ord.sort(function(a,b){ return gy(a)-gy(b); });
     ord.forEach(function(x,i){
       x.style.setProperty('--x',mx);

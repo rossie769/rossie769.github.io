@@ -1010,6 +1010,13 @@ img.big{height:auto;object-fit:cover}
 .tooldemo .ctl{display:flex;gap:7px;align-items:center;margin-left:auto}
 .tooldemo .ctl[data-off=1]{opacity:.35;pointer-events:none}
 .tooldemo .out{color:#9fe0a0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* on a phone four shortcut buttons and a message do not share one line, so
+   the message drops below them instead of being cut off */
+@media(max-width:720px){
+  .tooldemo .bottom{flex-wrap:wrap;gap:6px 8px}
+  .tooldemo .run{padding:3px 7px}
+  .tooldemo .out{flex-basis:100%;white-space:normal;overflow:visible}
+}
 </style>
 <article class="page toolpage" id="tools" hidden>
   <div class="band">

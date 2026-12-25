@@ -959,6 +959,7 @@ img.big{height:auto;object-fit:cover}
 .nk-prop .foot{display:flex;justify-content:flex-end;gap:6px;padding:7px 10px;border-top:1px solid #2c2c2c}
 .nk-prop .foot button{padding:3px 12px;border:1px solid #1b1b1b;background:#4d4d4d;color:#e6e6e6;font:inherit;cursor:inherit}
 .nk-prop .foot button:hover{background:#5a7fa8}
+.nk-mq{position:absolute;border:1px solid #d8d8d8;background:rgba(216,216,216,.14);pointer-events:none;z-index:6}
 .nk-menu li.sep{height:1px;margin:4px 0;padding:0;background:#4a4a4a;pointer-events:none}
 .nk-pop .opt{padding:2px 7px;border:1px solid #111;background:#4d4d4d;color:#ddd;font:inherit;cursor:pointer}
 .nk-pop .opt.on{background:#5a7fa8;color:#fff}
@@ -1205,6 +1206,55 @@ Ctrl+Alt+L — 向きと間隔を設定
   }
   window.__nkLayout=layout;
 
+  /* drag on empty graph to sweep a selection, the way Nuke does */
+  function marquee(box, list, after){
+    var mq=null, sx=0, sy=0, add=false, pid=null, base=[];
+    var inside=function(t){ return t===box || (t.classList && t.classList.contains('nk-wire')); };
+    box.addEventListener('pointerdown',function(e){
+      if(e.button||!inside(e.target)) return;
+      var r=box.getBoundingClientRect();
+      sx=e.clientX; sy=e.clientY; pid=e.pointerId;
+      add=e.shiftKey||e.ctrlKey||e.metaKey;
+      base=add?list().filter(function(n){ return n.classList.contains('sel'); }):[];
+      mq=document.createElement('div'); mq.className='nk-mq';
+      mq.style.left=(sx-r.left)+'px'; mq.style.top=(sy-r.top)+'px';
+      box.appendChild(mq); box.__mq=false;
+      if(box.setPointerCapture) try{ box.setPointerCapture(pid); }catch(_){}
+    });
+    box.addEventListener('pointermove',function(e){
+      if(!mq) return;
+      var r=box.getBoundingClientRect();
+      var x=Math.max(r.left,Math.min(e.clientX,r.right));
+      var y=Math.max(r.top,Math.min(e.clientY,r.bottom));
+      var w=Math.abs(x-sx), h=Math.abs(y-sy);
+      mq.style.left=(Math.min(sx,x)-r.left)+'px'; mq.style.top=(Math.min(sy,y)-r.top)+'px';
+      mq.style.width=w+'px'; mq.style.height=h+'px';
+      if(w>3||h>3) box.__mq=true;
+      /* nodes light up as the band passes over them, as they do in Nuke */
+      var q=mq.getBoundingClientRect();
+      list().forEach(function(n){
+        var c=n.getBoundingClientRect();
+        var on=c.left<q.right&&c.right>q.left&&c.top<q.bottom&&c.bottom>q.top;
+        n.classList.toggle('sel', on||base.indexOf(n)>=0);
+      });
+    });
+    function end(){
+      if(!mq) return;
+      var moved=box.__mq;
+      mq.remove(); mq=null;
+      if(pid!=null&&box.releasePointerCapture) try{ box.releasePointerCapture(pid); }catch(_){}
+      pid=null;
+      /* a click that never moved is still a click: let it clear the selection */
+      if(!moved) return;
+      var hit=list().filter(function(n){ return n.classList.contains('sel'); }).length;
+      if(after) after(hit);
+      setTimeout(function(){ box.__mq=false; },0);
+    }
+    box.addEventListener('pointerup',end);
+    box.addEventListener('pointercancel',end);
+  }
+  window.__nkMarquee=marquee;
+
   function keepHome(){
     if(vert) return;
     home=nodes.map(function(n){return [n.style.getPropertyValue('--x'),n.style.getPropertyValue('--y')]});
@@ -1379,7 +1429,9 @@ Ctrl+Alt+L — 向きと間隔を設定
   nodes.forEach(function(n){ drag(n, nodes, dag, drawWire); });
   window.__nkDrag=drag;
   /* clicking the graph background clears the selection, as in Nuke */
+  marquee(dag, function(){ return nodes; }, function(n){ msg(n?n+' selected':''); });
   dag.addEventListener('click',function(e){
+    if(dag.__mq) return;
     if(e.target!==dag&&e.target!==wire) return;
     if(!sel().length) return;
     nodes.forEach(function(x){ x.classList.remove('sel'); }); msg('');
@@ -1557,7 +1609,8 @@ Ctrl+Alt+L — 向きと間隔を設定
         out.textContent=S.pop.hidden?'':'Read1 / Read2'; };
       reset=function(){ rn.forEach(function(n){ n.classList.remove('sel'); });
         S.pop.hidden=true; out.textContent=MSG(2); };
-      st.addEventListener('click',function(e){ if(e.target!==st) return;
+      if(window.__nkMarquee) window.__nkMarquee(st, function(){ return rn; }, function(){ S.pop.hidden=true; out.textContent=rhint(rsel().length); });
+      st.addEventListener('click',function(e){ if(st.__mq||e.target!==st) return;
         if(!rsel().length) return; reset(); });
       out.textContent=MSG(2);
     } else if(kind==='b'){
@@ -1668,7 +1721,9 @@ Ctrl+Alt+L — 向きと間隔を設定
         ns.forEach(function(n,i){ n.classList.remove('sel');
           n.style.setProperty('--x',pos[i][0]); n.style.setProperty('--y',pos[i][1]); });
         out.textContent=MSG(2); };
-      st.addEventListener('click',function(e){ if(e.target!==st) return;
+      if(window.__nkMarquee) window.__nkMarquee(st, function(){ return ns; }, function(n){
+        out.textContent = n>=2 ? n+' selected' : (n===1?MSG(1):MSG(2)); });
+      st.addEventListener('click',function(e){ if(st.__mq||e.target!==st) return;
         if(!ns.some(function(n){return n.classList.contains('sel')})) return;
         ns.forEach(function(n){ n.classList.remove('sel'); }); out.textContent=MSG(2); });
       out.textContent=MSG(2);

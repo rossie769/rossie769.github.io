@@ -959,6 +959,9 @@ img.big{height:auto;object-fit:cover}
 .nk-prop .foot{display:flex;justify-content:flex-end;gap:6px;padding:7px 10px;border-top:1px solid #2c2c2c}
 .nk-prop .foot button{padding:3px 12px;border:1px solid #1b1b1b;background:#4d4d4d;color:#e6e6e6;font:inherit;cursor:inherit}
 .nk-prop .foot button:hover{background:#5a7fa8}
+/* a node graph is not a page of text: dragging over it must never start a
+   selection, the way it never does in Nuke */
+.nk,.tooldemo{-webkit-user-select:none;user-select:none}
 .nk-mq{position:absolute;border:1px solid #d8d8d8;background:rgba(216,216,216,.14);pointer-events:none;z-index:6}
 .nk-menu li.sep{height:1px;margin:4px 0;padding:0;background:#4a4a4a;pointer-events:none}
 .nk-pop .opt{padding:2px 7px;border:1px solid #111;background:#4d4d4d;color:#ddd;font:inherit;cursor:pointer}
@@ -1212,6 +1215,7 @@ Ctrl+Alt+L — 向きと間隔を設定
     var inside=function(t){ return t===box || (t.classList && t.classList.contains('nk-wire')); };
     box.addEventListener('pointerdown',function(e){
       if(e.button||!inside(e.target)) return;
+      e.preventDefault();
       var r=box.getBoundingClientRect();
       sx=e.clientX; sy=e.clientY; pid=e.pointerId;
       add=e.shiftKey||e.ctrlKey||e.metaKey;
